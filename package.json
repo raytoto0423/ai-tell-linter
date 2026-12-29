@@ -1,6 +1,6 @@
 {
   "name": "ai-tell-linter",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Detect generic AI frontend tells, protect brand identity tokens, prevent second-order homogenization, and block functional/accessibility regressions.",
   "type": "module",
   "license": "MIT",
