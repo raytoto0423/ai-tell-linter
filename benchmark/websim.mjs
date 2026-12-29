@@ -1,7 +1,6 @@
 ﻿import { createReadStream, readFileSync, writeFileSync, openSync, closeSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { createZstdDecompress } from 'node:zlib';
-import { createInterface } from 'node:readline';
 import { pipeline } from 'node:stream/promises';
 import { analyze } from '../guard/rules.mjs';
 import { evaluate } from './score.mjs';
@@ -12,13 +11,24 @@ const digest = html => hash(html.trim().replaceAll('\r\n', '\n'));
 const manifest = new URL('./manifest.json', import.meta.url);
 const seen = new Set(JSON.parse(readFileSync(manifest, 'utf8')).samples.map(
   s => digest(readFileSync(new URL(s.file, manifest), 'utf8'))));
+// readline은 U+2028/2029에서도 줄을 끊어 JSON이 잘리므로 \n에서만 나눈다.
+async function* lines(stream) {
+  stream.setEncoding('utf8');
+  let rest = '';
+  for await (const chunk of stream) {
+    rest += chunk;
+    let i;
+    while ((i = rest.indexOf('\n')) >= 0) { yield rest.slice(0, i); rest = rest.slice(i + 1); }
+  }
+  if (rest) yield rest;
+}
 const selected = [];
 let total = 0, eligible = 0;
 const source = process.argv[2];
 if (!source) throw Error('Provide websim.jsonl.zst or - for compressed stdin');
 const input = source === '-' ? process.stdin : createReadStream(source);
 await pipeline(input, createZstdDecompress(), async stream => {
-  for await (const line of createInterface({input: stream, crlfDelay: Infinity})) {
+  for await (const line of lines(stream)) {
     if (!line.trim()) continue;
     total++;
     const site = JSON.parse(line).site;
