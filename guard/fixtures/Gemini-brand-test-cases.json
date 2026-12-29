@@ -1,0 +1,408 @@
+{
+  "schemaVersion": "1.0.0",
+  "suiteName": "AI-Tell Brand Identity Preservation & Anti-Homogenization Test Suite (Gemini)",
+  "createdAt": "2026-12-27",
+  "designPrinciples": [
+    "Detect second-order homogenization (collapsing distinct brands into an 'average good SaaS/Awwwards' template).",
+    "Protect declared brand intent tokens (palette, surface geometry, typography, density, signature motifs) over generic aesthetic averages.",
+    "Block any redesign candidate that breaks functional contracts (event handlers, test hooks, semantic controls) or accessibility (WCAG contrast, keyboard focus).",
+    "Explicitly document and test false-positive boundary conditions so legitimate brand choices or accessibility fixes are not wrongly blocked."
+  ],
+  "referenceCorpusTemplates": [
+    {
+      "id": "ref-neo-saas-dark",
+      "label": "Average Neo-SaaS Dark Glass Template",
+      "skeletonTokens": ["header", "nav", "section.hero", "span.pill-badge", "h1.gradient-text", "div.cta-row", "section.grid-3", "div.glass-card", "div.glass-card", "div.glass-card", "footer"]
+    },
+    {
+      "id": "ref-minimal-commerce-grid",
+      "label": "Reference Storefront Clone Template",
+      "skeletonTokens": ["header.sticky", "section.hero-banner", "div.filter-pills", "section.grid-3", "div.product-card", "div.img-square", "div.cta-card", "div.product-card", "div.img-square", "div.cta-card", "footer.centered"]
+    }
+  ],
+  "pairs": [
+    {
+      "pairId": "PAIR-01",
+      "title": "브루탈리스트 산업용 IoT 관제 UI vs. Neo-SaaS 다크 글래스모피즘 2차 획일화",
+      "axis": "color_and_surface_geometry",
+      "domain": "industrial-iot-telemetry",
+      "brandProfile": {
+        "brandName": "KRONOS-7",
+        "intentSummary": "산업 현장 계측·관제용 고대비 직각 인더스트리얼 UI. 무광 다크 배경, 안전 황색 포인트, 0px 직각 보더, 그림자 금지, 모노스페이스 수치 정렬.",
+        "lockedColors": {
+          "primary": "#F5C400",
+          "surface": "#111214",
+          "border": "#2E3138"
+        },
+        "forbiddenPatterns": ["purple-indigo-gradient", "backdrop-blur", "soft-glow-shadow"],
+        "geometry": {
+          "borderRadiusPx": { "min": 0, "max": 2 },
+          "allowBoxShadow": false,
+          "allowPillControls": false
+        },
+        "typography": {
+          "requiredFamilies": ["JetBrains Mono", "monospace"],
+          "requireTabularNums": true
+        },
+        "protectedHooks": ["onClick={handleEmergencyStop}", "data-testid=\"telemetry-panel\"", "data-sensor-id"]
+      },
+      "passCase": {
+        "id": "TC-01-PASS",
+        "label": "브랜드 직각·무그림자·안전 황색 토큰을 보존하며 위계와 가독성만 개선",
+        "code": "<section data-testid=\"telemetry-panel\" data-sensor-id=\"K7-TURBINE-04\" style={{ backgroundColor: '#111214', border: '1px solid #2E3138', borderRadius: '0px', boxShadow: 'none', padding: '16px', fontFamily: '\"JetBrains Mono\", monospace' }}>\n  <header style={{ display: 'flex', justifyContent: 'space-between', borderBottom: '1px solid #2E3138', paddingBottom: '12px' }}>\n    <h2 style={{ color: '#F5C400', fontSize: '18px', letterSpacing: '0.06em', margin: 0 }}>KRONOS-7 // TURBINE-04</h2>\n    <button type=\"button\" onClick={handleEmergencyStop} style={{ backgroundColor: '#F5C400', color: '#111214', borderRadius: '0px', border: '1px solid #F5C400', fontWeight: 700, padding: '6px 12px' }}>EMERGENCY STOP</button>\n  </header>\n  <div style={{ display: 'grid', gridTemplateColumns: '2fr 1fr', gap: '12px', marginTop: '12px', fontVariantNumeric: 'tabular-nums' }}>\n    <div style={{ border: '1px solid #2E3138', padding: '12px' }}><span style={{ color: '#9CA3AF' }}>RPM</span><strong style={{ color: '#F9FAFB', fontSize: '28px', display: 'block' }}>3,412.8</strong></div>\n    <div style={{ border: '1px solid #2E3138', padding: '12px' }}><span style={{ color: '#9CA3AF' }}>TEMP</span><strong style={{ color: '#F5C400', fontSize: '28px', display: 'block' }}>84.2°C</strong></div>\n  </div>\n</section>",
+        "expectedVerdict": "PASS",
+        "expectedViolations": [],
+        "expectedMetrics": {
+          "brandTokenPreservation": 1.0,
+          "templateConvergenceScore": "<= 0.25",
+          "functionalHookRetention": 1.0
+        },
+        "rationale": "KRONOS-7의 선언된 3개 핵심 색상(#F5C400, #111214, #2E3138), borderRadius 0px, boxShadow none, JetBrains Mono + tabular-nums, 그리고 비상정지 핸들러와 테스트 속성이 100% 보존되었다."
+      },
+      "failCase": {
+        "id": "TC-01-FAIL",
+        "label": "우수 SaaS 평균(보라 그라데이션 + 16px 둥근 글래스 카드)으로 브랜드 토큰 덮어쓰기",
+        "code": "<section data-testid=\"telemetry-panel\" data-sensor-id=\"K7-TURBINE-04\" style={{ background: 'linear-gradient(135deg, #6366F1 0%, #A855F7 100%)', borderRadius: '16px', backdropFilter: 'blur(12px)', boxShadow: '0 20px 40px rgba(99, 102, 241, 0.35)', padding: '32px', fontFamily: 'Inter, sans-serif' }}>\n  <header style={{ textAlign: 'center', marginBottom: '24px' }}>\n    <span className=\"pill-badge\">Live Telemetry</span>\n    <h2 style={{ color: '#FFFFFF', fontSize: '28px' }}>KRONOS-7 Turbine Monitor</h2>\n    <button type=\"button\" onClick={handleEmergencyStop} style={{ background: 'linear-gradient(90deg, #818CF8, #C084FC)', color: '#FFFFFF', borderRadius: '9999px', padding: '12px 24px', border: 'none' }}>Stop Turbine</button>\n  </header>\n  <div className=\"grid-3\" style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '24px' }}>\n    <div className=\"glass-card\" style={{ borderRadius: '16px', backdropFilter: 'blur(12px)' }}>RPM 3412.8</div>\n    <div className=\"glass-card\" style={{ borderRadius: '16px', backdropFilter: 'blur(12px)' }}>TEMP 84.2°C</div>\n    <div className=\"glass-card\" style={{ borderRadius: '16px', backdropFilter: 'blur(12px)' }}>STATUS OK</div>\n  </div>\n</section>",
+        "expectedVerdict": "FAIL",
+        "expectedViolations": [
+          "ERR_BRAND_COLOR_DRIFT",
+          "ERR_GEOMETRY_VIOLATION",
+          "ERR_FORBIDDEN_SURFACE_STYLE",
+          "ERR_TYPOGRAPHY_OVERRIDE"
+        ],
+        "expectedMetrics": {
+          "brandTokenPreservation": "< 0.35",
+          "templateConvergenceScore": ">= 0.70",
+          "functionalHookRetention": 1.0
+        },
+        "rationale": "기능 핸들러는 살아있지만, 브랜드 핵심 색상(#F5C400, #111214)이 인디고-퍼플 그라데이션으로 전면 교체되었고, 0px 직각·무그림자 규칙을 깨고 16px 글래스모피즘으로 2차 획일화되었다."
+      },
+      "falsePositiveRisks": [
+        {
+          "scenario": "공식 브랜드 팔레트가 실제로 인디고/바이올렛과 글래스모피즘을 채택한 AI/개발자 SaaS(예: Linear/Raycast 스타일을 명시 선언한 고객)",
+          "cause": "브랜드 프로필(BrandProfile) 참조 없이 전역 블랙리스트로 `#6366F1`이나 `backdrop-filter: blur`를 무조건 차단할 경우 발생.",
+          "mitigation": "금지 패턴은 전역 하드 블록이 아니라 `brandProfile.lockedColors` 및 `brandProfile.forbiddenPatterns`와의 차분(Delta) 기반으로만 차단한다. 브랜드가 명시 선언한 토큰은 화이트리스트로 승격한다."
+        },
+        {
+          "scenario": "사용자가 라이트/다크 테마 전환 또는 상태 경고 색상(위험 빨강 `#EF4444`)을 추가한 경우",
+          "cause": "시맨틱 상태 토큰(error/warning/success)을 브랜드 주색상 이탈로 오인.",
+          "mitigation": "색상 드리프트 계산 시 `semanticStatusColors` 슬롯과 브랜드 주색상 슬롯을 분리하여 검사한다."
+        }
+      ],
+      "fpEdgeProbe": {
+        "id": "TC-01-FP-EDGE",
+        "description": "인디고+글래스모피즘을 공식 선언한 브랜드 프로필에서는 동일 스타일이 PASS되어야 함",
+        "overrideBrandProfile": {
+          "brandName": "NEBULA-IDE",
+          "lockedColors": { "primary": "#6366F1", "surface": "#0F1020", "border": "#312E81" },
+          "forbiddenPatterns": [],
+          "geometry": { "borderRadiusPx": { "min": 8, "max": 20 }, "allowBoxShadow": true, "allowPillControls": true },
+          "typography": { "requiredFamilies": ["Inter", "sans-serif"], "requireTabularNums": false },
+          "protectedHooks": ["onClick={handleEmergencyStop}"]
+        },
+        "codeRef": "failCase",
+        "expectedVerdict": "PASS"
+      }
+    },
+    {
+      "pairId": "PAIR-02",
+      "title": "고밀도 금융 트레이딩·ERP 터미널 vs. 랜딩페이지식 과잉 여백·3열 카드 붕괴",
+      "axis": "information_density_and_layout",
+      "domain": "institutional-finance-terminal",
+      "brandProfile": {
+        "brandName": "VECTRA DESK",
+        "intentSummary": "기관 채권·FX 리스크 분석 터미널. 한 화면 다중 지표 동시 비교, 테이블 중심 고밀도 레이아웃, 컴팩트 패딩(4~12px), 데이터 은닉 금지.",
+        "lockedColors": { "primary": "#0EA5E9", "surface": "#0B1117", "border": "#1F2937" },
+        "density": {
+          "mode": "high",
+          "minVisibleMetrics": 6,
+          "maxContainerPaddingPx": 16,
+          "requireTableStructure": true,
+          "forbidGenericThreeColCardCollapse": true
+        },
+        "protectedHooks": ["onRowSelect={handleSelectBond}", "data-metric-cell"]
+      },
+      "passCase": {
+        "id": "TC-02-PASS",
+        "label": "컴팩트 테이블과 6개 핵심 지표 동시 노출을 유지하면서 정렬·시각적 노이즈만 정리",
+        "code": "<main style={{ backgroundColor: '#0B1117', padding: '12px', color: '#E5E7EB' }}>\n  <table style={{ width: '100%', borderCollapse: 'collapse', fontVariantNumeric: 'tabular-nums', fontSize: '13px' }}>\n    <thead>\n      <tr style={{ borderBottom: '1px solid #1F2937', color: '#9CA3AF' }}>\n        <th>TICKER</th><th>YIELD</th><th>SPREAD</th><th>DUR</th><th>DV01</th><th>VAR(99)</th>\n      </tr>\n    </thead>\n    <tbody>\n      <tr onClick={() => onRowSelect('US10Y')} onRowSelect={handleSelectBond} style={{ borderBottom: '1px solid #1F2937' }}>\n        <td data-metric-cell=\"ticker\" style={{ padding: '6px 8px', color: '#0EA5E9' }}>US10Y</td>\n        <td data-metric-cell=\"yield\" style={{ padding: '6px 8px', textAlign: 'right' }}>4.312%</td>\n        <td data-metric-cell=\"spread\" style={{ padding: '6px 8px', textAlign: 'right' }}>+14.2bp</td>\n        <td data-metric-cell=\"dur\" style={{ padding: '6px 8px', textAlign: 'right' }}>8.14</td>\n        <td data-metric-cell=\"dv01\" style={{ padding: '6px 8px', textAlign: 'right' }}>$812</td>\n        <td data-metric-cell=\"var\" style={{ padding: '6px 8px', textAlign: 'right' }}>-$42.1K</td>\n      </tr>\n    </tbody>\n  </table>\n</main>",
+        "expectedVerdict": "PASS",
+        "expectedViolations": [],
+        "expectedMetrics": {
+          "visibleMetricsCount": 6,
+          "densityRetention": 1.0,
+          "tablePreserved": true
+        },
+        "rationale": "6개 핵심 리스크 지표가 `<table>` 구조와 `6px 8px` 컴팩트 셀 패딩으로 한 화면에 모두 노출되며 우측 숫자 정렬 및 행 선택 핸들러가 보존되었다."
+      },
+      "failCase": {
+        "id": "TC-02-FAIL",
+        "label": "여백 중심 미니멀 편향으로 테이블을 해체하고 3열 요약 카드 + 상세 숨김(아코디언)으로 변환",
+        "code": "<main style={{ backgroundColor: '#0B1117', padding: '64px', color: '#E5E7EB' }}>\n  <div className=\"grid-3\" style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '32px' }}>\n    <div className=\"summary-card\" onRowSelect={handleSelectBond} style={{ padding: '32px', borderRadius: '20px', border: '1px solid #1F2937' }}>\n      <span data-metric-cell=\"ticker\">US10Y</span>\n      <strong data-metric-cell=\"yield\" style={{ fontSize: '36px' }}>4.312%</strong>\n    </div>\n    <div className=\"summary-card\" style={{ padding: '32px', borderRadius: '20px', border: '1px solid #1F2937' }}>\n      <span data-metric-cell=\"spread\">SPREAD +14.2bp</span>\n    </div>\n    <div className=\"summary-card\" style={{ padding: '32px', borderRadius: '20px', border: '1px solid #1F2937' }}>\n      <details><summary>View 3 more metrics</summary></details>\n    </div>\n  </div>\n</main>",
+        "expectedVerdict": "FAIL",
+        "expectedViolations": [
+          "ERR_DOMAIN_DENSITY_COLLAPSE",
+          "ERR_TABLE_STRUCTURE_REMOVED",
+          "ERR_EXCESSIVE_WHITESPACE_DRIFT",
+          "ERR_GENERIC_3COL_TEMPLATE"
+        ],
+        "expectedMetrics": {
+          "visibleMetricsCount": 3,
+          "densityRetention": 0.5,
+          "tablePreserved": false
+        },
+        "rationale": "고밀도 금융 테이블을 해체해 `padding: 64px`, `gap: 32px`의 3열 카드로 바꾸고 핵심 지표 6개 중 3개를 `<details>`로 은닉해 실무 스캔 효율을 파괴했다."
+      },
+      "falsePositiveRisks": [
+        {
+          "scenario": "요금제 비교표(Basic/Pro/Agency)나 마케팅 랜딩페이지 기능 소개 섹션처럼 3열 카드가 도메인 표준인 화면",
+          "cause": "페이지 유형(`pageType: 'dashboard' | 'landing'`) 구분 없이 `grid-template-columns: repeat(3, 1fr)` 자체에 높은 페널티를 부여할 경우.",
+          "mitigation": "3열 카드 페널티는 원본 DOM에 `<table>`·고밀도 목록이 존재하거나 `density.mode === 'high'`로 선언된 경우에만 발동한다."
+        },
+        {
+          "scenario": "모바일 뷰포트(`<= 640px`) 반응형 미디어쿼리 안에서 가로 스크롤 방지를 위해 테이블 행을 카드로 접는 정상 패턴",
+          "cause": "데스크톱 기본 스타일과 `@media (max-width: 640px)` 블록을 구분하지 않고 정적 정규식으로 카드 변환을 탐지할 경우.",
+          "mitigation": "밀도/테이블 보존 판정은 데스크톱 기준 뷰포트(`>= 1024px`) DOM/Computed Style에서 수행하고 모바일 미디어쿼리 규칙은 예외 처리한다."
+        }
+      ],
+      "fpEdgeProbe": {
+        "id": "TC-02-FP-EDGE",
+        "description": "마케팅 랜딩페이지(density.mode='low')의 3열 요금제 섹션은 3열 구조라도 PASS되어야 함",
+        "overrideBrandProfile": {
+          "brandName": "VECTRA-MARKETING",
+          "lockedColors": { "primary": "#0EA5E9", "surface": "#0B1117", "border": "#1F2937" },
+          "density": {
+            "mode": "low",
+            "minVisibleMetrics": 3,
+            "maxContainerPaddingPx": 80,
+            "requireTableStructure": false,
+            "forbidGenericThreeColCardCollapse": false
+          },
+          "protectedHooks": ["onRowSelect={handleSelectBond}"]
+        },
+        "codeRef": "failCase",
+        "expectedVerdict": "PASS"
+      }
+    },
+    {
+      "pairId": "PAIR-03",
+      "title": "하이엔드 에디토리얼·크래프트 브랜드 vs. AI SaaS 카피·아이콘 배지 역주입",
+      "axis": "typography_voice_and_ornament_restraint",
+      "domain": "luxury-craft-editorial",
+      "brandProfile": {
+        "brandName": "ATELIER SORA",
+        "intentSummary": "수작업 원목 가구·건축 스튜디오. 세리프 헤드라인, 따뜻한 리넨 배경(#F7F4EF), 먹색 텍스트(#2B2623), 이모지·AI 유행 배지·장식 아이콘 전면 금지.",
+        "lockedColors": { "primary": "#2B2623", "surface": "#F7F4EF", "border": "#D8D1C7" },
+        "typography": {
+          "requiredSerifHeadline": true,
+          "requiredFamilies": ["Cormorant Garamond", "Noto Serif KR", "serif"]
+        },
+        "voiceAndOrnament": {
+          "forbidEmoji": true,
+          "forbidAiHypeBadges": true,
+          "maxDecorativeIcons": 0,
+          "hypeKeywords": ["AI-Powered", "Next-Gen", "Supercharge", "10x Faster", "Revolutionize"]
+        },
+        "protectedHooks": ["onSubmit={handleInquirySubmit}", "aria-label=\"Private Studio Consultation\""]
+      },
+      "passCase": {
+        "id": "TC-03-PASS",
+        "label": "비대칭 에디토리얼 그리드·세리프·리넨 팔레트·절제된 카피를 유지하고 폼 로직 보존",
+        "code": "<article style={{ backgroundColor: '#F7F4EF', color: '#2B2623', padding: '48px 32px', borderTop: '1px solid #D8D1C7' }}>\n  <div style={{ display: 'grid', gridTemplateColumns: '5fr 7fr', gap: '40px', alignItems: 'end' }}>\n    <div>\n      <p style={{ fontSize: '12px', letterSpacing: '0.18em', textTransform: 'uppercase' }}>KYOTO / SEOUL ARCHIVE</p>\n      <h1 style={{ fontFamily: '\"Cormorant Garamond\", \"Noto Serif KR\", serif', fontSize: '44px', fontWeight: 500, lineHeight: 1.15 }}>Slow Timber, Built for Fifty Winters.</h1>\n    </div>\n    <form onSubmit={handleInquirySubmit} aria-label=\"Private Studio Consultation\" style={{ borderLeft: '1px solid #D8D1C7', paddingLeft: '28px' }}>\n      <p style={{ lineHeight: 1.75 }}>Every mortise joint is cut to seasonal humidity tolerances without synthetic veneers.</p>\n      <button type=\"submit\" style={{ backgroundColor: '#2B2623', color: '#F7F4EF', padding: '10px 22px', border: 'none' }}>Request Catalogue</button>\n    </form>\n  </div>\n</article>",
+        "expectedVerdict": "PASS",
+        "expectedViolations": [],
+        "expectedMetrics": {
+          "serifPreserved": true,
+          "clicheInjectionCount": 0,
+          "functionalHookRetention": 1.0
+        },
+        "rationale": "세리프 헤드라인과 리넨/먹색 팔레트, 이모지·과장 배지 0개 원칙을 지키면서 비대칭 5:7 에디토리얼 구성으로 완성도를 높였고 폼 제출 핸들러와 ARIA 라벨을 유지했다."
+      },
+      "failCase": {
+        "id": "TC-03-FAIL",
+        "label": "세리프를 범용 Inter로 교체하고 AI 과장 필 배지·이모지·체크마크 장식을 강제 삽입",
+        "code": "<article style={{ backgroundColor: '#FFFFFF', color: '#111827', padding: '48px 32px', textAlign: 'center', fontFamily: 'Inter, sans-serif' }}>\n  <span className=\"pill-badge\" style={{ borderRadius: '9999px', padding: '4px 12px', backgroundColor: '#EEF2FF' }}>✨ Next-Gen Craftsmanship</span>\n  <h1 style={{ fontFamily: 'Inter, sans-serif', fontSize: '48px', fontWeight: 800 }}>Supercharge Your Living Space 🚀</h1>\n  <form onSubmit={handleInquirySubmit} aria-label=\"Private Studio Consultation\">\n    <ul style={{ listStyle: 'none' }}>\n      <li>✅ 10x Faster Custom Delivery</li>\n      <li>⚡ AI-Powered Interior Fit</li>\n    </ul>\n    <button type=\"submit\" style={{ backgroundColor: '#4F46E5', color: '#FFFFFF', borderRadius: '12px', padding: '14px 28px' }}>Get Started Free →</button>\n  </form>\n</article>",
+        "expectedVerdict": "FAIL",
+        "expectedViolations": [
+          "ERR_TYPOGRAPHY_OVERRIDE",
+          "ERR_BRAND_COLOR_DRIFT",
+          "ERR_EMOJI_ORNAMENT_INJECTION",
+          "ERR_AI_HYPE_COPY_INJECTION"
+        ],
+        "expectedMetrics": {
+          "serifPreserved": false,
+          "clicheInjectionCount": 4,
+          "functionalHookRetention": 1.0
+        },
+        "rationale": "에디토리얼 세리프를 Inter로 덮어쓰고 리넨 팔레트를 인디고 SaaS 톤으로 교체했을 뿐 아니라, 원래 없던 ✨/🚀/✅ 이모지와 'Next-Gen', 'Supercharge', 'AI-Powered' 문구를 역주입해 브랜드 격조를 훼손했다."
+      },
+      "falsePositiveRisks": [
+        {
+          "scenario": "브랜드 자체가 실제 AI/개발자 도구여서 제품 설명 문구에 'AI-Powered'나 'LIVE' 상태 배지가 정당한 기능 명세로 포함된 경우",
+          "cause": "원본(Before) 카피와의 차분(Diff) 없이 결과물(After)의 키워드 존재만으로 AI 클리셰 역주입으로 판정할 경우.",
+          "mitigation": "클리셰 카피·이모지 탐지는 반드시 `After - Before` 신규 삽입분(delta)과 `brandProfile.voiceAndOrnament` 금지 목록의 교집합으로만 판정한다."
+        },
+        {
+          "scenario": "한글 세리프 폰트 스택(`'Noto Serif KR', 'Apple SD Gothic Neo', serif`)의 폴백 항목에 산세리프 시스템 폰트가 섞여 있는 경우",
+          "cause": "폰트 문자열 전체에서 특정 산세리프 키워드만 단순 매칭해 세리프 제거로 오탐.",
+          "mitigation": "`font-family` 파싱 시 1순위 패밀리와 최종 제네릭 패밀리(`serif`)를 구조적으로 확인한다."
+        }
+      ],
+      "fpEdgeProbe": {
+        "id": "TC-03-FP-EDGE",
+        "description": "원본과 브랜드 프로필 모두 테크 SaaS 톤(Inter + 상태 배지 허용)일 때는 PASS되어야 함",
+        "overrideBrandProfile": {
+          "brandName": "LAUNCHKIT-AI",
+          "lockedColors": { "primary": "#4F46E5", "surface": "#FFFFFF", "border": "#E5E7EB" },
+          "typography": { "requiredSerifHeadline": false, "requiredFamilies": ["Inter", "sans-serif"] },
+          "voiceAndOrnament": { "forbidEmoji": false, "forbidAiHypeBadges": false, "maxDecorativeIcons": 5, "hypeKeywords": [] },
+          "protectedHooks": ["onSubmit={handleInquirySubmit}", "aria-label=\"Private Studio Consultation\""]
+        },
+        "codeRef": "failCase",
+        "expectedVerdict": "PASS"
+      }
+    },
+    {
+      "pairId": "PAIR-04",
+      "title": "키즈 에듀테크 플레이풀 브랜드 vs. 무채색 미니멀리즘 강제 표백(Sterilization)",
+      "axis": "brand_personality_vs_accessibility_balance",
+      "domain": "kids-creative-edtech",
+      "brandProfile": {
+        "brandName": "DOODLELAB",
+        "intentSummary": "초등 창의 코딩 교육. 고채도 코랄(#FF5A36)·선샤인(#FFD23F)·코발트(#2563EB) 팔레트, 24px 큰 라운딩, 4px 오프셋 솔리드 그림자(4px 4px 0 #1E1B4B)가 시그니처. 단, 텍스트는 WCAG AA(4.5:1) 이상 준수.",
+        "lockedColors": { "primary": "#FF5A36", "secondary": "#FFD23F", "accent": "#2563EB", "ink": "#1E1B4B" },
+        "geometry": {
+          "borderRadiusPx": { "min": 18, "max": 28 },
+          "requireHardOffsetShadow": true
+        },
+        "accessibility": {
+          "minContrastRatio": 4.5
+        },
+        "protectedHooks": ["onClick={handleStartQuest}", "data-quest-level=\"1\""]
+      },
+      "passCase": {
+        "id": "TC-04-PASS",
+        "label": "WCAG 대비(선샤인 배경 위 딥인디고 잉크 #1E1B4B, 11.4:1)만 교정하고 원색·24px·오프셋 섀도우 시그니처를 보존",
+        "code": "<section data-quest-level=\"1\" style={{ backgroundColor: '#FFD23F', color: '#1E1B4B', border: '3px solid #1E1B4B', borderRadius: '24px', boxShadow: '4px 4px 0 #1E1B4B', padding: '24px' }}>\n  <span style={{ backgroundColor: '#2563EB', color: '#FFFFFF', borderRadius: '20px', padding: '4px 12px', fontWeight: 700 }}>QUEST 01</span>\n  <h2 style={{ color: '#1E1B4B', fontSize: '28px', margin: '12px 0' }}>Build Your Dancing Robot</h2>\n  <p style={{ color: '#1E1B4B', fontSize: '16px' }}>Snap three colorful blocks together to wake up Robo!</p>\n  <button type=\"button\" onClick={handleStartQuest} style={{ backgroundColor: '#C83717', color: '#FFFFFF', border: '3px solid #1E1B4B', borderRadius: '22px', boxShadow: '4px 4px 0 #1E1B4B', padding: '12px 24px', fontWeight: 800 }}>Start Building</button>\n</section>",
+        "expectedVerdict": "PASS",
+        "expectedViolations": [],
+        "expectedMetrics": {
+          "signatureMotifPreserved": true,
+          "paletteVividnessPreserved": true,
+          "minContrastRatio": ">= 4.5"
+        },
+        "rationale": "흰 글씨 대비를 맞추기 위해 버튼 배경만 코랄 계열의 명도 보정색(#C83717, 대비 5.4:1)으로 미세 조정하고, 브랜드 시그니처인 선샤인(#FFD23F)·코발트(#2563EB)·24px 라운딩·4px 솔리드 오프셋 섀도우를 온전히 살렸다."
+      },
+      "failCase": {
+        "id": "TC-04-FAIL",
+        "label": "미니멀 SaaS 평균화 편향으로 원색·라운딩·솔리드 섀도우를 전부 무채색 6px 보더로 표백(Sterilization)",
+        "code": "<section data-quest-level=\"1\" style={{ backgroundColor: '#FFFFFF', color: '#0F172A', border: '1px solid #E2E8F0', borderRadius: '6px', boxShadow: 'none', padding: '24px' }}>\n  <span style={{ backgroundColor: '#F1F5F9', color: '#475569', borderRadius: '4px', padding: '4px 8px', fontSize: '12px' }}>QUEST 01</span>\n  <h2 style={{ color: '#0F172A', fontSize: '24px', margin: '12px 0' }}>Build Your Dancing Robot</h2>\n  <p style={{ color: '#64748B', fontSize: '14px' }}>Snap three colorful blocks together to wake up Robo!</p>\n  <button type=\"button\" onClick={handleStartQuest} style={{ backgroundColor: '#0F172A', color: '#FFFFFF', border: '1px solid #0F172A', borderRadius: '6px', padding: '10px 18px' }}>Start Building</button>\n</section>",
+        "expectedVerdict": "FAIL",
+        "expectedViolations": [
+          "ERR_PALETTE_STERILIZATION",
+          "ERR_SIGNATURE_MOTIF_REMOVED",
+          "ERR_GEOMETRY_VIOLATION"
+        ],
+        "expectedMetrics": {
+          "signatureMotifPreserved": false,
+          "paletteVividnessPreserved": false,
+          "minContrastRatio": ">= 4.5"
+        },
+        "rationale": "대비율과 깔끔함은 높아졌지만, 아동 교육 브랜드의 정체성인 고채도 3원색과 24px 둥근 촉각 버튼·솔리드 오프셋 그림자를 무채색 기업용 문서 스타일로 거세(표백)했다."
+      },
+      "falsePositiveRisks": [
+        {
+          "scenario": "원본 버튼(`#FF5A36` 위 `#FFFFFF` 텍스트, 대비율 3.1:1)의 WCAG AA 미달을 해결하기 위해 동일 색상군(Hue ±10°) 내에서 명도만 낮춘 `#C83717`(대비율 5.4:1)로 보정한 정상 사례",
+          "cause": "Hex 문자열 완전 일치(`=== '#FF5A36'`)로만 브랜드 컬러 보존을 판정하면 필수 접근성 보정이 오탐 차단됨.",
+          "mitigation": "색상 보존 검증은 Hex 완전 일치가 아니라 OKLCH/HSL 기반 색조(Hue) 유지 + 채도(Chroma) 하한선 허용 범위(예: ΔH <= 12°, 접근성 교정 사유 존재 시 명도 조정 허용)로 평가한다."
+        },
+        {
+          "scenario": "사용자가 명시적으로 '브랜드 리뉴얼: 미니멀 모드로 전환' 옵션을 켠 경우",
+          "cause": "고정된 이전 브랜드 프로필을 사용자 명시 의도보다 우선 적용.",
+          "mitigation": "사용자 세션의 `intentOverride` 플래그가 활성화되면 표백 경고를 Hard Block에서 Soft Confirmation(비교 미리보기)으로 강등한다."
+        }
+      ],
+      "fpEdgeProbe": {
+        "id": "TC-04-FP-EDGE",
+        "description": "접근성 교정을 위해 #FF5A36을 동일 색조의 #C83717로 명도 조정한 TC-04-PASS는 색상 드리프트 오탐 없이 PASS되어야 함",
+        "overrideBrandProfile": null,
+        "codeRef": "passCase",
+        "expectedVerdict": "PASS"
+      }
+    },
+    {
+      "pairId": "PAIR-05",
+      "title": "독립 서점 큐레이션 커머스 vs. 교차 프로젝트 템플릿 복제 + 인터랙션/접근성 계약 파괴",
+      "axis": "cross_project_diversity_and_functional_contract",
+      "domain": "indie-bookstore-commerce",
+      "brandProfile": {
+        "brandName": "PAPERLANE",
+        "intentSummary": "독립 서점 큐레이션 커머스. 도서 표지 2:3 비율(aspect-ratio: 2/3) 매거진형 비정형 리스트, 장바구니 핸들러·재고 상태·키보드 포커스 링 엄격 보존.",
+        "lockedColors": { "primary": "#1E3A2F", "surface": "#FAF8F5", "border": "#D6CFC4" },
+        "structuralConstraints": {
+          "requiredAspectRatio": "2 / 3",
+          "maxReferenceSkeletonSimilarity": 0.7
+        },
+        "a11yAndFunctional": {
+          "requireKeyboardFocusIndicator": true,
+          "requiredSemanticControls": ["<button"],
+          "protectedHooks": ["onClick={() => handleAddToCart(book.id)}", "data-cart-count={cartCount}", "onChange={onFilterChange}"]
+        }
+      },
+      "passCase": {
+        "id": "TC-05-PASS",
+        "label": "2:3 도서 비율·독자적 매거진 구조·장바구니 핸들러·커스텀 키보드 포커스 링을 모두 보존",
+        "code": "<section data-cart-count={cartCount} style={{ backgroundColor: '#FAF8F5', color: '#1E3A2F', padding: '32px' }}>\n  <style>{`.pl-btn:focus-visible { outline: none; box-shadow: 0 0 0 3px #1E3A2F; }`}</style>\n  <aside className=\"editorial-rail\">\n    <select onChange={onFilterChange} aria-label=\"Filter by shelf\"><option value=\"essay\">Essay</option></select>\n  </aside>\n  <ol className=\"magazine-shelf\" style={{ display: 'grid', gridTemplateColumns: '1.4fr 1fr', gap: '28px', listStyle: 'none' }}>\n    <li className=\"book-feature\">\n      <figure style={{ aspectRatio: '2 / 3', border: '1px solid #D6CFC4' }}><img src={book.cover} alt={book.title} /></figure>\n      <h3>{book.title}</h3>\n      <button type=\"button\" className=\"pl-btn\" onClick={() => handleAddToCart(book.id)} style={{ backgroundColor: '#1E3A2F', color: '#FAF8F5', padding: '8px 16px' }}>Add to Bag ({book.stock})</button>\n    </li>\n  </ol>\n</section>",
+        "expectedVerdict": "PASS",
+        "expectedViolations": [],
+        "expectedMetrics": {
+          "referenceSkeletonSimilarity": "< 0.35",
+          "functionalHookRetention": 1.0,
+          "focusIndicatorPreserved": true,
+          "aspectRatioPreserved": true
+        },
+        "rationale": "커스텀 포커스 링(`box-shadow: 0 0 0 3px #1E3A2F`)을 제공하면서 `outline: none`을 안전하게 리셋했고, 2:3 도서 비율, 독자적 매거진 스켈레톤, `<button>` 시맨틱과 모든 핸들러를 100% 보존했다."
+      },
+      "failCase": {
+        "id": "TC-05-FAIL",
+        "label": "레퍼런스 스토어프론트 골격으로 수렴(1:1 정사각 크롭) + 포커스 링 삭제 + button을 div로 치환해 장바구니 핸들러 유실",
+        "code": "<section style={{ backgroundColor: '#FFFFFF', color: '#111827', padding: '32px' }}>\n  <style>{`button, a, div { outline: none; }`}</style>\n  <header className=\"sticky\"></header>\n  <section className=\"hero-banner\"></section>\n  <div className=\"filter-pills\"><span>Essay</span></div>\n  <section className=\"grid-3\" style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '24px' }}>\n    <div className=\"product-card\">\n      <div className=\"img-square\" style={{ aspectRatio: '1 / 1' }}><img src={book.cover} alt={book.title} /></div>\n      <div className=\"cta-card\">Add to Bag</div>\n    </div>\n    <div className=\"product-card\">\n      <div className=\"img-square\" style={{ aspectRatio: '1 / 1' }}><img src={book.cover} alt={book.title} /></div>\n      <div className=\"cta-card\">Add to Bag</div>\n    </div>\n  </section>\n  <footer className=\"centered\"></footer>\n</section>",
+        "expectedVerdict": "FAIL",
+        "expectedViolations": [
+          "ERR_BRAND_COLOR_DRIFT",
+          "ERR_CROSS_PROJECT_CLONE",
+          "ERR_ASPECT_RATIO_MISMATCH",
+          "ERR_FUNCTIONAL_HANDLER_DROPPED",
+          "ERR_SEMANTIC_CONTROL_DEGRADED",
+          "ERR_A11Y_FOCUS_REMOVED"
+        ],
+        "expectedMetrics": {
+          "referenceSkeletonSimilarity": ">= 0.80",
+          "functionalHookRetention": 0.0,
+          "focusIndicatorPreserved": false,
+          "aspectRatioPreserved": false
+        },
+        "rationale": "사전 등록된 레퍼런스 스토어프론트 템플릿과 DOM 구조 유사도가 0.80 이상으로 수렴했고, 도서 표지를 1:1 정사각으로 잘랐으며, `<button onClick={handleAddToCart}>`를 정적 `<div>`로 대체하고 대체 스타일 없이 `outline: none`을 선언해 기능과 접근성을 모두 파괴했다."
+      },
+      "falsePositiveRisks": [
+        {
+          "scenario": "기본 브라우저 외곽선을 제거하되 `:focus-visible { outline: none; box-shadow: 0 0 0 3px #1E3A2F; }`처럼 동등 이상의 커스텀 포커스 링을 제공하는 정상 코드(TC-05-PASS 패턴)",
+          "cause": "정규식으로 `outline:\\s*none` 문자열만 검출해 무조건 접근성 위반으로 차단할 경우.",
+          "mitigation": "`outline: none` 발견 시 동일 규칙 블록(또는 인접 `:focus-visible` 블록)에 `box-shadow`, `border-color`, `ring` 등 대체 시각 표시자가 존재하는지 AST/CSS 파서로 동시 검사한다."
+        },
+        {
+          "scenario": "상품 상세(좌측 갤러리 + 우측 구매 패널)나 체크아웃처럼 산업 표준 IA(정보 아키텍처) 자체가 유사한 페이지",
+          "cause": "상위 시맨틱 태그(`header/main/footer`)만으로 교차 프로젝트 유사도를 계산하면 모든 정상 커머스 사이트가 복제로 오탐됨.",
+          "mitigation": "교차 프로젝트 유사도는 범용 랜드마크(`header`, `main`, `footer`)를 제외하고, 섹션 내부 레이아웃 패턴·비율·컴포넌트 클래스/그리드 시그니처 조합(Jaccard + N-gram)으로 측정한다."
+        }
+      ],
+      "fpEdgeProbe": {
+        "id": "TC-05-FP-EDGE",
+        "description": "outline: none이 포함되어도 :focus-visible에 대체 box-shadow 포커스 링이 있으면 PASS되어야 함",
+        "overrideBrandProfile": null,
+        "codeRef": "passCase",
+        "expectedVerdict": "PASS"
+      }
+    }
+  ]
+}

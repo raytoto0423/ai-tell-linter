@@ -1,0 +1,473 @@
+{
+ "mozilla": {
+  "scope": "full",
+  "autoApply": false,
+  "tokens": {
+   "fonts": [
+    {
+     "v": "Mozilla Text",
+     "n": 134
+    },
+    {
+     "v": "Mozilla Headline",
+     "n": 24
+    }
+   ],
+   "text": [
+    {
+     "v": "rgb(0, 0, 0)",
+     "n": 83
+    },
+    {
+     "v": "rgb(255, 255, 255)",
+     "n": 56
+    },
+    {
+     "v": "rgba(0, 0, 0, 0)",
+     "n": 8
+    },
+    {
+     "v": "rgb(65, 65, 65)",
+     "n": 8
+    },
+    {
+     "v": "rgb(179, 179, 179)",
+     "n": 3
+    }
+   ],
+   "bg": [
+    {
+     "v": "rgb(22, 22, 22)",
+     "n": 9
+    },
+    {
+     "v": "rgb(250, 250, 250)",
+     "n": 6
+    },
+    {
+     "v": "rgb(0, 210, 48)",
+     "n": 5
+    },
+    {
+     "v": "rgb(255, 255, 255)",
+     "n": 4
+    },
+    {
+     "v": "rgb(255, 241, 248)",
+     "n": 2
+    }
+   ],
+   "radii": [],
+   "gaps": [
+    {
+     "v": "4px",
+     "n": 8
+    },
+    {
+     "v": "12px",
+     "n": 6
+    },
+    {
+     "v": "64px",
+     "n": 2
+    },
+    {
+     "v": "48px",
+     "n": 1
+    }
+   ],
+   "scale": {
+    "h1": {
+     "size": "80px",
+     "weight": "600",
+     "lh": "80px",
+     "ls": "-0.8px"
+    },
+    "h2": {
+     "size": "24px",
+     "weight": "600",
+     "lh": "24px",
+     "ls": "-0.24px"
+    },
+    "p": {
+     "size": "18px",
+     "weight": "400",
+     "lh": "22.5px",
+     "ls": "normal"
+    },
+    "a": {
+     "size": "16px",
+     "weight": "700",
+     "lh": "20px",
+     "ls": "normal"
+    }
+   }
+  }
+ },
+ "github": {
+  "scope": "static tokens only (typography, color, spacing); exclude JS-rendered mascot/animation",
+  "autoApply": false,
+  "tokens": {
+   "fonts": [
+    {
+     "v": "Mona Sans",
+     "n": 262
+    },
+    {
+     "v": "Mona Sans VF",
+     "n": 55
+    },
+    {
+     "v": "Mona Sans Mono",
+     "n": 49
+    }
+   ],
+   "text": [
+    {
+     "v": "rgb(0, 0, 0)",
+     "n": 203
+    },
+    {
+     "v": "rgb(88, 99, 91)",
+     "n": 136
+    },
+    {
+     "v": "rgb(8, 135, 43)",
+     "n": 19
+    },
+    {
+     "v": "rgb(255, 255, 255)",
+     "n": 8
+    }
+   ],
+   "bg": [
+    {
+     "v": "rgb(255, 255, 255)",
+     "n": 42
+    },
+    {
+     "v": "rgb(242, 245, 243)",
+     "n": 27
+    },
+    {
+     "v": "rgb(200, 152, 253)",
+     "n": 13
+    },
+    {
+     "v": "color(srgb 0.838902 0.90902 0.858824)",
+     "n": 13
+    },
+    {
+     "v": "rgba(0, 0, 0, 0.06)",
+     "n": 12
+    }
+   ],
+   "radii": [
+    {
+     "v": "6px",
+     "n": 94
+    },
+    {
+     "v": "8px",
+     "n": 24
+    },
+    {
+     "v": "4px",
+     "n": 22
+    },
+    {
+     "v": "9999.01px",
+     "n": 19
+    }
+   ],
+   "gaps": [
+    {
+     "v": "12px",
+     "n": 79
+    },
+    {
+     "v": "4px",
+     "n": 51
+    },
+    {
+     "v": "6px",
+     "n": 48
+    },
+    {
+     "v": "8px",
+     "n": 28
+    }
+   ],
+   "scale": {
+    "h1": {
+     "size": "56px",
+     "weight": "440",
+     "lh": "61.6px",
+     "ls": "normal"
+    },
+    "h2": {
+     "size": "24px",
+     "weight": "600",
+     "lh": "36px",
+     "ls": "normal"
+    },
+    "p": {
+     "size": "18px",
+     "weight": "400",
+     "lh": "27px",
+     "ls": "0.18px"
+    },
+    "a": {
+     "size": "14px",
+     "weight": "400",
+     "lh": "21px",
+     "ls": "normal"
+    }
+   }
+  }
+ },
+ "stripe": {
+  "scope": "static tokens only; exclude JS-drawn hero artwork and live counter",
+  "autoApply": false,
+  "tokens": {
+   "fonts": [
+    {
+     "v": "sohne-var",
+     "n": 499
+    },
+    {
+     "v": "SourceCodePro",
+     "n": 5
+    }
+   ],
+   "text": [
+    {
+     "v": "rgb(80, 97, 122)",
+     "n": 165
+    },
+    {
+     "v": "rgb(6, 27, 49)",
+     "n": 118
+    },
+    {
+     "v": "rgb(100, 116, 141)",
+     "n": 67
+    },
+    {
+     "v": "rgb(83, 58, 253)",
+     "n": 44
+    },
+    {
+     "v": "rgb(255, 255, 255)",
+     "n": 26
+    }
+   ],
+   "bg": [
+    {
+     "v": "rgb(255, 255, 255)",
+     "n": 29
+    },
+    {
+     "v": "rgb(229, 237, 245)",
+     "n": 16
+    },
+    {
+     "v": "rgba(255, 255, 255, 0)",
+     "n": 14
+    },
+    {
+     "v": "rgb(248, 250, 253)",
+     "n": 11
+    },
+    {
+     "v": "rgb(83, 58, 253)",
+     "n": 10
+    }
+   ],
+   "radii": [
+    {
+     "v": "4px",
+     "n": 67
+    },
+    {
+     "v": "6px",
+     "n": 44
+    },
+    {
+     "v": "5px",
+     "n": 6
+    },
+    {
+     "v": "8px",
+     "n": 5
+    }
+   ],
+   "gaps": [
+    {
+     "v": "8px",
+     "n": 54
+    },
+    {
+     "v": "16px",
+     "n": 32
+    },
+    {
+     "v": "4px",
+     "n": 21
+    },
+    {
+     "v": "32px",
+     "n": 21
+    }
+   ],
+   "scale": {
+    "h1": {
+     "size": "48px",
+     "weight": "300",
+     "lh": "55.2px",
+     "ls": "-0.96px"
+    },
+    "h2": {
+     "size": "32px",
+     "weight": "300",
+     "lh": "35.2px",
+     "ls": "-0.64px"
+    },
+    "p": {
+     "size": "32px",
+     "weight": "300",
+     "lh": "35.2px",
+     "ls": "-0.64px"
+    },
+    "a": {
+     "size": "16px",
+     "weight": "400",
+     "lh": "normal",
+     "ls": "normal"
+    }
+   }
+  }
+ },
+ "linear": {
+  "scope": "full first-viewport + type scale; cause of earlier mismatch was runtime-injected <style> (172 rules), now restored via RUNTIME_CSS snapshot; verified pixel-identical at 375/1280 first viewport, equal page height, same fonts",
+  "autoApply": false,
+  "tokens": {
+   "fonts": [
+    {
+     "v": "Inter Variable",
+     "n": 196
+    },
+    {
+     "v": "Berkeley Mono",
+     "n": 1
+    }
+   ],
+   "text": [
+    {
+     "v": "rgb(138, 143, 152)",
+     "n": 84
+    },
+    {
+     "v": "rgb(247, 248, 248)",
+     "n": 35
+    },
+    {
+     "v": "rgb(208, 214, 224)",
+     "n": 34
+    },
+    {
+     "v": "rgb(8, 9, 10)",
+     "n": 15
+    },
+    {
+     "v": "rgb(98, 102, 109)",
+     "n": 9
+    }
+   ],
+   "bg": [
+    {
+     "v": "rgb(8, 9, 10)",
+     "n": 15
+    },
+    {
+     "v": "lch(10.149 0.689 272)",
+     "n": 9
+    },
+    {
+     "v": "rgb(35, 37, 42)",
+     "n": 6
+    },
+    {
+     "v": "rgba(255, 255, 255, 0.08)",
+     "n": 6
+    },
+    {
+     "v": "rgba(255, 255, 255, 0.05)",
+     "n": 5
+    }
+   ],
+   "radii": [
+    {
+     "v": "9999px",
+     "n": 51
+    },
+    {
+     "v": "5.52727px",
+     "n": 21
+    },
+    {
+     "v": "8px",
+     "n": 12
+    },
+    {
+     "v": "18.4242px",
+     "n": 9
+    }
+   ],
+   "gaps": [
+    {
+     "v": "5.52727px",
+     "n": 51
+    },
+    {
+     "v": "4px",
+     "n": 17
+    },
+    {
+     "v": "6px",
+     "n": 11
+    },
+    {
+     "v": "32px",
+     "n": 9
+    }
+   ],
+   "scale": {
+    "h1": {
+     "size": "44px",
+     "weight": "590",
+     "lh": "44px",
+     "ls": "-0.44px"
+    },
+    "h2": {
+     "size": "32px",
+     "weight": "590",
+     "lh": "40px",
+     "ls": "-0.16px"
+    },
+    "p": {
+     "size": "13.8182px",
+     "weight": "400",
+     "lh": "14.7394px",
+     "ls": "-0.152px"
+    },
+    "a": {
+     "size": "14px",
+     "weight": "510",
+     "lh": "21px",
+     "ls": "normal"
+    }
+   }
+  }
+ }
+}

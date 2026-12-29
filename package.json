@@ -1,0 +1,62 @@
+{
+  "name": "ai-tell-linter",
+  "version": "1.0.0",
+  "description": "Detect generic AI frontend tells, protect brand identity tokens, prevent second-order homogenization, and block functional/accessibility regressions.",
+  "type": "module",
+  "license": "MIT",
+  "keywords": [
+    "ai-tell",
+    "frontend",
+    "linter",
+    "design-system",
+    "brand-guard",
+    "accessibility",
+    "anti-homogenization",
+    "tailwind",
+    "css"
+  ],
+  "engines": {
+    "node": ">=18.18.0"
+  },
+  "main": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "ai-tell-linter": "./bin/ai-tell.mjs",
+    "ai-tell": "./bin/ai-tell.mjs"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.mjs"
+    },
+    "./rules": "./dist/rules.mjs",
+    "./guard": "./dist/guard.mjs",
+    "./policy": "./dist/policy.mjs",
+    "./brand": "./dist/brand-policy.mjs",
+    "./brand-extract": "./dist/brand-extract.mjs",
+    "./render": "./dist/render.mjs"
+  },
+  "files": [
+    "dist/**",
+    "bin/**",
+    "ai-tell-linter.html",
+    "README.md",
+    "LICENSE"
+  ],
+  "peerDependencies": {
+    "playwright-core": ">=1.40.0"
+  },
+  "peerDependenciesMeta": {
+    "playwright-core": {
+      "optional": true
+    }
+  },
+  "scripts": {
+    "build": "node guard/build-Gemini.mjs",
+    "sync": "node guard/sync-html.mjs",
+    "sync:check": "node guard/sync-html.mjs --check",
+    "test": "node --test guard/*.test.ts",
+    "check": "npm run build && npm run sync:check && npm test",
+    "prepack": "npm run build && npm run sync:check"
+  }
+}

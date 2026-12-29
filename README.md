@@ -1,0 +1,127 @@
+# AI-Tell Linter & Brand Guard
+
+프론트엔드 코드(HTML · CSS · JSX · TSX · Tailwind · Vue · Svelte)에서 **AI 기본값 흔적(AI-Tell)** 을 정적 진단하고, 디자인 수정 전후의 **브랜드 고유 의도·기존 기능·접근성**을 보호하며 **2차 획일화(평균적 우수 디자인으로의 수렴)** 를 차단하는 제로 의존성 도구입니다.
+
+## 핵심 원칙
+
+1. **브랜드 고유 의도 최우선**: 우수 디자인의 평균을 학습해 또 다른 획일화를 만들지 않습니다. 브랜드가 선언한 토큰(허용 토큰·잠긴 브랜드 프로필)은 항상 우선합니다.
+2. **기능·접근성 회귀 차단**: 디자인이 아무리 깔끔해도 이벤트 핸들러, 폼, 링크, `id`/`data-testid`, ARIA, 키보드 포커스, 모바일 터치·가로 넘침을 망가뜨리면 `block`으로 차단합니다.
+3. **검증 누락 시 자동 적용 금지**: 필수 검증(브라우저 렌더링·동작 테스트·정책 비교)이 빠지면 통과시키지 않고 `review`(`autoApply: false`)로 보류합니다.
+
+---
+
+## 빠른 시작
+
+### 1. CLI 사용 (Node.js >= 18.18, 기본 기능 제로 의존성)
+
+```bash
+# 15개 규칙 목록 확인
+npx ai-tell rules
+
+# 파일 또는 디렉터리 정적 린트 (CI 임계값: 39점 초과 시 exit code 1)
+npx ai-tell lint src/ --max-score 39 --allow "Inter,rounded-xl"
+
+# JSON / Markdown 리포트 출력
+npx ai-tell lint src/Landing.tsx --format markdown
+
+# 디자인 변경 전/후 정적 가드 (기능 삭제·브랜드 서명 훼손 시 exit code 1)
+npx ai-tell guard before.html after.html --signature "#b6361b,Fraunces" --forbidden "from-purple"
+
+# 실제 브라우저 렌더링·모바일/PC 가로 넘침·터치 타겟·키보드 포커스까지 검증 (playwright-core 필요)
+npx ai-tell guard before.html after.html --render --profile brand-profile.json
+
+# 페이지에서 브랜드 토큰 프로필 추출 (autoApply는 항상 false로 초기화)
+npx ai-tell profile page.html --render --out brand-profile.json
+```
+
+### 2. 브라우저 웹 앱 (설치 없이 100% 로컬 실행)
+
+`ai-tell-linter.html`을 브라우저에서 바로 열면 서버 전송 없이 두 가지 도구를 사용할 수 있습니다.
+- **정적 린터**: 코드 붙여넣기 · 파일 드래그 앤 드롭 · 브랜드 허용 토큰 · 규칙 15개 토글 · JSON/Markdown 내보내기 · 링크 공유
+- **변경 가드 (Before → After)**: 브랜드 서명 유지율(접근성 명도 보정 허용) · 금지 토큰 · 기능 요소 손실 차단 · AI 기본값 잔존율 판정
+
+### 3. Node.js API
+
+```js
+import { analyze, guardChange, guardAll, renderAudit, AUDIT_TEST_IDS } from 'ai-tell-linter';
+
+// 1) 정적 린트
+const lint = analyze(code, ['Inter']);
+console.log(lint.score, lint.results.map((r) => r.rule.id));
+
+// 2) 변경 전/후 정적 가드
+const report = guardChange({
+  before,
+  after,
+  brand: { name: 'Studio', signature: ['#b6361b', 'Fraunces'], allowed: [], forbidden: ['from-purple'] },
+});
+console.log(report.verdict, report.violations);
+
+// 3) 렌더링·동작 검증 통합 가드 (playwright-core 설치 시)
+const [bSnap, aSnap] = await Promise.all([renderAudit('before.html'), renderAudit('after.html')]);
+const full = guardAll({
+  before,
+  after,
+  brand: { name: 'Studio', signature: [], allowed: [], forbidden: [] },
+  policy: {
+    brand: {},
+    axes: ['font', 'layout', 'radius', 'density', 'surface'],
+    templates: {
+      aiHeroCenter: { font: 'inter', layout: 'center', radius: 'round', density: 'airy', surface: 'gradient' },
+    },
+    checks: AUDIT_TEST_IDS,
+  },
+  beforeSnapshot: bSnap,
+  afterSnapshot: aSnap,
+});
+console.log(full.decision, full.autoApply);
+```
+
+---
+
+## 15개 AI-Tell 규칙 (18개 공개 사이트 실측 보정)
+
+| ID | 규칙 | 가중치 | 최소 건수 |
+|---|---|---:|---:|
+| `gradient` | 보라·인디고 그라데이션 | 12 | 1 |
+| `copy` | 상투적인 마케팅 카피 (`Revolutionize`, `Seamless`, `혁신적인` 등) | 10 | 1 |
+| `gradtext` | 그라데이션 글자 (`bg-clip-text`) | 8 | 1 |
+| `grid3` | 3열 균일 카드 그리드 (`grid-cols-3`, `repeat(3, 1fr)`) | 8 | 1 |
+| `palette` | 기본 회색 팔레트만 사용 (커스텀 hex/CSS 변수 없음) | 7 | 6 |
+| `radius` | 모든 요소에 같은 큰 둥근 모서리 (`rounded-xl/2xl/3xl`) | 6 | 4 |
+| `shadow` | 그림자 남발 (`shadow-lg/xl/2xl`) | 6 | 3 |
+| `emoji` | UI 안의 이모지 (©®™▶✓ 기호 오탐 제외) | 6 | 3 |
+| `icons` | 아이콘 라이브러리 과다 import (5개 이상) | 6 | 1 |
+| `ctapair` | “시작하기 + 더 알아보기” 인접 버튼 한 쌍 (500자 이내) | 6 | 1 |
+| `glass` | 글래스모피즘 (`backdrop-blur` + 반투명 패널) | 6 | 1 |
+| `blob` | 흐릿한 장식 원 (`blur-2xl/3xl`) | 6 | 1 |
+| `inter` | Inter 단일 폰트 (다른 서체·serif·mono 조합 없음) | 5 | 1 |
+| `motion` | 의미 없는 움직임 (`animate-pulse/bounce`, `hover:scale`, `transition-all`) | 4 | 4 |
+| `space` | 과도하게 넓은 구획 여백 (`py-24/28/32`) | 4 | 3 |
+
+### 실측 보정 근거 (18개 공개 사이트)
+- **사람이 만든 사이트 13곳** (Hacker News, Wikipedia, Craigslist, GOV.UK, The Guardian, BBC, Stripe, Linear, GitHub, Mozilla, Basecamp, Ars Technica, python.org): **0~26점** (특징 0~3개)
+- **기본 디자인시스템 / AI 도구 사이트 5곳** (Vercel, Tailwind CSS, shadcn/ui, Lovable, v0): **42~66점** (특징 7~9개)
+
+---
+
+## GitHub Actions CI 연동 예시
+
+```yaml
+- name: AI-Tell Linter
+  run: npx ai-tell lint src/ --max-score 39 --format markdown
+```
+
+## 개발 및 검증 스크립트
+
+```bash
+npm run build       # guard/*.ts, *.mts, *.mjs -> dist/*.mjs + dist/index.d.ts (제로 의존성)
+npm run sync        # guard/rules.mjs -> ai-tell-linter.html 규칙 동기화
+npm run sync:check  # HTML과 rules.mjs 일치 검증
+npm test            # 전체 단위·브랜드·렌더링·CLI 테스트 실행
+npm run check       # build + sync:check + test 일괄 검증
+```
+
+## 라이선스
+
+MIT
