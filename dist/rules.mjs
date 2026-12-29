@@ -161,10 +161,11 @@ export function analyze(code, allowed = [], disabled = new Set()) {
   return { results, score: Math.min(100, results.reduce((s, x) => s + x.rule.w, 0)) };
 }
 
+// 점수는 '디자인 획일성(기본값 반복) 신호'이지 AI 생성 여부 판별이 아니다(벤치마크 6~7차: 짧은 사람 사이트 오탐 14.8%, 긴 AI 페이지 98% 미탐).
 export function verdict(s) {
   // 구간은 실제 사이트 측정으로 보정: 사람이 만든 사이트 13곳은 0~26점, 기본 디자인시스템·AI 도구 사이트 5곳은 42~66점
-  if (s <= 25) return '사람 손맛에 가깝습니다';
-  if (s <= 39) return '기본값 티가 조금 남아 있습니다';
-  if (s <= 60) return 'AI틱합니다 — 기본값이 많이 보입니다';
-  return 'AI 자동 생성 티가 강합니다';
+  if (s <= 25) return '획일적 기본값 신호가 적습니다';
+  if (s <= 39) return '획일적 기본값 신호가 조금 있습니다';
+  if (s <= 60) return '획일적 기본값 신호가 많습니다';
+  return '획일적 기본값 신호가 매우 많습니다';
 }

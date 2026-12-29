@@ -24,7 +24,7 @@ const DEFAULT_TEMPLATES = {
 };
 const AXES = ['font', 'layout', 'radius', 'density', 'surface'];
 
-const HELP = `ai-tell-linter v${PKG.version} — AI 기본값 탐지 · 브랜드 의도 보존 · 기능/접근성 회귀 차단
+const HELP = `ai-tell-linter v${PKG.version} — 디자인 획일성 진단 · 브랜드 의도 보존 · 기능/접근성 회귀 차단
 
 사용법:
   ai-tell lint <파일|폴더...> [옵션]
@@ -53,6 +53,8 @@ const HELP = `ai-tell-linter v${PKG.version} — AI 기본값 탐지 · 브랜�
     15개 AI-Tell 규칙 목록과 가중치·수정 가이드 출력
 
   ai-tell --help | --version
+
+참고: 점수는 '획일적 기본값 신호'이며 AI 생성 여부 판별기가 아닙니다(실험 기능, 독립 검증 전).
 `;
 
 function parseArgs(argv) {
