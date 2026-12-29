@@ -8,9 +8,9 @@ import { fingerprint, THRESHOLDS } from './guard.ts';
 test('린터 HTML 의 규칙 코드는 rules.mjs 와 같다 (어긋나면 node sync-html.mjs)', () => {
   assert.equal(sync(true), true);
 });
-test('규칙은 16개이고 guard 지문 id 가 모두 다르다', () => {
-  assert.equal(RULES.length, 16);
-  assert.equal(new Set(RULES.map((r: any) => r.fid)).size, 16);
+test('규칙은 17개이고 guard 지문 id 가 모두 다르다', () => {
+  assert.equal(RULES.length, 17);
+  assert.equal(new Set(RULES.map((r: any) => r.fid)).size, 17);
 });
 test('오탐 회귀: ©®™ ▶ ✓ 는 이모지가 아니고, CSS 변수 이름 --x-shadow-lg 는 그림자 클래스가 아니다', () => {
   const code = `© 2026 Acme® ™ ▶ ✓ ✔ → :root{--hds-color-shadow-lg-top:#000;--a-shadow-xl:1} a{--drop-shadow-2xl:1} <p>© ® ™ ▶ ✓ ✔</p>`;

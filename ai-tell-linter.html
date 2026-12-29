@@ -304,6 +304,16 @@ const RULES = [
       if (c.length > 30000) return [];
       return T.flatMap((r) => scan(c, r).slice(0, 1));
     } },
+  { id: 'smallbundle', fid: 'small-page-defaults', name: '소형 페이지 즉석 스타일 묶음', w: 32, min: 5,
+    why: '어두운 배경, hover, cursor:pointer, transition, flex, gap, rgba, px 패딩이 작은 단일 페이지에 5가지 이상 겹치고 box-sizing 초기화가 없습니다.',
+    fix: '박스 모델 초기화와 디자인 토큰(색·간격·반경)을 먼저 정하고, 상호작용 스타일은 필요한 요소에만 쓰세요.',
+    // dev 측정(websim 400 vs 사람 102): 임계 5 + box-sizing 없음에서 재현율 0.83, 오탐 3/102(기존과 동일). box-sizing 조건은 사람 튜토리얼 페이지에 맞춘 약한 신호라 일반화는 미검증.
+    test: (c) => {
+      if (c.length > 30000 || /box-sizing/i.test(c)) return [];
+      const T = [/background(?:-color)?\s*:\s*(?:#[0-2][0-9a-f]{2,5}\b|#000|black)/i, /:hover/i, /cursor\s*:\s*pointer/i, /transition\s*:/i, /display\s*:\s*flex/i,
+        /gap\s*:\s*\d+px/i, /rgba\(/i, /padding\s*:\s*\d+px/i, /<canvas/i, /opacity\s*:/i];
+      return T.flatMap((r) => scan(c, r).slice(0, 1));
+    } },
 ];
 
 /** 규칙 하나를 돌린다: 허용 토큰(match 에 포함되면 제외)을 거른 뒤 min 개 이상이어야 해당. */

@@ -15,7 +15,7 @@
 ### 1. CLI 사용 (Node.js >= 18.18, 기본 기능 제로 의존성)
 
 ```bash
-# 15개 규칙 목록 확인
+# 17개 규칙 목록 확인
 npx ai-tell-linter rules
 
 # 파일 또는 디렉터리 정적 린트 (CI 임계값: 39점 초과 시 exit code 1)
@@ -38,7 +38,7 @@ npx ai-tell-linter profile page.html --render --out brand-profile.json
 ### 2. 브라우저 웹 앱 (설치 없이 100% 로컬 실행)
 
 `ai-tell-linter.html`을 브라우저에서 바로 열면 서버 전송 없이 두 가지 도구를 사용할 수 있습니다.
-- **정적 린터**: 코드 붙여넣기 · 파일 드래그 앤 드롭 · 브랜드 허용 토큰 · 규칙 15개 토글 · JSON/Markdown 내보내기 · 링크 공유
+- **정적 린터**: 코드 붙여넣기 · 파일 드래그 앤 드롭 · 브랜드 허용 토큰 · 규칙 17개 토글 · JSON/Markdown 내보내기 · 링크 공유
 - **변경 가드 (Before → After)**: 브랜드 서명 유지율(접근성 명도 보정 허용) · 금지 토큰 · 기능 요소 손실 차단 · AI 기본값 잔존율 판정
 
 ### 3. Node.js API
@@ -80,7 +80,7 @@ console.log(full.decision, full.autoApply);
 
 ---
 
-## 15개 AI-Tell 규칙 (18개 공개 사이트 실측 보정)
+## 17개 AI-Tell 규칙 (18개 공개 사이트 실측 보정)
 
 | ID | 규칙 | 가중치 | 최소 건수 |
 |---|---|---:|---:|
