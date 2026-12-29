@@ -48,3 +48,17 @@
 
 - 해석: 새 시드 2벌에서도 F1 0.88~0.89로 일정 → websim 표본 추출에 대한 과적합은 작다(dev와 약 0.01~0.02 차이).
 - 남은 위험(이 점검으로는 못 잼): ① 사람 대조군이 dev/test 모두 같은 튜토리얼류 소규모 세트라 오탐률(4/89)이 과소·과대일 수 있다. ② 30KB 초과 websim(sonnet 16개)은 0/16 탐지, gpt-4o 소형은 0.58 → 규칙이 sonnet 소형 페이지에 치우침. ③ websim 밖 AI 도구 일반화 미검증.
+
+## 4차 (2026-12-30): WebSight 외부 생성기 일반화 측정 (규칙 수정 없음)
+- 출처: HuggingFaceM4/WebSight(CC-BY-4.0, 출처 표기 필요) 첫 shard 각 1개. v0.1 `train-00000-of-00071`(11,592행), v0.2 `train-00000-of-00738`(2,606행). 전부 AI 생성이라 재현율만 측정 가능(정밀도·오탐률은 알 수 없음).
+- 추출: `benchmark/websight-extract-Claude.py`, 시드 `websight-v01-test`/`websight-v02-test`, 각 400개(중복·빈 HTML 제외). 채점: `benchmark/websight-score-Claude.mjs`. 표본 폴더는 용량상 git 제외.
+- 규칙 17개, 임계값 점수>30. 모든 표본이 30KB 이하(중앙값 1.4~1.6KB).
+
+| 세트 | 재현율 | 95% 구간 | 임계값 20 |
+|---|---|---|---|
+| WebSight v0.1 (인라인 style) | 0.030 (12/400) | [0.017, 0.052] | 0.030 |
+| WebSight v0.2 (Tailwind CDN) | 0.000 (0/400) | [0.000, 0.010] | 0.003 |
+
+- 발동 규칙: v0.1은 copy 16, smallbundle 10, grid3 7, inlinedef 3. v0.2는 palette 76, grid3 26, copy 12 등이지만 단독으로는 30점을 못 넘음.
+- 해석: websim으로 맞춘 inlinedef·smallbundle은 WebSight로 일반화되지 않는다. 앞선 dev·test F1 0.8대는 "websim 생성물 탐지"이지 "AI 생성 일반 탐지"가 아니다. WebSight는 1~2KB의 극히 짧은 합성 페이지라 "랜딩페이지 AI 티"와 영역이 다를 가능성도 있다(미확인).
+- 한계: 한 shard만 사용(표본 편향 가능). 이 세트를 보고 규칙을 고치면 test 오염이므로, 개선하려면 다른 shard나 새 시드로 다시 뽑을 것.
