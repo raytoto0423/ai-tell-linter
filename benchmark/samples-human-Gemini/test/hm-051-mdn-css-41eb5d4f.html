@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8"/>
+    <title>Selectors: Combinators</title>
+    <style>
+/* Some default styling for cookbook examples */
+/* 
+rgb(53,43,34)
+rgb(75,70,74)
+rgb(95,97,110)
+rgb(137,151,188)
+rgb(160,178,226)
+*/
+body { 
+    background-color: #fff;
+    color: #333;
+    font: 1.2em / 1.5 Helvetica Neue, Helvetica, Arial, sans-serif;
+    padding: 0;
+    margin: 0;
+}
+
+/* styles for the editor */
+
+.playable {
+    font-family: monospace;
+    display: block;
+    margin-bottom: 10px;
+    background-color: #F4F7F8;
+    border: none;
+    border-left: 6px solid #558ABB;
+    color: #4D4E53;
+    width: 90%;
+    max-width: 700px;
+    padding: 10px 10px 0px;
+    font-size: 90%;
+  }
+
+  .playable-css {
+    height: 80px;
+  }
+
+  .playable-html {
+    height: 160px;
+  }
+
+  .playable-buttons {
+    text-align: right;
+    width: 90%;
+    max-width: 700px;
+    padding: 5px 10px 5px 26px;
+    font-size: 100%;
+  }
+
+  .preview {
+    width: 90%;
+    max-width: 700px;
+    border: 1px solid #4D4E53;
+    border-radius: 2px;
+    padding: 10px 14px 10px 10px;
+    margin-bottom: 10px;
+  }
+
+  .preview input {
+    display: block;
+    margin: 5px;
+  }
+
+</style>
+    <style>
+      body {
+        background-color: #fff;
+        color: #333;
+        font: 1.2em / 1.5 Helvetica Neue, Helvetica, Arial, sans-serif;
+        padding: 1em;
+        margin: 0;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      h2 {
+        margin: 0;
+      }
+    </style>
+
+    <style class="editable"></style>
+  </head>
+
+  <body>
+
+    <div class="container">
+      <h2>This is a heading</h2>
+      <p>This paragraph comes after the heading.</p>
+      <p>This is the second paragraph.</p>
+
+      <h2>Another heading</h2>
+      <p>This paragraph comes after the heading.</p>
+
+      <ul class="list">
+        <li>One</li>
+        <li>Two
+          <ul>
+            <li>2.1</li>
+            <li>2.2</li>
+          </ul>
+        </li>
+        <li>Three</li>
+      </ul>
+
+    </div>
+
+  </body>
+
+</html>

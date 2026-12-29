@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Values and Units: color hsl codes</title>
+    <style>
+/* Some default styling for cookbook examples */
+/* 
+rgb(53,43,34)
+rgb(75,70,74)
+rgb(95,97,110)
+rgb(137,151,188)
+rgb(160,178,226)
+*/
+body { 
+    background-color: #fff;
+    color: #333;
+    font: 1.2em / 1.5 Helvetica Neue, Helvetica, Arial, sans-serif;
+    padding: 0;
+    margin: 0;
+}
+
+/* styles for the editor */
+
+.playable {
+    font-family: monospace;
+    display: block;
+    margin-bottom: 10px;
+    background-color: #F4F7F8;
+    border: none;
+    border-left: 6px solid #558ABB;
+    color: #4D4E53;
+    width: 90%;
+    max-width: 700px;
+    padding: 10px 10px 0px;
+    font-size: 90%;
+  }
+
+  .playable-css {
+    height: 80px;
+  }
+
+  .playable-html {
+    height: 160px;
+  }
+
+  .playable-buttons {
+    text-align: right;
+    width: 90%;
+    max-width: 700px;
+    padding: 5px 10px 5px 26px;
+    font-size: 100%;
+  }
+
+  .preview {
+    width: 90%;
+    max-width: 700px;
+    border: 1px solid #4D4E53;
+    border-radius: 2px;
+    padding: 10px 14px 10px 10px;
+    margin-bottom: 10px;
+  }
+
+  .preview input {
+    display: block;
+    margin: 5px;
+  }
+
+</style>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      .box {
+        padding: 10px;
+        margin: 1em 0;
+        border-radius: 0.5em;
+      }
+    </style>
+
+    <style class="editable">
+      .one {
+        background-color: hsl(188, 97%, 28%);
+      }
+
+      .two {
+        background-color: hsl(321, 47%, 57%);
+      }
+
+      .three {
+        background-color: hsl(174, 77%, 31%);
+      }
+    </style>
+  </head>
+
+  <body>
+    <section class="preview">
+      <div class="wrapper">
+        <div class="box one">hsl(188, 97%, 28%)</div>
+        <div class="box two">hsl(321, 47%, 57%)</div>
+        <div class="box three">hsl(174,77%,31%)</div>
+      </div>
+    </section>
+
+    <textarea class="playable playable-css" style="height: 240px;">
+.one {
+  background-color: hsl(188, 97%, 28%);
+}
+
+.two {
+  background-color: hsl(321, 47%, 57%);
+}
+
+.three {
+  background-color: hsl(174, 77%, 31%);
+}
+    </textarea>
+
+    <textarea class="playable playable-html" style="height: 130px;">
+<div class="wrapper">
+  <div class="box one">hsl(188, 97%, 28%)</div>
+  <div class="box two">hsl(321, 47%, 57%)</div>
+  <div class="box three">hsl(174, 77%, 31%)</div>
+</div>
+    </textarea>
+
+    <div class="playable-buttons">
+      <input id="reset" type="button" value="Reset" />
+    </div>
+  </body>
+  <script src="../playable.js"></script>
+</html>

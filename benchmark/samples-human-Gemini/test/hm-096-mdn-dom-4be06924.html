@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
+    <meta name="viewport" content="width=device-width" />
+
+    <title>Object-fit gallery Fetch()</title>
+
+    <style>
+html {
+  margin: 0;
+  background: black;
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  width: 100%;
+  height: inherit;
+}
+
+/* the three main rows going down the page */
+
+body > div {
+  height: 25%;
+}
+
+.thumb {
+  float: left;
+  width: 25%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.main {
+  display: none;
+}
+
+.blowup {
+  display: block;
+  position: absolute;
+  object-fit: contain;
+  object-position: center;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2000;
+}
+
+.darken {
+  opacity: 0.4;
+}
+
+</style>
+  </head>
+
+  <body>
+    <div class="top-row">
+      <img class="thumb" />
+      <img class="thumb" />
+      <img class="thumb" />
+      <img class="thumb" />
+    </div>
+    <div class="second-row">
+      <img class="thumb" />
+      <img class="thumb" />
+      <img class="thumb" />
+      <img class="thumb" />
+    </div>
+    <div class="third-row">
+      <img class="thumb" />
+      <img class="thumb" />
+      <img class="thumb" />
+      <img class="thumb" />
+    </div>
+    <div class="bottom-row">
+      <img class="thumb" />
+      <img class="thumb" />
+      <img class="thumb" />
+      <img class="thumb" />
+    </div>
+    <img class="main" />
+  </body>
+  <script src="main.js"></script>
+</html>

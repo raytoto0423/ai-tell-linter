@@ -1,0 +1,895 @@
+{
+  "note": "Pre-AI human control test split (Gemini collector, holdout)",
+  "samples": [
+    {
+      "id": "human-50projects50days-77fc5103",
+      "file": "test/hm-001-50projects50days-77fc5103.html",
+      "label": "human",
+      "source": "50projects50days (MIT)",
+      "split": "test",
+      "repo": "https://github.com/bradtraversy/50projects50days",
+      "origPath": "faq-collapse/index.html",
+      "commitDate": "2022-09-19T09:24:44-04:00"
+    },
+    {
+      "id": "human-50projects50days-42ad56a1",
+      "file": "test/hm-003-50projects50days-42ad56a1.html",
+      "label": "human",
+      "source": "50projects50days (MIT)",
+      "split": "test",
+      "repo": "https://github.com/bradtraversy/50projects50days",
+      "origPath": "insect-catch-game/index.html",
+      "commitDate": "2022-09-19T09:24:44-04:00"
+    },
+    {
+      "id": "human-50projects50days-13e130f3",
+      "file": "test/hm-005-50projects50days-13e130f3.html",
+      "label": "human",
+      "source": "50projects50days (MIT)",
+      "split": "test",
+      "repo": "https://github.com/bradtraversy/50projects50days",
+      "origPath": "animated-navigation/index.html",
+      "commitDate": "2022-09-19T09:24:44-04:00"
+    },
+    {
+      "id": "human-50projects50days-165a7616",
+      "file": "test/hm-007-50projects50days-165a7616.html",
+      "label": "human",
+      "source": "50projects50days (MIT)",
+      "split": "test",
+      "repo": "https://github.com/bradtraversy/50projects50days",
+      "origPath": "good-cheap-fast/index.html",
+      "commitDate": "2022-09-19T09:24:44-04:00"
+    },
+    {
+      "id": "human-50projects50days-b3f810fb",
+      "file": "test/hm-009-50projects50days-b3f810fb.html",
+      "label": "human",
+      "source": "50projects50days (MIT)",
+      "split": "test",
+      "repo": "https://github.com/bradtraversy/50projects50days",
+      "origPath": "password-strength-background/index.html",
+      "commitDate": "2022-09-19T09:24:44-04:00"
+    },
+    {
+      "id": "human-50projects50days-be446729",
+      "file": "test/hm-011-50projects50days-be446729.html",
+      "label": "human",
+      "source": "50projects50days (MIT)",
+      "split": "test",
+      "repo": "https://github.com/bradtraversy/50projects50days",
+      "origPath": "movie-app/index.html",
+      "commitDate": "2022-09-19T09:24:44-04:00"
+    },
+    {
+      "id": "human-50projects50days-b72ffd06",
+      "file": "test/hm-013-50projects50days-b72ffd06.html",
+      "label": "human",
+      "source": "50projects50days (MIT)",
+      "split": "test",
+      "repo": "https://github.com/bradtraversy/50projects50days",
+      "origPath": "animated-countdown/index.html",
+      "commitDate": "2022-09-19T09:24:44-04:00"
+    },
+    {
+      "id": "human-50projects50days-6aac4631",
+      "file": "test/hm-015-50projects50days-6aac4631.html",
+      "label": "human",
+      "source": "50projects50days (MIT)",
+      "split": "test",
+      "repo": "https://github.com/bradtraversy/50projects50days",
+      "origPath": "mobile-tab-navigation/index.html",
+      "commitDate": "2022-09-19T09:24:44-04:00"
+    },
+    {
+      "id": "human-50projects50days-10a537a5",
+      "file": "test/hm-017-50projects50days-10a537a5.html",
+      "label": "human",
+      "source": "50projects50days (MIT)",
+      "split": "test",
+      "repo": "https://github.com/bradtraversy/50projects50days",
+      "origPath": "verify-account-ui/index.html",
+      "commitDate": "2022-09-19T09:24:44-04:00"
+    },
+    {
+      "id": "human-50projects50days-1fb559c6",
+      "file": "test/hm-019-50projects50days-1fb559c6.html",
+      "label": "human",
+      "source": "50projects50days (MIT)",
+      "split": "test",
+      "repo": "https://github.com/bradtraversy/50projects50days",
+      "origPath": "incrementing-counter/index.html",
+      "commitDate": "2022-09-19T09:24:44-04:00"
+    },
+    {
+      "id": "human-50projects50days-51a3c673",
+      "file": "test/hm-021-50projects50days-51a3c673.html",
+      "label": "human",
+      "source": "50projects50days (MIT)",
+      "split": "test",
+      "repo": "https://github.com/bradtraversy/50projects50days",
+      "origPath": "sticky-navigation/index.html",
+      "commitDate": "2022-09-19T09:24:44-04:00"
+    },
+    {
+      "id": "human-50projects50days-5830d7ac",
+      "file": "test/hm-023-50projects50days-5830d7ac.html",
+      "label": "human",
+      "source": "50projects50days (MIT)",
+      "split": "test",
+      "repo": "https://github.com/bradtraversy/50projects50days",
+      "origPath": "notes-app/index.html",
+      "commitDate": "2022-09-19T09:24:44-04:00"
+    },
+    {
+      "id": "human-50projects50days-8ad5b161",
+      "file": "test/hm-025-50projects50days-8ad5b161.html",
+      "label": "human",
+      "source": "50projects50days (MIT)",
+      "split": "test",
+      "repo": "https://github.com/bradtraversy/50projects50days",
+      "origPath": "expanding-cards/index.html",
+      "commitDate": "2022-09-19T09:24:44-04:00"
+    },
+    {
+      "id": "human-50projects50days-87f20fc2",
+      "file": "test/hm-027-50projects50days-87f20fc2.html",
+      "label": "human",
+      "source": "50projects50days (MIT)",
+      "split": "test",
+      "repo": "https://github.com/bradtraversy/50projects50days",
+      "origPath": "live-user-filter/index.html",
+      "commitDate": "2022-09-19T09:24:44-04:00"
+    },
+    {
+      "id": "human-50projects50days-b4989807",
+      "file": "test/hm-029-50projects50days-b4989807.html",
+      "label": "human",
+      "source": "50projects50days (MIT)",
+      "split": "test",
+      "repo": "https://github.com/bradtraversy/50projects50days",
+      "origPath": "3d-boxes-background/index.html",
+      "commitDate": "2022-09-19T09:24:44-04:00"
+    },
+    {
+      "id": "human-50projects50days-6aa2b3bb",
+      "file": "test/hm-031-50projects50days-6aa2b3bb.html",
+      "label": "human",
+      "source": "50projects50days (MIT)",
+      "split": "test",
+      "repo": "https://github.com/bradtraversy/50projects50days",
+      "origPath": "split-landing-page/index.html",
+      "commitDate": "2022-09-19T09:24:44-04:00"
+    },
+    {
+      "id": "human-50projects50days-36330003",
+      "file": "test/hm-033-50projects50days-36330003.html",
+      "label": "human",
+      "source": "50projects50days (MIT)",
+      "split": "test",
+      "repo": "https://github.com/bradtraversy/50projects50days",
+      "origPath": "drink-water/index.html",
+      "commitDate": "2022-09-19T09:24:44-04:00"
+    },
+    {
+      "id": "human-50projects50days-98408e17",
+      "file": "test/hm-035-50projects50days-98408e17.html",
+      "label": "human",
+      "source": "50projects50days (MIT)",
+      "split": "test",
+      "repo": "https://github.com/bradtraversy/50projects50days",
+      "origPath": "content-placeholder/index.html",
+      "commitDate": "2022-09-19T09:24:44-04:00"
+    },
+    {
+      "id": "human-50projects50days-29c4cf3b",
+      "file": "test/hm-037-50projects50days-29c4cf3b.html",
+      "label": "human",
+      "source": "50projects50days (MIT)",
+      "split": "test",
+      "repo": "https://github.com/bradtraversy/50projects50days",
+      "origPath": "feedback-ui-design/index.html",
+      "commitDate": "2022-09-19T09:24:44-04:00"
+    },
+    {
+      "id": "human-mdn-css-56efb413",
+      "file": "test/hm-039-mdn-css-56efb413.html",
+      "label": "human",
+      "source": "mdn-css (CC0-1.0)",
+      "split": "test",
+      "repo": "https://github.com/mdn/css-examples",
+      "origPath": "learn/selectors/after-icon.html",
+      "commitDate": "2022-09-15T20:57:02-07:00"
+    },
+    {
+      "id": "human-mdn-css-9051348c",
+      "file": "test/hm-041-mdn-css-9051348c.html",
+      "label": "human",
+      "source": "mdn-css (CC0-1.0)",
+      "split": "test",
+      "repo": "https://github.com/mdn/css-examples",
+      "origPath": "learn/box-model/box-models.html",
+      "commitDate": "2022-09-15T20:57:02-07:00"
+    },
+    {
+      "id": "human-mdn-css-4a34024f",
+      "file": "test/hm-043-mdn-css-4a34024f.html",
+      "label": "human",
+      "source": "mdn-css (CC0-1.0)",
+      "split": "test",
+      "repo": "https://github.com/mdn/css-examples",
+      "origPath": "learn/media-queries/step2.html",
+      "commitDate": "2022-09-15T20:57:02-07:00"
+    },
+    {
+      "id": "human-mdn-css-f4f61d6a",
+      "file": "test/hm-045-mdn-css-f4f61d6a.html",
+      "label": "human",
+      "source": "mdn-css (CC0-1.0)",
+      "split": "test",
+      "repo": "https://github.com/mdn/css-examples",
+      "origPath": "learn/cascade/inheritance.html",
+      "commitDate": "2022-09-15T20:57:02-07:00"
+    },
+    {
+      "id": "human-mdn-css-8d061c33",
+      "file": "test/hm-047-mdn-css-8d061c33.html",
+      "label": "human",
+      "source": "mdn-css (CC0-1.0)",
+      "split": "test",
+      "repo": "https://github.com/mdn/css-examples",
+      "origPath": "learn/values-units/color-hsl.html",
+      "commitDate": "2022-09-15T20:57:02-07:00"
+    },
+    {
+      "id": "human-mdn-css-12f82d66",
+      "file": "test/hm-049-mdn-css-12f82d66.html",
+      "label": "human",
+      "source": "mdn-css (CC0-1.0)",
+      "split": "test",
+      "repo": "https://github.com/mdn/css-examples",
+      "origPath": "tools/box-shadow-generator/index.html",
+      "commitDate": "2022-09-15T20:57:02-07:00"
+    },
+    {
+      "id": "human-mdn-css-41eb5d4f",
+      "file": "test/hm-051-mdn-css-41eb5d4f.html",
+      "label": "human",
+      "source": "mdn-css (CC0-1.0)",
+      "split": "test",
+      "repo": "https://github.com/mdn/css-examples",
+      "origPath": "learn/tasks/selectors/combinators-download.html",
+      "commitDate": "2022-09-15T20:57:02-07:00"
+    },
+    {
+      "id": "human-mdn-css-6f7c0e31",
+      "file": "test/hm-053-mdn-css-6f7c0e31.html",
+      "label": "human",
+      "source": "mdn-css (CC0-1.0)",
+      "split": "test",
+      "repo": "https://github.com/mdn/css-examples",
+      "origPath": "learn/tasks/flexbox/flexbox3.html",
+      "commitDate": "2022-09-15T20:57:02-07:00"
+    },
+    {
+      "id": "human-mdn-css-635aa39f",
+      "file": "test/hm-055-mdn-css-635aa39f.html",
+      "label": "human",
+      "source": "mdn-css (CC0-1.0)",
+      "split": "test",
+      "repo": "https://github.com/mdn/css-examples",
+      "origPath": "flexbox/relationship/grid-layout.html",
+      "commitDate": "2022-09-15T20:57:02-07:00"
+    },
+    {
+      "id": "human-mdn-css-5d0ecd6a",
+      "file": "test/hm-057-mdn-css-5d0ecd6a.html",
+      "label": "human",
+      "source": "mdn-css (CC0-1.0)",
+      "split": "test",
+      "repo": "https://github.com/mdn/css-examples",
+      "origPath": "learn/selectors/attribute-links.html",
+      "commitDate": "2022-09-15T20:57:02-07:00"
+    },
+    {
+      "id": "human-mdn-css-5141d5bf",
+      "file": "test/hm-059-mdn-css-5141d5bf.html",
+      "label": "human",
+      "source": "mdn-css (CC0-1.0)",
+      "split": "test",
+      "repo": "https://github.com/mdn/css-examples",
+      "origPath": "learn/selectors/class-many.html",
+      "commitDate": "2022-09-15T20:57:02-07:00"
+    },
+    {
+      "id": "human-mdn-css-a5ddfbb5",
+      "file": "test/hm-061-mdn-css-a5ddfbb5.html",
+      "label": "human",
+      "source": "mdn-css (CC0-1.0)",
+      "split": "test",
+      "repo": "https://github.com/mdn/css-examples",
+      "origPath": "learn/tasks/box-model/box-models-download.html",
+      "commitDate": "2022-09-15T20:57:02-07:00"
+    },
+    {
+      "id": "human-mdn-css-63c23151",
+      "file": "test/hm-063-mdn-css-63c23151.html",
+      "label": "human",
+      "source": "mdn-css (CC0-1.0)",
+      "split": "test",
+      "repo": "https://github.com/mdn/css-examples",
+      "origPath": "learn/selectors/attribute-case.html",
+      "commitDate": "2022-09-15T20:57:02-07:00"
+    },
+    {
+      "id": "human-mdn-css-9b9bc515",
+      "file": "test/hm-065-mdn-css-9b9bc515.html",
+      "label": "human",
+      "source": "mdn-css (CC0-1.0)",
+      "split": "test",
+      "repo": "https://github.com/mdn/css-examples",
+      "origPath": "learn/sizing/intrinsic-image.html",
+      "commitDate": "2022-09-15T20:57:02-07:00"
+    },
+    {
+      "id": "human-mdn-css-6670704f",
+      "file": "test/hm-067-mdn-css-6670704f.html",
+      "label": "human",
+      "source": "mdn-css (CC0-1.0)",
+      "split": "test",
+      "repo": "https://github.com/mdn/css-examples",
+      "origPath": "learn/cascade/keywords.html",
+      "commitDate": "2022-09-15T20:57:02-07:00"
+    },
+    {
+      "id": "human-mdn-css-0cd2b7ca",
+      "file": "test/hm-069-mdn-css-0cd2b7ca.html",
+      "label": "human",
+      "source": "mdn-css (CC0-1.0)",
+      "split": "test",
+      "repo": "https://github.com/mdn/css-examples",
+      "origPath": "flexbox/ratios/flex-shrink-ratios.html",
+      "commitDate": "2022-09-15T20:57:02-07:00"
+    },
+    {
+      "id": "human-mdn-css-a226661a",
+      "file": "test/hm-071-mdn-css-a226661a.html",
+      "label": "human",
+      "source": "mdn-css (CC0-1.0)",
+      "split": "test",
+      "repo": "https://github.com/mdn/css-examples",
+      "origPath": "learn/getting-started/started2.html",
+      "commitDate": "2022-09-15T20:57:02-07:00"
+    },
+    {
+      "id": "human-mdn-dom-41251a36",
+      "file": "test/hm-074-mdn-dom-41251a36.html",
+      "label": "human",
+      "source": "mdn-dom (CC0-1.0)",
+      "split": "test",
+      "repo": "https://github.com/mdn/dom-examples",
+      "origPath": "streams/png-transform-stream/index.html",
+      "commitDate": "2022-10-13T02:07:42+02:00"
+    },
+    {
+      "id": "human-mdn-dom-51242950",
+      "file": "test/hm-076-mdn-dom-51242950.html",
+      "label": "human",
+      "source": "mdn-dom (CC0-1.0)",
+      "split": "test",
+      "repo": "https://github.com/mdn/dom-examples",
+      "origPath": "web-storage/index.html",
+      "commitDate": "2022-10-13T02:07:42+02:00"
+    },
+    {
+      "id": "human-mdn-dom-45ebd88f",
+      "file": "test/hm-078-mdn-dom-45ebd88f.html",
+      "label": "human",
+      "source": "mdn-dom (CC0-1.0)",
+      "split": "test",
+      "repo": "https://github.com/mdn/dom-examples",
+      "origPath": "drag-and-drop/copy-move-DataTransfer.html",
+      "commitDate": "2022-10-13T02:07:42+02:00"
+    },
+    {
+      "id": "human-mdn-dom-a93aa00c",
+      "file": "test/hm-080-mdn-dom-a93aa00c.html",
+      "label": "human",
+      "source": "mdn-dom (CC0-1.0)",
+      "split": "test",
+      "repo": "https://github.com/mdn/dom-examples",
+      "origPath": "resize-observer/resize-observer-text.html",
+      "commitDate": "2022-10-13T02:07:42+02:00"
+    },
+    {
+      "id": "human-mdn-dom-36c90a2a",
+      "file": "test/hm-082-mdn-dom-36c90a2a.html",
+      "label": "human",
+      "source": "mdn-dom (CC0-1.0)",
+      "split": "test",
+      "repo": "https://github.com/mdn/dom-examples",
+      "origPath": "web-crypto/unwrap-key/index.html",
+      "commitDate": "2022-10-13T02:07:42+02:00"
+    },
+    {
+      "id": "human-mdn-dom-ae8bd193",
+      "file": "test/hm-084-mdn-dom-ae8bd193.html",
+      "label": "human",
+      "source": "mdn-dom (CC0-1.0)",
+      "split": "test",
+      "repo": "https://github.com/mdn/dom-examples",
+      "origPath": "abort-api/index.html",
+      "commitDate": "2022-10-13T02:07:42+02:00"
+    },
+    {
+      "id": "human-mdn-dom-9685528c",
+      "file": "test/hm-086-mdn-dom-9685528c.html",
+      "label": "human",
+      "source": "mdn-dom (CC0-1.0)",
+      "split": "test",
+      "repo": "https://github.com/mdn/dom-examples",
+      "origPath": "pointerevents/Multi-touch_interaction.html",
+      "commitDate": "2022-10-13T02:07:42+02:00"
+    },
+    {
+      "id": "human-mdn-dom-3c7f6087",
+      "file": "test/hm-088-mdn-dom-3c7f6087.html",
+      "label": "human",
+      "source": "mdn-dom (CC0-1.0)",
+      "split": "test",
+      "repo": "https://github.com/mdn/dom-examples",
+      "origPath": "reporting-api/deprecation_report.html",
+      "commitDate": "2022-10-13T02:07:42+02:00"
+    },
+    {
+      "id": "human-mdn-dom-12eb0153",
+      "file": "test/hm-090-mdn-dom-12eb0153.html",
+      "label": "human",
+      "source": "mdn-dom (CC0-1.0)",
+      "split": "test",
+      "repo": "https://github.com/mdn/dom-examples",
+      "origPath": "screenleft-screentop/index.html",
+      "commitDate": "2022-10-13T02:07:42+02:00"
+    },
+    {
+      "id": "human-mdn-dom-9b0aadc5",
+      "file": "test/hm-092-mdn-dom-9b0aadc5.html",
+      "label": "human",
+      "source": "mdn-dom (CC0-1.0)",
+      "split": "test",
+      "repo": "https://github.com/mdn/dom-examples",
+      "origPath": "media/web-dictaphone/index.html",
+      "commitDate": "2022-10-13T02:07:42+02:00"
+    },
+    {
+      "id": "human-mdn-dom-f844510d",
+      "file": "test/hm-094-mdn-dom-f844510d.html",
+      "label": "human",
+      "source": "mdn-dom (CC0-1.0)",
+      "split": "test",
+      "repo": "https://github.com/mdn/dom-examples",
+      "origPath": "drag-and-drop/File-drag.html",
+      "commitDate": "2022-10-13T02:07:42+02:00"
+    },
+    {
+      "id": "human-mdn-dom-4be06924",
+      "file": "test/hm-096-mdn-dom-4be06924.html",
+      "label": "human",
+      "source": "mdn-dom (CC0-1.0)",
+      "split": "test",
+      "repo": "https://github.com/mdn/dom-examples",
+      "origPath": "fetch/object-fit-gallery-fetch/index.html",
+      "commitDate": "2022-10-13T02:07:42+02:00"
+    },
+    {
+      "id": "human-mdn-learning-cbf9468b",
+      "file": "test/hm-099-mdn-learning-cbf9468b.html",
+      "label": "human",
+      "source": "mdn-learning (CC0-1.0)",
+      "split": "test",
+      "repo": "https://github.com/mdn/learning-area",
+      "origPath": "css/styling-boxes/letterheaded-paper-finished/index.html",
+      "commitDate": "2022-10-20T11:33:21+01:00"
+    },
+    {
+      "id": "human-mdn-learning-429b4427",
+      "file": "test/hm-101-mdn-learning-429b4427.html",
+      "label": "human",
+      "source": "mdn-learning (CC0-1.0)",
+      "split": "test",
+      "repo": "https://github.com/mdn/learning-area",
+      "origPath": "css/styling-text/typesetting-a-homepage-finished/original-font-files/Lovato Light-Webfont/Reference/How_to_use_webfonts.html",
+      "commitDate": "2022-10-20T11:33:21+01:00"
+    },
+    {
+      "id": "human-mdn-learning-c776ea3d",
+      "file": "test/hm-103-mdn-learning-c776ea3d.html",
+      "label": "human",
+      "source": "mdn-learning (CC0-1.0)",
+      "split": "test",
+      "repo": "https://github.com/mdn/learning-area",
+      "origPath": "css/css-layout/positioning/5_z-index.html",
+      "commitDate": "2022-10-20T11:33:21+01:00"
+    },
+    {
+      "id": "human-mdn-learning-a7f45519",
+      "file": "test/hm-105-mdn-learning-a7f45519.html",
+      "label": "human",
+      "source": "mdn-learning (CC0-1.0)",
+      "split": "test",
+      "repo": "https://github.com/mdn/learning-area",
+      "origPath": "css/css-layout/practical-positioning-examples/hidden-info-panel.html",
+      "commitDate": "2022-10-20T11:33:21+01:00"
+    },
+    {
+      "id": "human-mdn-learning-f4104d81",
+      "file": "test/hm-107-mdn-learning-f4104d81.html",
+      "label": "human",
+      "source": "mdn-learning (CC0-1.0)",
+      "split": "test",
+      "repo": "https://github.com/mdn/learning-area",
+      "origPath": "css/css-layout/grids/12-grid-system-completed.html",
+      "commitDate": "2022-10-20T11:33:21+01:00"
+    },
+    {
+      "id": "human-mdn-learning-a428cdaa",
+      "file": "test/hm-109-mdn-learning-a428cdaa.html",
+      "label": "human",
+      "source": "mdn-learning (CC0-1.0)",
+      "split": "test",
+      "repo": "https://github.com/mdn/learning-area",
+      "origPath": "css/css-layout/floats/1_three-column-layout.html",
+      "commitDate": "2022-10-20T11:33:21+01:00"
+    },
+    {
+      "id": "human-mdn-learning-6aeb96e6",
+      "file": "test/hm-111-mdn-learning-6aeb96e6.html",
+      "label": "human",
+      "source": "mdn-learning (CC0-1.0)",
+      "split": "test",
+      "repo": "https://github.com/mdn/learning-area",
+      "origPath": "css/introduction-to-css/debugging-css/index.html",
+      "commitDate": "2022-10-20T11:33:21+01:00"
+    },
+    {
+      "id": "human-mdn-learning-6013da2c",
+      "file": "test/hm-113-mdn-learning-6013da2c.html",
+      "label": "human",
+      "source": "mdn-learning (CC0-1.0)",
+      "split": "test",
+      "repo": "https://github.com/mdn/learning-area",
+      "origPath": "css/styling-text/typesetting-a-homepage-finished/index.html",
+      "commitDate": "2022-10-20T11:33:21+01:00"
+    },
+    {
+      "id": "human-mdn-learning-b72f82f8",
+      "file": "test/hm-115-mdn-learning-b72f82f8.html",
+      "label": "human",
+      "source": "mdn-learning (CC0-1.0)",
+      "split": "test",
+      "repo": "https://github.com/mdn/learning-area",
+      "origPath": "css/styling-boxes/styling-tables/punk-bands-complete.html",
+      "commitDate": "2022-10-20T11:33:21+01:00"
+    },
+    {
+      "id": "human-mdn-learning-7ad245c9",
+      "file": "test/hm-117-mdn-learning-7ad245c9.html",
+      "label": "human",
+      "source": "mdn-learning (CC0-1.0)",
+      "split": "test",
+      "repo": "https://github.com/mdn/learning-area",
+      "origPath": "css/styling-text/web-fonts/web-font-finished.html",
+      "commitDate": "2022-10-20T11:33:21+01:00"
+    },
+    {
+      "id": "human-mdn-learning-ac8ce6ae",
+      "file": "test/hm-119-mdn-learning-ac8ce6ae.html",
+      "label": "human",
+      "source": "mdn-learning (CC0-1.0)",
+      "split": "test",
+      "repo": "https://github.com/mdn/learning-area",
+      "origPath": "css/css-layout/floats/0_two-column-layout.html",
+      "commitDate": "2022-10-20T11:33:21+01:00"
+    },
+    {
+      "id": "human-mdn-learning-0a436877",
+      "file": "test/hm-121-mdn-learning-0a436877.html",
+      "label": "human",
+      "source": "mdn-learning (CC0-1.0)",
+      "split": "test",
+      "repo": "https://github.com/mdn/learning-area",
+      "origPath": "css/css-layout/flexbox/flexbox-wrap0.html",
+      "commitDate": "2022-10-20T11:33:21+01:00"
+    },
+    {
+      "id": "human-chrome-samples-095654bd",
+      "file": "test/hm-124-chrome-samples-095654bd.html",
+      "label": "human",
+      "source": "chrome-samples (Apache-2.0)",
+      "split": "test",
+      "repo": "https://github.com/GoogleChrome/samples",
+      "origPath": "variable-fonts-experiments/samples/SimpleSliderDemo/slider-test.html",
+      "commitDate": "2022-05-17T09:13:51-04:00"
+    },
+    {
+      "id": "human-chrome-samples-b94cf749",
+      "file": "test/hm-126-chrome-samples-b94cf749.html",
+      "label": "human",
+      "source": "chrome-samples (Apache-2.0)",
+      "split": "test",
+      "repo": "https://github.com/GoogleChrome/samples",
+      "origPath": "picture-element/index.html",
+      "commitDate": "2022-05-17T09:13:51-04:00"
+    },
+    {
+      "id": "human-chrome-samples-200c3a22",
+      "file": "test/hm-128-chrome-samples-200c3a22.html",
+      "label": "human",
+      "source": "chrome-samples (Apache-2.0)",
+      "split": "test",
+      "repo": "https://github.com/GoogleChrome/samples",
+      "origPath": "focus-navigation-start-point/index.html",
+      "commitDate": "2022-05-17T09:13:51-04:00"
+    },
+    {
+      "id": "human-chrome-samples-ef717c75",
+      "file": "test/hm-130-chrome-samples-ef717c75.html",
+      "label": "human",
+      "source": "chrome-samples (Apache-2.0)",
+      "split": "test",
+      "repo": "https://github.com/GoogleChrome/samples",
+      "origPath": "service-worker/offline-analytics/index.html",
+      "commitDate": "2022-05-17T09:13:51-04:00"
+    },
+    {
+      "id": "human-chrome-samples-b437ef69",
+      "file": "test/hm-132-chrome-samples-b437ef69.html",
+      "label": "human",
+      "source": "chrome-samples (Apache-2.0)",
+      "split": "test",
+      "repo": "https://github.com/GoogleChrome/samples",
+      "origPath": "lexical-declarations-es6/index.html",
+      "commitDate": "2022-05-17T09:13:51-04:00"
+    },
+    {
+      "id": "human-chrome-samples-fd219b5f",
+      "file": "test/hm-134-chrome-samples-fd219b5f.html",
+      "label": "human",
+      "source": "chrome-samples (Apache-2.0)",
+      "split": "test",
+      "repo": "https://github.com/GoogleChrome/samples",
+      "origPath": "webassembly/image.html",
+      "commitDate": "2022-05-17T09:13:51-04:00"
+    },
+    {
+      "id": "human-chrome-samples-e7a733a5",
+      "file": "test/hm-136-chrome-samples-e7a733a5.html",
+      "label": "human",
+      "source": "chrome-samples (Apache-2.0)",
+      "split": "test",
+      "repo": "https://github.com/GoogleChrome/samples",
+      "origPath": "service-worker/prefetch/index.html",
+      "commitDate": "2022-05-17T09:13:51-04:00"
+    },
+    {
+      "id": "human-chrome-samples-06b1a540",
+      "file": "test/hm-138-chrome-samples-06b1a540.html",
+      "label": "human",
+      "source": "chrome-samples (Apache-2.0)",
+      "split": "test",
+      "repo": "https://github.com/GoogleChrome/samples",
+      "origPath": "generators/index.html",
+      "commitDate": "2022-05-17T09:13:51-04:00"
+    },
+    {
+      "id": "human-chrome-samples-ca6af636",
+      "file": "test/hm-140-chrome-samples-ca6af636.html",
+      "label": "human",
+      "source": "chrome-samples (Apache-2.0)",
+      "split": "test",
+      "repo": "https://github.com/GoogleChrome/samples",
+      "origPath": "computed-properties-es6/index.html",
+      "commitDate": "2022-05-17T09:13:51-04:00"
+    },
+    {
+      "id": "human-chrome-samples-7c61af97",
+      "file": "test/hm-142-chrome-samples-7c61af97.html",
+      "label": "human",
+      "source": "chrome-samples (Apache-2.0)",
+      "split": "test",
+      "repo": "https://github.com/GoogleChrome/samples",
+      "origPath": "web-application-manifest/index.html",
+      "commitDate": "2022-05-17T09:13:51-04:00"
+    },
+    {
+      "id": "human-chrome-samples-83c7e278",
+      "file": "test/hm-144-chrome-samples-83c7e278.html",
+      "label": "human",
+      "source": "chrome-samples (Apache-2.0)",
+      "split": "test",
+      "repo": "https://github.com/GoogleChrome/samples",
+      "origPath": "file-constructor/index.html",
+      "commitDate": "2022-05-17T09:13:51-04:00"
+    },
+    {
+      "id": "human-chrome-samples-a9dfc998",
+      "file": "test/hm-146-chrome-samples-a9dfc998.html",
+      "label": "human",
+      "source": "chrome-samples (Apache-2.0)",
+      "split": "test",
+      "repo": "https://github.com/GoogleChrome/samples",
+      "origPath": "service-worker/registration/index.html",
+      "commitDate": "2022-05-17T09:13:51-04:00"
+    },
+    {
+      "id": "human-bulma-templates-bc88ea55",
+      "file": "test/hm-149-bulma-templates-bc88ea55.html",
+      "label": "human",
+      "source": "bulma-templates (MIT)",
+      "split": "test",
+      "repo": "https://github.com/BulmaTemplates/bulma-templates",
+      "origPath": "templates/search.html",
+      "commitDate": "2022-08-10T16:03:46+02:00"
+    },
+    {
+      "id": "human-bulma-templates-e07318e9",
+      "file": "test/hm-151-bulma-templates-e07318e9.html",
+      "label": "human",
+      "source": "bulma-templates (MIT)",
+      "split": "test",
+      "repo": "https://github.com/BulmaTemplates/bulma-templates",
+      "origPath": "templates/loginPage.html",
+      "commitDate": "2022-08-10T16:03:46+02:00"
+    },
+    {
+      "id": "human-bulma-templates-d8e0f404",
+      "file": "test/hm-153-bulma-templates-d8e0f404.html",
+      "label": "human",
+      "source": "bulma-templates (MIT)",
+      "split": "test",
+      "repo": "https://github.com/BulmaTemplates/bulma-templates",
+      "origPath": "templates/instaAlbum.html",
+      "commitDate": "2022-08-10T16:03:46+02:00"
+    },
+    {
+      "id": "human-bulma-templates-d78af5af",
+      "file": "test/hm-155-bulma-templates-d78af5af.html",
+      "label": "human",
+      "source": "bulma-templates (MIT)",
+      "split": "test",
+      "repo": "https://github.com/BulmaTemplates/bulma-templates",
+      "origPath": "templates/cover.html",
+      "commitDate": "2022-08-10T16:03:46+02:00"
+    },
+    {
+      "id": "human-bulma-templates-dd6a9cda",
+      "file": "test/hm-157-bulma-templates-dd6a9cda.html",
+      "label": "human",
+      "source": "bulma-templates (MIT)",
+      "split": "test",
+      "repo": "https://github.com/BulmaTemplates/bulma-templates",
+      "origPath": "templates/showcase.html",
+      "commitDate": "2022-08-10T16:03:46+02:00"
+    },
+    {
+      "id": "human-bulma-templates-67621b11",
+      "file": "test/hm-159-bulma-templates-67621b11.html",
+      "label": "human",
+      "source": "bulma-templates (MIT)",
+      "split": "test",
+      "repo": "https://github.com/BulmaTemplates/bulma-templates",
+      "origPath": "templates/landing.html",
+      "commitDate": "2022-08-10T16:03:46+02:00"
+    },
+    {
+      "id": "human-bulma-templates-b2c71724",
+      "file": "test/hm-161-bulma-templates-b2c71724.html",
+      "label": "human",
+      "source": "bulma-templates (MIT)",
+      "split": "test",
+      "repo": "https://github.com/BulmaTemplates/bulma-templates",
+      "origPath": "templates/absurd.html",
+      "commitDate": "2022-08-10T16:03:46+02:00"
+    },
+    {
+      "id": "human-bulma-templates-8e4e7beb",
+      "file": "test/hm-163-bulma-templates-8e4e7beb.html",
+      "label": "human",
+      "source": "bulma-templates (MIT)",
+      "split": "test",
+      "repo": "https://github.com/BulmaTemplates/bulma-templates",
+      "origPath": "templates/contact.html",
+      "commitDate": "2022-08-10T16:03:46+02:00"
+    },
+    {
+      "id": "human-bulma-templates-b52ff2ac",
+      "file": "test/hm-165-bulma-templates-b52ff2ac.html",
+      "label": "human",
+      "source": "bulma-templates (MIT)",
+      "split": "test",
+      "repo": "https://github.com/BulmaTemplates/bulma-templates",
+      "origPath": "templates/forum.html",
+      "commitDate": "2022-08-10T16:03:46+02:00"
+    },
+    {
+      "id": "human-bulma-templates-e3b893b7",
+      "file": "test/hm-167-bulma-templates-e3b893b7.html",
+      "label": "human",
+      "source": "bulma-templates (MIT)",
+      "split": "test",
+      "repo": "https://github.com/BulmaTemplates/bulma-templates",
+      "origPath": "templates/documentation.html",
+      "commitDate": "2022-08-10T16:03:46+02:00"
+    },
+    {
+      "id": "human-bulma-templates-a09b7e5a",
+      "file": "test/hm-169-bulma-templates-a09b7e5a.html",
+      "label": "human",
+      "source": "bulma-templates (MIT)",
+      "split": "test",
+      "repo": "https://github.com/BulmaTemplates/bulma-templates",
+      "origPath": "templates/blog.html",
+      "commitDate": "2022-08-10T16:03:46+02:00"
+    },
+    {
+      "id": "human-bulma-templates-e7539bee",
+      "file": "test/hm-171-bulma-templates-e7539bee.html",
+      "label": "human",
+      "source": "bulma-templates (MIT)",
+      "split": "test",
+      "repo": "https://github.com/BulmaTemplates/bulma-templates",
+      "origPath": "templates/ghost-blog.html",
+      "commitDate": "2022-08-10T16:03:46+02:00"
+    },
+    {
+      "id": "human-semantic-ui-241-9a7a25b3",
+      "file": "test/hm-173-semantic-ui-241-9a7a25b3.html",
+      "label": "human",
+      "source": "semantic-ui-241 (MIT)",
+      "split": "test",
+      "repo": "https://github.com/Semantic-Org/Semantic-UI/tree/2.4.1/examples",
+      "origPath": "examples/bootstrap.html",
+      "commitDate": "2018-10-13T15:51:35-07:00"
+    },
+    {
+      "id": "human-pure-css-60ca3b84",
+      "file": "test/hm-176-pure-css-60ca3b84.html",
+      "label": "human",
+      "source": "pure-css (BSD-3-Clause)",
+      "split": "test",
+      "repo": "https://github.com/pure-css/pure",
+      "origPath": "site/static/layouts/marketing/index.html",
+      "commitDate": "2022-10-26T11:45:49-07:00"
+    },
+    {
+      "id": "human-pure-css-b7072d8d",
+      "file": "test/hm-178-pure-css-b7072d8d.html",
+      "label": "human",
+      "source": "pure-css (BSD-3-Clause)",
+      "split": "test",
+      "repo": "https://github.com/pure-css/pure",
+      "origPath": "site/static/layouts/tucked-menu-vertical/index.html",
+      "commitDate": "2022-10-26T11:45:49-07:00"
+    },
+    {
+      "id": "human-tailwind-starter-kit-98b46af2",
+      "file": "test/hm-180-tailwind-starter-kit-98b46af2.html",
+      "label": "human",
+      "source": "tailwind-starter-kit (MIT)",
+      "split": "test",
+      "repo": "https://github.com/creativetimofficial/tailwind-starter-kit",
+      "origPath": "Login Page/html-login-page/login.html",
+      "commitDate": "2022-01-17T02:38:33Z"
+    },
+    {
+      "id": "human-tailwindtoolbox-help-article-c639e3be",
+      "file": "test/hm-187-tailwindtoolbox-help-article-c639e3be.html",
+      "label": "human",
+      "source": "tailwindtoolbox-help-article (MIT)",
+      "split": "test",
+      "repo": "https://github.com/tailwindtoolbox/Help-Article",
+      "origPath": "help-article (v0-7-4).html",
+      "commitDate": "2021-12-09T20:57:10Z"
+    }
+  ]
+}

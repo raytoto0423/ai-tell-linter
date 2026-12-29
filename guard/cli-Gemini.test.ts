@@ -41,8 +41,8 @@ test('CLI: --version 및 rules --format json 출력', () => {
   const r = runCli(['rules', '--format', 'json']);
   assert.equal(r.status, 0);
   const data = JSON.parse(r.stdout);
-  assert.equal(data.count, 15);
-  assert.equal(data.rules.length, 15);
+  assert.equal(data.count, 16);
+  assert.equal(data.rules.length, 16);
 });
 
 test('CLI: lint 정상 파일 통과 및 --max-score 초과 시 종료코드 1', () => {

@@ -119,6 +119,18 @@ export const RULES = [
     why: 'gray/slate-숫자 클래스만 있고 직접 정한 색(hex, CSS 변수)이 없습니다.',
     fix: '배경·글자·강조 색 3~4개를 CSS 변수로 정의하고 그 값만 쓰세요.',
     test: (c) => (/\[#|var\(--|#[0-9a-f]{6}\b/i.test(c) ? [] : scan(c, /\b(?:bg|text|border)-(?:gray|slate|zinc|neutral)-\d{2,3}\b/)) },
+  { id: 'inlinedef', fid: 'inline-defaults', name: '인라인 CSS 기본값 묶음', w: 32, min: 4,
+    why: '둥근 모서리 8~20px, 중앙 정렬, max-width 600~1200px, 은은한 그림자, hover 이동, #4CAF50 같은 흔한 기본값이 한 페이지에 4가지 이상 겹칩니다.',
+    fix: '브랜드 토큰(색·반경·그림자 단계)을 먼저 정하고 그 값만 쓰세요. 기본값은 의도가 있는 곳에만 남깁니다.',
+    // dev 측정(websim 400 vs 사람 102)으로 정한 묶음. 한 가지씩은 사람 페이지에도 흔하므로 4가지 이상 겹칠 때만 해당.
+    test: (c) => {
+      const T = [/border-radius\s*:\s*(?:8|10|12|15|16|20)px/i, /max-width\s*:\s*(?:600|800|1000|1200)px/i, /box-shadow\s*:\s*0\s+\d+px\s+\d+px\s+rgba\(/i,
+        /:hover\s*\{[^}]*transform\s*:\s*(?:translateY|scale)/i, /#4CAF50/i, /auto-(?:fit|fill)/i, /transition\s*:\s*all/i,
+        /(?:text|box)-shadow\s*:[^;]*0\s+0\s+\d+px/i, /font-family\s*:\s*[^;]*(?:Segoe UI|Arial|-apple-system|Roboto)/i, /text-align\s*:\s*center/i];
+      // 소형 단일 페이지(약 30KB 이하)에만 적용 — 큰 실제 사이트는 CSS가 많아 기본값이 우연히 겹치므로 제외(dev 오탐 근거)
+      if (c.length > 30000) return [];
+      return T.flatMap((r) => scan(c, r).slice(0, 1));
+    } },
 ];
 
 /** 규칙 하나를 돌린다: 허용 토큰(match 에 포함되면 제외)을 거른 뒤 min 개 이상이어야 해당. */
