@@ -17,7 +17,7 @@ jobs:
         with:
           node-version: ${{ matrix.node-version }}
       - name: Install Playwright (for browser render tests)
-        run: npm install --no-save playwright-core && npx playwright-core install chromium
+        run: npm install --no-save playwright-core && npx playwright-core install --with-deps chromium
       - name: Build, Sync Check, and Test
         run: npm run check
       - name: Verify Package Tarball
