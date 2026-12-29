@@ -5,13 +5,15 @@ import { createReadStream, mkdirSync, writeFileSync, readFileSync } from 'node:f
 import { createHash } from 'node:crypto';
 import { createZstdDecompress } from 'node:zlib';
 import { pipeline } from 'node:stream/promises';
+import { fileURLToPath } from 'node:url';
 import { analyze } from '../guard/rules.mjs';
 
 const args = process.argv.slice(2);
-const source = args.find((a, i) => !a.startsWith('--') && args[i - 1] !== '--out');
-const oi = args.indexOf('--out');
-const outDir = oi >= 0 ? args[oi + 1] : new URL('./samples-websim/', import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1');
-const seed = 'websim-v1', count = 400;
+const opt = n => { const i = args.indexOf(n); return i >= 0 ? args[i + 1] : undefined; };
+const source = args.find((a, i) => !a.startsWith('--') && !['--out', '--seed', '--exclude'].includes(args[i - 1]));
+// 기본: dev 400개(시드 websim-v1). 새 test: --seed websim-v2-test --exclude <dev 폴더> --out benchmark/samples-websim-test
+const outDir = opt('--out') ?? fileURLToPath(new URL('./samples-websim/', import.meta.url));
+const seed = opt('--seed') ?? 'websim-v1', count = 400;
 const hash = t => createHash('sha256').update(t).digest('hex');
 const digest = h => hash(h.trim().replaceAll('\r\n', '\n'));
 const manifest = new URL('./manifest.json', import.meta.url);
@@ -21,6 +23,8 @@ async function* lines(stream) {
   for await (const c of stream) { rest += c; let i; while ((i = rest.indexOf('\n')) >= 0) { yield rest.slice(0, i); rest = rest.slice(i + 1); } }
   if (rest) yield rest;
 }
+// --exclude: 이미 열람한 폴더(index.json)의 표본을 새 추출에서 제외한다.
+if (opt('--exclude')) for (const r of JSON.parse(readFileSync(opt('--exclude') + '/index.json', 'utf8')).rows) seen.add(r.id);
 if (!source) throw Error('websim.jsonl.zst 경로 또는 - (stdin)');
 const selected = []; let total = 0, eligible = 0;
 await pipeline(source === '-' ? process.stdin : createReadStream(source), createZstdDecompress(), async stream => {
