@@ -104,6 +104,12 @@ console.log(full.decision, full.autoApply);
 - **사람이 만든 사이트 13곳** (Hacker News, Wikipedia, Craigslist, GOV.UK, The Guardian, BBC, Stripe, Linear, GitHub, Mozilla, Basecamp, Ars Technica, python.org): **0~26점** (특징 0~3개)
 - **기본 디자인시스템 / AI 도구 사이트 5곳** (Vercel, Tailwind CSS, shadcn/ui, Lovable, v0): **42~66점** (특징 7~9개)
 
+### 검증 범위와 한계 (벤치마크 기록: `benchmark/RESULT-improve-Claude.md`)
+- **websim 짧은 페이지(30KB 이하)**: 점수>30 기준 F1 약 0.88~0.89, 재현율 0.79~0.83, 사람 대조군 오탐 4/89 (규칙 고정 후 새 시드 test 2벌로 확인).
+- **일반 AI 생성물에는 통하지 않습니다**: WebSight(v0.1 인라인 CSS, v0.2 Tailwind) 재현율은 0~3%였습니다. `inlinedef`·`smallbundle`은 websim에 맞춘 규칙입니다.
+- **긴 페이지(30KB 초과)**: websim sonnet 기준 탐지율 약 0.75%로 거의 잡지 못합니다.
+- 사람 대조군은 튜토리얼·데모 저장소 위주의 소규모 표본이라 실제 오탐률은 더 높을 수 있습니다. 점수는 "획일성 신호"이지 AI 생성 판별기가 아닙니다.
+
 ---
 
 ## PR 자동 점수 댓글 (GitHub Action)
