@@ -24,7 +24,8 @@ async function* lines(stream) {
   if (rest) yield rest;
 }
 // --exclude: 이미 열람한 폴더(index.json)의 표본을 새 추출에서 제외한다.
-if (opt('--exclude')) for (const r of JSON.parse(readFileSync(opt('--exclude') + '/index.json', 'utf8')).rows) seen.add(r.id);
+// 여러 폴더는 쉼표로 구분한다(예: dev,이전 test).
+for (const d of (opt('--exclude') ?? '').split(',').filter(Boolean)) for (const r of JSON.parse(readFileSync(d + '/index.json', 'utf8')).rows) seen.add(r.id);
 if (!source) throw Error('websim.jsonl.zst 경로 또는 - (stdin)');
 const selected = []; let total = 0, eligible = 0;
 await pipeline(source === '-' ? process.stdin : createReadStream(source), createZstdDecompress(), async stream => {
