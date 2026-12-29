@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Moru — 한 잔에 담아내는 커피 본연의 깊이. 수제 스페셜티 커피 로스터리.">
+    <title>Moru | Handcrafted Coffee Roasters</title>
+
+    <style>
+        :root {
+            --cream: #F6F2E9;
+            --brown: #32251E;
+            --green: #34483D;
+            --beige: #E6DDCF;
+            --muted: #81776B;
+            --white: #FFFFFF;
+            --accent: #B8774F;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--cream);
+            color: var(--brown);
+            font-family: "Pretendard", "Noto Sans KR", Arial, sans-serif;
+            line-height: 1.7;
+            word-break: keep-all;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        a:focus-visible {
+            outline: 3px solid var(--accent);
+            outline-offset: 5px;
+        }
+
+        .container {
+            width: min(1200px, 88%);
+            margin: 0 auto;
+        }
+
+        /* Navigation */
+
+        header {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 10;
+            color: var(--white);
+        }
+
+        nav {
+            min-height: 90px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+        }
+
+        .logo {
+            font-family: Georgia, serif;
+            font-size: 42px;
+            letter-spacing: -2px;
+            line-height: 1;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 36px;
+            list-style: none;
+            font-size: 14px;
+        }
+
+        .nav-links a {
+            transition: opacity 0.2s;
+        }
+
+        .nav-links a:hover {
+            opacity: 0.65;
+        }
+
+        /* Hero */
+
+        .hero {
+            min-height: 850px;
+            min-height: 100svh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            color: var(--white);
+            background-color: #382A21;
+            background-image:
+                linear-gradient(90deg, rgba(26, 19, 14, 0.86), rgba(26, 19, 14, 0.17)),
+                url("https://images.unsplash.com/photo-1447933601403-0c6688de566e?auto=format&fit=crop&w=2400&q=85");
+            background-position: center;
+            background-size: cover;
+        }
+
+        .hero-content {
+            padding: 150px 0 110px;
+            max-width: 850px;
+        }
+
+        .eyebrow {
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-bottom: 24px;
+        }
+
+        .hero h1 {
+            font-family: Georgia, serif;
+            font-size: clamp(65px, 10vw, 145px);
+            font-weight: 400;
+            line-height: 0.98;
+            letter-spacing: -5px;
+        }
+
+        .hero h1 em {
+            font-weight: 400;
+            color: #D9B89B;
+        }
+
+        .hero-description {
+            max-width: 460px;
+            font-size: 16px;
+            font-weight: 300;
+            color: #E5DED6;
+            margin: 35px 0;
+            line-height: 1.9;
+        }
+
+        .button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 35px;
+            padding: 16px 28px;
+            background: var(--cream);
+            color: var(--brown);
+            font-size: 14px;
+            transition: background 0.25s, color 0.25s, transform 0.25s;
+        }
+
+        .button:hover {
+            background: var(--green);
+            color: var(--white);
+            transform: translateY(-3px);
+        }
+
+        .hero-caption {
+            position: absolute;
+            bottom: 30px;
+            right: 6%;
+            color: #D9CFC5;
+            font-size: 11px;
+            letter-spacing: 3px;
+        }
+
+        /* Brand Story */
+
+        .story {
+            padding: 130px 0;
+        }
+
+        .story-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 100px;
+        }
+
+        .story-image {
+            min-height: 530px;
+            background-color: var(--beige);
+            background-image: url("https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=1400&q=85");
+            background-size: cover;
+            background-position: center;
+        }
+
+        .section-label {
+            color: var(--muted);
+            font-size: 11px;
+            letter-spacing: 3px;
+            margin-bottom: 22px;
+            text-transform: uppercase;
+        }
+
+        .section-title {
+            font-family: Georgia, "Noto Serif KR", serif;
+            font-size: clamp(36px, 5vw, 64px);
+            font-weight: 400;
+            line-height: 1.2;
+            letter-spacing: -2px;
+            margin-bottom: 28px;
+        }
+
+        .story h3 {
+            font-size: 20px;
+            font-weight: 500;
+            margin-bottom: 20px;
+        }
+
+        .story p:not(.section-label) {
+            font-size: 15px;
+            color: var(--muted);
+            margin-bottom: 18px;
+            line-height: 2;
+        }
+
+        .text-link {
+            display: inline-block;
+            font-size: 14px;
+            padding-bottom: 6px;
+            border-bottom: 1px solid var(--brown);
+            margin-top: 14px;
+            transition: color 0.2s;
+        }
+
+        .text-link:hover {
+            color: var(--accent);
+        }
+
+        /* Coffee Collection */
+
+        .collection {
+            padding: 115px 0 130px;
+            background: #EDE7DB;
+        }
+
+        .collection-heading {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 30px;
+            margin-bottom: 48px;
+        }
+
+        .collection-heading .section-title {
+            margin-bottom: 0;
+        }
+
+        .collection-heading > p {
+            max-width: 300px;
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .coffee-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+        }
+
+        .coffee-visual {
+            height: 390px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .coffee-card:nth-child(1) .coffee-visual {
+            background: #D9D0BD;
+        }
+
+        .coffee-card:nth-child(2) .coffee-visual {
+            background: #C8CCBA;
+        }
+
+        .coffee-card:nth-child(3) .coffee-visual {
+            background: #C6AC96;
+        }
+
+        /* CSS Coffee Packaging */
+
+        .coffee-bag {
+            position: relative;
+            width: 190px;
+            height: 270px;
+            background: linear-gradient(
+                100deg,
+                #DED5C3 0%,
+                #F8F3E7 12%,
+                #F1E9D8 85%,
+                #C3B7A2 100%
+            );
+            border-radius: 5px 5px 12px 12px;
+            box-shadow: 20px 25px 35px rgba(58, 42, 30, 0.18);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.4s;
+        }
+
+        .coffee-bag::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 13px;
+            width: 100%;
+            height: 8px;
+            border-top: 1px solid #B7AD99;
+            border-bottom: 1px solid #B7AD99;
+        }
+
+        .coffee-bag::after {
+            content: "";
+            position: absolute;
+            bottom: 14px;
+            width: 80%;
+            height: 1px;
+            background: #BEB39D;
+        }
+
+        .coffee-card:hover .coffee-bag {
+            transform: translateY(-9px) rotate(-3deg);
+        }
+
+        .bag-logo {
+            font-family: Georgia, serif;
+            font-size: 43px;
+            letter-spacing: -3px;
+            line-height: 1.2;
+        }
+
+        .bag-subtitle {
+            font-size: 7px;
+            letter-spacing: 2px;
+        }
+
+        .bag-label {
+            width: 82%;
+            padding: 18px 8px;
+            margin-top: 25px;
+            color: #FFFFFF;
+            background: #A87551;
+            text-align: center;
+        }
+
+        .coffee-card:nth-child(2) .bag-label {
+            background: #485C48;
+        }
+
+        .coffee-card:nth-child(3) .bag-label {
+            background: #67473A;
+        }
+
+        .bag-label strong {
+            font-family: Georgia, serif;
+            font-weight: 400;
+            font-size: 15px;
+        }
+
+        .bag-label span {
+            display: block;
+            font-size: 8px;
+            letter-spacing: 1.5px;
+            margin-top: 5px;
+        }
+
+        .bag-weight {
+            font-size: 9px;
+            margin-top: 12px;
+            letter-spacing: 2px;
+        }
+
+        .coffee-info {
+            padding-top: 20px;
+        }
+
+        .coffee-origin {
+            font-size: 10px;
+            letter-spacing: 2px;
+            color: var(--muted);
+            text-transform: uppercase;
+        }
+
+        .coffee-info h3 {
+            font-family: Georgia, serif;
+            font-weight: 400;
+            font-size: 26px;
+            margin: 5px 0;
+        }
+
+        .coffee-info p {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .coffee-detail {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-top: 1px solid #CFC6B7;
+            margin-top: 18px;
+            padding-top: 14px;
+            font-size: 12px;
+        }
+
+        /* Roasting Philosophy */
+
+        .roasting {
+            padding: 125px 0;
+            background: var(--green);
+            color: var(--cream);
+        }
+
+        .roasting-intro {
+            text-align: center;
+            max-width: 720px;
+            margin: 0 auto 65px;
+        }
+
+        .roasting .section-label {
+            color: #B8C2B5;
+        }
+
+        .roasting-intro p:last-child {
+            color: #CCD5C9;
+            font-size: 15px;
+        }
+
+        .process-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 45px;
+        }
+
+        .process-item {
+            border-top: 1px solid rgba(255, 255, 255, 0.25);
+            padding-top: 28px;
+        }
+
+        .process-item h3 {
+            font-family: Georgia, serif;
+            font-size: 32px;
+            font-weight: 400;
+            margin-bottom: 12px;
+        }
+
+        .process-item p {
+            font-size: 14px;
+            color: #CCD5C9;
+            line-height: 1.9;
+        }
+
+        /* Closing Section */
+
+        .closing {
+            min-height: 550px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 90px 24px;
+            color: var(--white);
+            background-color: var(--brown);
+            background-image:
+                linear-gradient(rgba(30, 22, 17, 0.58), rgba(30, 22, 17, 0.7)),
+                url("https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=1800&q=85");
+            background-size: cover;
+            background-position: center;
+        }
+
+        .closing h2 {
+            font-family: Georgia, serif;
+            font-size: clamp(42px, 7vw, 85px);
+            font-weight: 400;
+            line-height: 1.1;
+            letter-spacing: -2px;
+            margin: 15px 0 22px;
+        }
+
+        .closing p {
+            font-size: 15px;
+            color: #E0D8CF;
+        }
+
+        .closing .button {
+            margin-top: 32px;
+        }
+
+        /* Footer */
+
+        footer {
+            background: #251D17;
+            color: var(--cream);
+            padding: 60px 0 25px;
+        }
+
+        .footer-main {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 40px;
+            padding-bottom: 45px;
+        }
+
+        .footer-brand .logo {
+            font-size: 54px;
+        }
+
+        .footer-brand p {
+            font-size: 12px;
+            letter-spacing: 2px;
+            margin-top: 14px;
+            color: #B8AB9E;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            list-style: none;
+            font-size: 13px;
+        }
+
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 15px;
+            padding-top: 24px;
+            border-top: 1px solid rgba(255, 255, 255, 0.15);
+            font-size: 11px;
+            color: #B8AB9E;
+        }
+
+        /* Responsive Design */
+
+        @media (max-width: 900px) {
+            .story-grid {
+                gap: 45px;
+            }
+
+            .story-image {
+                min-height: 450px;
+            }
+
+            .coffee-grid {
+                gap: 16px;
+            }
+
+            .coffee-visual {
+                height: 320px;
+            }
+
+            .coffee-bag {
+                width: 150px;
+                height: 230px;
+            }
+
+            .process-grid {
+                gap: 28px;
+            }
+        }
+
+        @media (max-width: 650px) {
+            .container {
+                width: 88%;
+            }
+
+            nav {
+                min-height: 76px;
+            }
+
+            .logo {
+                font-size: 36px;
+            }
+
+            .nav-links {
+                gap: 15px;
+                font-size: 11px;
+            }
+
+            .hero {
+                min-height: 760px;
+                min-height: 100svh;
+                background-position: 65% center;
+            }
+
+            .hero h1 {
+                font-size: clamp(55px, 13vw, 85px);
+                letter-spacing: -3px;
+            }
+
+            .hero-description {
+                font-size: 14px;
+            }
+
+            .hero-caption {
+                display: none;
+            }
+
+            .story,
+            .collection,
+            .roasting {
+                padding: 75px 0;
+            }
+
+            .story-grid,
+            .coffee-grid,
+            .process-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .story-grid {
+                gap: 35px;
+            }
+
+            .story-image {
+                min-height: 370px;
+            }
+
+            .collection-heading {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 16px;
+            }
+
+            .coffee-grid {
+                gap: 45px;
+            }
+
+            .coffee-visual {
+                height: 390px;
+            }
+
+            .coffee-bag {
+                width: 190px;
+                height: 270px;
+            }
+
+            .footer-main {
+                flex-direction: column;
+            }
+
+            .footer-links {
+                gap: 20px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
+            * {
+                transition: none !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <nav class="container" aria-label="주 메뉴">
+            <a href="#" class="logo" aria-label="Moru 홈">moru.</a>
+
+            <ul class="nav-links">
+                <li><a href="#story">브랜드</a></li>
+                <li><a href="#coffee">커피</a></li>
+                <li><a href="#roasting">로스팅</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- Hero Section -->
+
+        <section class="hero">
+            <div class="container">
+                <div class="hero-content">
+
+                    <p class="eyebrow">
+                        Handcrafted Specialty Coffee
+                    </p>
+
+                    <h1>
+                        Slowly roasted.<br>
+                        <em>Deeply felt.</em>
+                    </h1>
+
+                    <p class="hero-description">
+                        서두르지 않고, 본연의 향을 기다립니다.<br>
+                        정성스럽게 볶아낸 한 알의 원두부터 당신의 잔에 닿는
+                        마지막 순간까지. 모루가 만드는 커피의 깊이를 만나보세요.
+                    </p>
+
+                    <a href="#coffee" class="button">
+                        모루의 커피 만나보기 <span aria-hidden="true">↗</span>
+                    </a>
+
+                </div>
+            </div>
+
+            <p class="hero-caption">CRAFTED WITH CARE, BREWED FOR YOU.</p>
+        </section>
+
+        <!-- Brand Story -->
+
+        <section class="story" id="story">
+            <div class="container story-grid">
+
+                <div
+                    class="story-image"
+                    role="img"
+                    aria-label="따뜻하고 자연스러운 분위기의 커피 공간">
+                </div>
+
+                <div class="story-content">
+
+                    <p class="section-label">Our Story</p>
+
+                    <h2 class="section-title">
+                        Good things<br>
+                        take time.
+                    </h2>
+
+                    <h3>좋은 커피에는 기다림이 필요합니다.</h3>
+
+                    <p>
+                        모루는 커피가 지닌 고유한 향과 맛을 존중하는
+                        수제 커피 로스터리입니다. 서로 다른 산지의 원두가
+                        가진 개성을 발견하고, 그 매력을 온전히 담아내고자 합니다.
+                    </p>
+
+                    <p>
+                        화려함보다는 진정성을, 빠름보다는 깊이를 추구합니다.
+                        평범한 하루에 작은 여유를 더하는 한 잔.
+                        그것이 모루가 생각하는 좋은 커피입니다.
+                    </p>
+
+                    <a href="#roasting" class="text-link">
+                        모루의 로스팅 철학 알아보기 ↗
+                    </a>
+
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Coffee Collection -->
+        <!-- 원두 이름, 산지 및 테이스팅 노트는 브랜드 콘셉트를 위한 예시입니다. -->
+
+        <section class="collection" id="coffee">
+            <div class="container">
+
+                <div class="collection-heading">
+
+                    <div>
+                        <p class="section-label">Coffee Collection</p>
+                        <h2 class="section-title">Find your cup.</h2>
+                    </div>
+
+                    <p>
+                        저마다의 향과 이야기를 지닌 세 가지 커피.
+                        오늘의 기분에 어울리는 한 잔을 발견해 보세요.
+                    </p>
+
+                </div>
+
+                <div class="coffee-grid">
+
+                    <article class="coffee-card">
+
+                        <div class="coffee-visual" aria-hidden="true">
+
+                            <div class="coffee-bag">
+                                <div class="bag-logo">moru.</div>
+                                <div class="bag-subtitle">COFFEE ROASTERS</div>
+
+                                <div class="bag-label">
+                                    <strong>Morning Haze</strong>
+                                    <span>ETHIOPIA</span>
+                                </div>
+
+                                <div class="bag-weight">200g</div>
+                            </div>
+
+                        </div>
+
+                        <div class="coffee-info">
+                            <span class="coffee-origin">Ethiopia · Single Origin</span>
+                            <h3>Morning Haze</h3>
+                            <p>재스민, 복숭아, 베르가못</p>
+
+                            <div class="coffee-detail">
+                                <span>Light Roast</span>
+                                <span>200g</span>
+                            </div>
+                        </div>
+
+                    </article>
+
+                    <article class="coffee-card">
+
+                        <div class="coffee-visual" aria-hidden="true">
+
+                            <div class="coffee-bag">
+                                <div class="bag-logo">moru.</div>
+                                <div class="bag-subtitle">COFFEE ROASTERS</div>
+
+                                <div class="bag-label">
+                                    <strong>Still Forest</strong>
+                                    <span>COLOMBIA</span>
+                                </div>
+
+                                <div class="bag-weight">200g</div>
+                            </div>
+
+                        </div>
+
+                        <div class="coffee-info">
+                            <span class="coffee-origin">Colombia · Single Origin</span>
+                            <h3>Still Forest</h3>
+                            <p>캐러멜, 청사과, 아몬드</p>
+
+                            <div class="coffee-detail">
+                                <span>Medium Roast</span>
+                                <span>200g</span>
+                            </div>
+                        </div>
+
+                    </article>
+
+                    <article class="coffee-card">
+
+                        <div class="coffee-visual" aria-hidden="true">
+
+                            <div class="coffee-bag">
+                                <div class="bag-logo">moru.</div>
+                                <div class="bag-subtitle">COFFEE ROASTERS</div>
+
+                                <div class="bag-label">
+                                    <strong>Quiet Night</strong>
+                                    <span>HOUSE BLEND</span>
+                                </div>
+
+                                <div class="bag-weight">200g</div>
+                            </div>
+
+                        </div>
+
+                        <div class="coffee-info">
+                            <span class="coffee-origin">Moru · Signature Blend</span>
+                            <h3>Quiet Night</h3>
+                            <p>다크 초콜릿, 헤이즐넛, 흑설탕</p>
+
+                            <div class="coffee-detail">
+                                <span>Medium Dark Roast</span>
+                                <span>200g</span>
+                            </div>
+                        </div>
+
+                    </article>
+
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Roasting Philosophy -->
+
+        <section class="roasting" id="roasting">
+            <div class="container">
+
+                <div class="roasting-intro">
+
+                    <p class="section-label">Our Philosophy</p>
+
+                    <h2 class="section-title">
+                        From bean to cup.
+                    </h2>
+
+                    <p>
+                        한 잔의 커피가 완성되기까지,
+                        모든 과정에는 모루의 세심한 손길이 담깁니다.
+                    </p>
+
+                </div>
+
+                <div class="process-grid">
+
+                    <article class="process-item">
+                        <h3>Selection.</h3>
+
+                        <p>
+                            산지와 품종, 가공 방식에 따라 달라지는 생두의 특성을
+                            살피며 원두가 가진 가능성을 발견합니다.
+                        </p>
+                    </article>
+
+                    <article class="process-item">
+                        <h3>Roasting.</h3>
+
+                        <p>
+                            원두마다 적합한 온도와 시간을 찾아
+                            개성 있는 향미와 자연스러운 균형을 이끌어냅니다.
+                        </p>
+                    </article>
+
+                    <article class="process-item">
+                        <h3>Resting.</h3>
+
+                        <p>
+                            로스팅을 마친 원두가 충분한 시간을 거쳐 안정되고,
+                            본연의 향을 피워낼 수 있도록 기다립니다.
+                        </p>
+                    </article>
+
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Closing Section -->
+
+        <section class="closing">
+            <div>
+
+                <p class="eyebrow">A Moment for Yourself</p>
+
+                <h2>
+                    Take a sip.<br>
+                    Take your time.
+                </h2>
+
+                <p>
+                    당신의 일상에 스며드는 작고 깊은 여유.
+                </p>
+
+                <a href="#coffee" class="button">
+                    나만의 커피 찾기 <span aria-hidden="true">↗</span>
+                </a>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+
+    <footer>
+        <div class="container">
+
+            <div class="footer-main">
+
+                <div class="footer-brand">
+                    <a href="#" class="logo">moru.</a>
+                    <p>HANDCRAFTED COFFEE ROASTERS</p>
+                </div>
+
+                <ul class="footer-links">
+                    <li><a href="#story">Our Story</a></li>
+                    <li><a href="#coffee">Our Coffee</a></li>
+                    <li><a href="#roasting">Our Philosophy</a></li>
+                </ul>
+
+            </div>
+
+            <div class="footer-bottom">
+                <span>© 2026 Moru Coffee Roasters. All rights reserved.</span>
+                <a href="#">Back to top ↑</a>
+            </div>
+
+        </div>
+    </footer>
+
+    <!-- CSS는 HTML 내부에 포함되어 있으며, 배경 사진은 외부 Unsplash URL을 사용합니다. -->
+
+</body>
+</html>

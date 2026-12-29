@@ -25,7 +25,7 @@ export function evaluate(p:Policy,before:Snapshot,after:Snapshot){
   for(const [id,r] of rules){
     if(!valid(id)||!Number.isSafeInteger(r.weight)||r.weight<1||r.weight>100||
        !r.allowed.length||!r.allowed.every(valid)){
-      reviews.push('policy:'+id)
+      reviews.push('invalid-rule:'+id)
       continue
     }
     total+=r.weight

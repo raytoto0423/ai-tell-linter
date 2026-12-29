@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // AI-Tell Linter & Brand Guard CLI v1.0.0
-import { readFileSync, writeFileSync, statSync, readdirSync } from 'node:fs';
-import { join, extname, resolve, relative } from 'node:path';
+import { readFileSync, writeFileSync, statSync, readdirSync, mkdirSync } from 'node:fs';
+import { join, extname, resolve, relative, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
   RULES,
@@ -39,6 +39,7 @@ const HELP = `ai-tell-linter v${PKG.version} — AI 기본값 탐지 · 브랜�
     --signature <a,b>      반드시 유지해야 할 브랜드 서명 (색상 hex, 폰트명 등)
     --allow <a,b>          브랜드 허용 토큰
     --forbidden <a,b>      브랜드 금지 토큰
+    --viewports <목록>     --render 추가 가로 넘침 검사 (예: 320,768x1024, 기본 높이 800px)
     --render               Playwright로 모바일/PC 렌더링·접근성·동작 회귀까지 검증
     --fail-on <수준>       block (기본, 종료코드 1) | review (review 시 종료코드 2)
     --format <형식>        text (기본) | json | markdown
@@ -81,6 +82,75 @@ function parseArgs(argv) {
     }
   }
   return { positionals, flags };
+}
+
+const VALUE_FLAGS = ['viewports', 'allow', 'disable', 'max-score', 'format', 'brand', 'profile', 'signature', 'forbidden', 'fail-on', 'scope', 'out'];
+const KNOWN_FLAGS = new Set([...VALUE_FLAGS, 'render', 'help', 'version']);
+function requireValues(flags) {
+  const unknown = Object.keys(flags).filter((k) => !KNOWN_FLAGS.has(k));
+  if (unknown.length) throw new Error(`알 수 없는 옵션: ${unknown.map((k) => '--' + k).join(', ')} (오타면 금지·서명 조건이 조용히 빠질 수 있어 중단합니다. --help 참고)`);
+  for (const k of VALUE_FLAGS) {
+    if (flags[k] === true || flags[k] === '') throw new Error(`--${k} 옵션에는 값이 필요합니다. 예: --${k}=<값>`);
+  }
+}
+
+const isUrl = (v) => /^https?:\/\//i.test(String(v));
+
+function readText(path, label) {
+  try {
+    return readFileSync(resolve(path), 'utf8');
+  } catch (e) {
+    throw new Error(`${label} 파일을 읽을 수 없습니다: ${path} (${e.code || e.message})`);
+  }
+}
+
+function readJson(path, label) {
+  let raw;
+  const text = readText(path, label);
+  try {
+    raw = JSON.parse(text.replace(/^\uFEFF/, ''));
+  } catch (e) {
+    throw new Error(`${label} JSON 형식이 올바르지 않습니다: ${path} (${e.message})`);
+  }
+  const check = (ok, key, expected) => {
+    if (!ok) throw new Error(`${label} JSON 오류 (${path}) ${key}에 ${expected} 필요합니다.`);
+  };
+  const object = v => v !== null && typeof v === 'object' && !Array.isArray(v);
+  const string = v => typeof v === 'string' && v.trim().length > 0;
+  check(object(raw), '$', '객체가');
+  if (label === '--profile') {
+    const t = raw.tokens;
+    check(object(t), 'tokens', '객체가');
+    for (const key of ['fonts', 'text', 'bg', 'radii', 'gaps']) {
+      check(Array.isArray(t[key]), 'tokens.' + key, '배열이');
+      t[key].forEach((item, i) => {
+        const field = `tokens.${key}[${i}]`;
+        check(string(item?.v), field + '.v', '문자열이');
+        check(Number.isFinite(item.n) && item.n > 0, field + '.n', '양수가');
+      });
+    }
+    check(object(t.scale), 'tokens.scale', '객체가');
+    for (const [tag, style] of Object.entries(t.scale)) {
+      for (const key of ['size', 'weight', 'lh', 'ls'])
+        check(string(style?.[key]), `tokens.scale.${tag}.${key}`, '문자열이');
+    }
+    return raw;
+  }
+  for (const key of ['name', 'brandName'])
+    if (key in raw) check(string(raw[key]), key, '문자열이');
+  if ('minSignatureCoverage' in raw) {
+    const n = raw.minSignatureCoverage;
+    check(Number.isFinite(n) && n >= 0 && n <= 1, 'minSignatureCoverage', '0~1 숫자가');
+  }
+  for (const key of ['geometry', 'typography', 'density', 'voiceAndOrnament', 'structuralConstraints', 'a11yAndFunctional', 'lockedColors'])
+    if (key in raw) check(object(raw[key]), key, '객체가');
+  if (raw.lockedColors) check(Object.values(raw.lockedColors).every(string), 'lockedColors', '문자열 값이');
+  for (const key of ['signature', 'allowed', 'forbidden', 'forbiddenPatterns', 'typography.requiredFamilies',
+    'voiceAndOrnament.hypeKeywords', 'a11yAndFunctional.requiredSemanticControls']) {
+    const v = key.split('.').reduce((o, k) => o?.[k], raw);
+    if (v !== undefined) check(Array.isArray(v) && v.every(string), key, '문자열 배열이');
+  }
+  return raw;
 }
 
 const csv = (v) => (typeof v === 'string' ? v.split(',').map((s) => s.trim()).filter(Boolean) : []);
@@ -151,16 +221,17 @@ function cmdLint(targets, flags) {
   }
   const allowed = csv(flags.allow);
   const disabled = new Set(csv(flags.disable));
-  const maxScore = flags['max-score'] !== undefined ? Number(flags['max-score']) : null;
-  if (maxScore !== null && !Number.isFinite(maxScore)) {
-    console.error('오류: --max-score 는 숫자여야 합니다.');
+  const rawMax = flags['max-score'];
+  const maxScore = rawMax !== undefined ? Number(rawMax) : null;
+  if (maxScore !== null && (!/^\s*\d+(\.\d+)?\s*$/.test(String(rawMax)) || maxScore < 0 || maxScore > 100)) {
+    console.error('오류: --max-score 는 0~100 사이의 숫자여야 합니다 (입력: ' + rawMax + ').');
     return 1;
   }
   const format = getFormat(flags);
   const cwd = process.cwd();
 
   const reports = files.map((file) => {
-    const code = readFileSync(file, 'utf8');
+    const code = readText(file, '검사 대상');
     const { results, score } = analyze(code, allowed, disabled);
     return {
       file: relative(cwd, file) || file,
@@ -222,8 +293,12 @@ async function cmdGuard(args, flags) {
     return 1;
   }
   const [beforePath, afterPath] = args;
-  const before = readFileSync(resolve(beforePath), 'utf8');
-  const after = readFileSync(resolve(afterPath), 'utf8');
+  if (isUrl(beforePath) || isUrl(afterPath)) {
+    console.error('오류: guard 는 URL을 지원하지 않습니다. 페이지를 HTML 파일로 저장해 파일 경로를 지정하세요.');
+    return 1;
+  }
+  const before = readText(beforePath, 'before');
+  const after = readText(afterPath, 'after');
 
   let brand = {
     name: 'project',
@@ -235,7 +310,7 @@ async function cmdGuard(args, flags) {
   let referenceTemplates = undefined;
 
   if (flags.brand) {
-    const raw = JSON.parse(readFileSync(resolve(flags.brand), 'utf8'));
+    const raw = readJson(flags.brand, '--brand');
     if (raw.lockedColors || raw.geometry || raw.typography || raw.density || raw.a11yAndFunctional) {
       brandRules = raw;
       brand = {
@@ -257,7 +332,7 @@ async function cmdGuard(args, flags) {
     if (Array.isArray(raw.referenceTemplates)) referenceTemplates = raw.referenceTemplates;
   }
 
-  const brandProfile = flags.profile ? JSON.parse(readFileSync(resolve(flags.profile), 'utf8')) : undefined;
+  const brandProfile = flags.profile ? readJson(flags.profile, '--profile') : undefined;
 
   let policy = undefined;
   let beforeSnapshot = undefined;
@@ -266,11 +341,11 @@ async function cmdGuard(args, flags) {
 
   if (flags.render) {
     const [bAudit, aAudit] = await Promise.all([
-      renderAudit(resolve(beforePath)),
-      renderAudit(resolve(afterPath)),
+      renderAudit(resolve(beforePath), { extraViewports: flags.viewports }),
+      renderAudit(resolve(afterPath), { extraViewports: flags.viewports }),
     ]);
     renderDetails = { before: bAudit.details, after: aAudit.details };
-    const activeChecks = AUDIT_TEST_IDS.filter(
+    const activeChecks = [...AUDIT_TEST_IDS, ...Object.keys(bAudit.tests).filter(id => id.startsWith('width'))].filter(
       (id) => bAudit.tests[id] !== 'skipped' || aAudit.tests[id] !== 'skipped'
     );
     policy = {
@@ -347,11 +422,15 @@ async function cmdProfile(args, flags) {
     return 1;
   }
   const target = args[0];
+  if (isUrl(target) && !flags.render) {
+    console.error('오류: URL 대상은 --render 옵션이 필요합니다. 예: ai-tell profile https://example.com --render');
+    return 1;
+  }
   let profile;
   if (flags.render) {
     profile = await extractRenderedBrandProfile(target, { scope: flags.scope });
   } else {
-    const code = readFileSync(resolve(target), 'utf8');
+    const code = readText(target, '프로필 대상');
     const s = extractBrandStyle(code);
     const tok = (k) => (s[k] ? [{ v: s[k], n: 1 }] : []);
     const scale = {};
@@ -376,7 +455,13 @@ async function cmdProfile(args, flags) {
   }
   const json = JSON.stringify(profile, null, 2);
   if (flags.out) {
-    writeFileSync(resolve(flags.out), json + '\n', 'utf8');
+    try {
+      mkdirSync(dirname(resolve(flags.out)), { recursive: true });
+      writeFileSync(resolve(flags.out), json + '\n', 'utf8');
+    } catch (e) {
+      console.error(`오류: --out 파일을 저장할 수 없습니다: ${flags.out} (${e.code || e.message})`);
+      return 1;
+    }
     console.log(`저장 완료: ${resolve(flags.out)} (autoApply: false)`);
   } else {
     console.log(json);
@@ -394,7 +479,17 @@ async function main() {
     console.log(HELP);
     return 0;
   }
+  requireValues(flags);
   const [cmd, ...rest] = positionals;
+  if (flags.viewports !== undefined) {
+    if (cmd !== 'guard' || !flags.render) throw new Error('--viewports는 guard --render에서만 사용할 수 있습니다.');
+    flags.viewports = [...new Set(flags.viewports.split(',').map(v => v.trim()))].map(v => {
+      const [width, height = 800] = v.split('x').map(Number);
+      if (!/^\d+(x\d+)?$/.test(v) || width < 1 || width > 8192 || height < 1 || height > 8192)
+        throw new Error('--viewports에는 1~8192 정수로 너비 또는 너비x높이를 입력하세요. 예: 320,768x1024');
+      return { width, height };
+    });
+  }
   if (cmd === 'rules') return cmdRules(flags);
   if (cmd === 'lint') return cmdLint(rest, flags);
   if (cmd === 'guard') return await cmdGuard(rest, flags);

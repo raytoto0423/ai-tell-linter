@@ -120,6 +120,9 @@ export function guardChange(input            )              {
     v.push({ code: 'FUNCTION_REGRESSION', severity: crit ? 'critical' : 'major', message: `기존 기능 요소 ${uniqLost.length}개가 사라졌거나 바뀜.`, evidence: uniqLost.slice(0, 5).map(key).join(' | ') });
   }
 
+  // (c2) 접근성 회귀: 브랜드 규칙 설정과 무관하게 항상 검사한다 (Claude, v1.0.1)
+  for (const a of detectA11yRegressions(before, after)) v.push(a);
+
   // (d) AI 기본값 잔존 (허용 토큰 제외)
   const fp = fingerprint(after, brand.allowed);
   const aiDefaultRatio = fp.length / FEATURES.length;
@@ -148,6 +151,55 @@ export function guardChange(input            )              {
     : v.some((x) => x.severity === 'major') ? 'warn' : 'pass';
 
   return { verdict, violations: v, metrics: { signatureCoverage, aiDefaultRatio, maxVariantSimilarity, maxRegistrySimilarity, protectedLost: uniqLost.length } };
+}
+
+// ---------- 3a. 접근성 회귀 탐지 (before 대비 after가 악화된 경우만) ------------------------
+const countOf = (code        , re        ) => (code.match(re) || []).length;
+const FOCUS_REPLACEMENT = /:focus-visible|focus-visible:|\bfocus:ring|\bfocus:border|:focus\s*\{[^}]*(?:box-shadow|border|outline\s*:\s*(?!none|0\b))/i;
+const OUTLINE_OFF = /outline\s*:\s*['"]?(?:none|0)\b|\b(?:focus:|focus-visible:)?outline-none\b/gi;
+const INTERACTIVE = [/<button\b/gi, /<select\b/gi, /<textarea\b/gi, /<a\b[^>]*\bhref\b/gi, /<input\b(?![^>]*type\s*=\s*["']hidden["'])/gi, /<summary\b/gi];
+const interactiveCount = (c        ) => INTERACTIVE.reduce((n, re) => n + countOf(c, re), 0);
+const imgWithoutAlt = (c        ) => (c.match(/<img\b[^>]*>/gi) || []).filter((t) => !/\balt\s*=/.test(t) && !/\{\s*\.\.\./.test(t)).length;
+const fakeButtons = (c        ) => countOf(c, /<(?:div|span|li|p)\b[^>]*\bon(?:Click|click)\s*=/g);
+
+export function detectA11yRegressions(before        , after        )              {
+  const out              = [];
+  if (countOf(after, OUTLINE_OFF) > countOf(before, OUTLINE_OFF) && !FOCUS_REPLACEMENT.test(after)) {
+    out.push({ code: 'A11Y_FOCUS_REMOVED', severity: 'critical', message: '포커스 표시(outline)를 새로 없앴는데 대체 표시가 없습니다.' });
+  }
+  const lock = /user-scalable\s*=\s*(?:no|0)|maximum-scale\s*=\s*1(?:\.0)?\b/i;
+  if (lock.test(after) && !lock.test(before)) {
+    out.push({ code: 'A11Y_ZOOM_LOCKED', severity: 'critical', message: '확대(핀치 줌)를 막는 viewport 설정이 새로 생겼습니다.' });
+  }
+  const iB = interactiveCount(before), iA = interactiveCount(after);
+  if (iA < iB) out.push({ code: 'A11Y_CONTROL_LOST', severity: 'major', message: `상호작용 요소(button·a[href]·input 등)가 ${iB}개에서 ${iA}개로 줄었습니다.`, evidence: `${iB}->${iA}` });
+  if (fakeButtons(after) > fakeButtons(before)) {
+    out.push({ code: 'A11Y_FAKE_BUTTON', severity: 'major', message: 'div/span에 클릭 핸들러가 새로 붙었습니다. button·a 같은 의미 요소를 쓰세요.' });
+  }
+  if (imgWithoutAlt(after) > imgWithoutAlt(before)) {
+    out.push({ code: 'A11Y_ALT_LOST', severity: 'major', message: 'alt 속성이 없는 이미지가 늘었습니다.' });
+  }
+  return out;
+}
+
+// ---------- 3b. 변경 효과 판정 (copyFit 같은 "고쳤다"는 주장이 실제 렌더링에서 성립하는지) ----------
+/** 렌더링 측정값. matches=선택자가 맞은 요소 수, props=관련 계산 스타일(예: textWrap), lines/height=대상 요소의 줄 수·높이 */
+                                                                                                                                      
+                                                                                  
+export function judgeEffect(before               , after               )                                              {
+  const reasons           = [];
+  if (!after || !Number.isFinite(after.matches) || after.matches < 1) return { status: 'nomatch', reasons: ['대상 요소 없음'] };
+  if (after.hscroll && !before?.hscroll) return { status: 'regress', reasons: ['가로 스크롤이 새로 생김'] };
+  if (!before || before.matches < 1) return { status: 'effective', reasons: ['변경 전 측정 없음'] };
+  const keys = new Set([...Object.keys(before.props || {}), ...Object.keys(after.props || {})]);
+  const propChanged = [...keys].filter((k) => (before.props || {})[k] !== (after.props || {})[k]);
+  const dLines = (after.lines ?? 0) - (before.lines ?? 0);
+  const dHeight = (after.height ?? 0) - (before.height ?? 0);
+  if (!propChanged.length && dLines === 0 && Math.abs(dHeight) < 1) return { status: 'noop', reasons: ['속성·줄 수·높이가 모두 같음(원본이 이미 같은 값이거나 규칙이 적용되지 않음)'] };
+  if (dLines > 0) reasons.push(`줄 수 +${dLines}`);
+  if (before.height && dHeight / before.height > 0.1) reasons.push('높이 10% 초과 증가');
+  if (reasons.length) return { status: 'worse', reasons };
+  return { status: 'effective', reasons: propChanged.map((k) => `${k}: ${(before.props || {})[k]} -> ${(after.props || {})[k]}`) };
 }
 
 /** 적용 게이트: block이면 false. warn은 사람 확인 후 적용 가능. */
@@ -409,6 +461,8 @@ export function extractStyle(code        )                         {
                            
                                                                                                    
                          
+                                                           
+                                                                            
  
                              
                                         
@@ -418,6 +472,7 @@ export function extractStyle(code        )                         {
                      
                                                           
                                              
+                                                                              
  
 
 /**
@@ -456,6 +511,17 @@ export function guardAll(input           )             {
     reviews.push(...policy.reviews.map((r) => 'policy:' + r));
   } else reviews.push('policy:not-run');
 
+  let effects                        = null;
+  if (input.effects) {
+    effects = {};
+    for (const [id, e] of Object.entries(input.effects)) {
+      const j = judgeEffect(e.before, e.after);
+      effects[id] = j;
+      if (j.status === 'regress') blocks.push('effect:regress:' + id);
+      else if (j.status !== 'effective') reviews.push('effect:' + j.status + ':' + id);
+    }
+  }
+
   const decision = blocks.length ? 'block' : reviews.length ? 'review' : 'pass';
-  return { decision, autoApply: decision === 'pass', blocks, reviews, guard, rules, policy };
+  return { decision, autoApply: decision === 'pass', blocks, reviews, guard, rules, policy, effects };
 }

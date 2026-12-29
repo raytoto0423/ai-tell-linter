@@ -23,8 +23,9 @@ export function toBrandRules(p: Profile): Record<string, Rule> {
     'color.bg': { allowed: vals(t.bg), weight: 15, locked: true },
     // 'radius.px' = measured px value (distinct from the categorical 'radius' axis sharp/soft/round/pill in extractStyle). Square corners = '0px'.
     'radius.px': { allowed: t.radii.length ? vals(t.radii) : ['0px'], weight: 10, locked: true },
-    'gap': { allowed: vals(t.gaps), weight: 5 },
   }
+  // Token classes with no measured values must not become rules: an empty allowed list is invalid, not a constraint.
+  if (t.gaps.length) rules['gap'] = { allowed: vals(t.gaps), weight: 5 }
   for (const el of ['h1', 'h2', 'p', 'a']) {
     const s = t.scale[el]
     if (!s) continue

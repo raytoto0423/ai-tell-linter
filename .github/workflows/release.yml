@@ -1,0 +1,41 @@
+name: Release
+
+# npm Trusted Publishing (OIDC): no NPM_TOKEN secret is used.
+# Register this repo + workflow file "release.yml" as a Trusted Publisher on npmjs.com first.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+      - name: Use npm >= 11.5.1 (required for Trusted Publishing)
+        run: npm install -g npm@latest && npm --version
+      - name: Check tag matches package.json version
+        run: |
+          V=$(node -p "require('./package.json').version")
+          [ "refs/tags/v$V" = "$GITHUB_REF" ] || { echo "Tag $GITHUB_REF != v$V"; exit 1; }
+      - name: Install Playwright (for browser render tests)
+        run: npm install --no-save playwright-core@1.49.1 && npx playwright-core install --with-deps chromium
+      - run: npm run check
+      - name: Publish
+        run: npm publish --provenance --access public
+        env:
+          NODE_AUTH_TOKEN: ""

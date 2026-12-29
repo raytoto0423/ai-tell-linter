@@ -1,0 +1,2 @@
+export { THRESHOLDS, canAutoApply, checkBrandRules, colorMatchesBrand, detectA11yRegressions, extractHexColors, extractProtected, extractSkeletonTokens, extractStyle, fingerprint, guardAll, guardChange, hexToRgb, hueDiff, jaccard, jaccardSimilarity, judgeEffect, rgbToHsl } from './index.js';
+export type { Features, Rule, Policy, Snapshot, RuleHit, LintRule, AnalyzeResult, BrandProfile, Severity, Violation, Verdict, GuardReport, ProtectedItem, GuardInput, MeasuredToken, Profile, FullInput, EffectMeasure, EffectStatus, PolicyResult, FullReport, CssDecl } from './index.js';

@@ -57,11 +57,13 @@ export {
   checkBrandRules,
   extractStyle,
   guardAll,
+  detectA11yRegressions,
+  judgeEffect,
 } from './guard.mjs';
 export { evaluate } from './policy.mjs';
 export { toBrandRules, toPolicy } from './brand-policy.mjs';
 export { collectDecls, resolveVars, toPx, toRgb, extractBrandStyle } from './brand-extract.mjs';
-export { renderSnapshot, renderAudit, extractRenderedBrandProfile, TEST_IDS, AUDIT_TEST_IDS } from './render.mjs';
+export { hasPlaywright, renderSnapshot, renderAudit, extractRenderedBrandProfile, TEST_IDS, AUDIT_TEST_IDS } from './render.mjs';
 `;
 
 const indexDts = `export type Features = Readonly<Record<string, string>>;
@@ -159,7 +161,16 @@ export interface FullInput extends GuardInput {
   beforeSnapshot?: Snapshot;
   afterSnapshot?: Snapshot;
   brandProfile?: Profile;
+  effects?: Record<string, { before: EffectMeasure; after: EffectMeasure }>;
 }
+export interface EffectMeasure {
+  matches: number;
+  lines?: number;
+  height?: number;
+  hscroll?: boolean;
+  props?: Record<string, string>;
+}
+export type EffectStatus = 'nomatch' | 'noop' | 'effective' | 'worse' | 'regress';
 export interface PolicyResult {
   decision: 'pass' | 'review' | 'block';
   autoApply: boolean;
@@ -176,6 +187,7 @@ export interface FullReport {
   guard: GuardReport;
   rules: { verdict: string; violations: string[] } | null;
   policy: PolicyResult | null;
+  effects: Record<string, { status: EffectStatus; reasons: string[] }> | null;
 }
 
 export interface CssDecl {
@@ -210,6 +222,8 @@ export declare function checkBrandRules(
 ): { verdict: string; violations: string[] };
 export declare function extractStyle(code: string): Record<string, string>;
 export declare function guardAll(input: FullInput): FullReport;
+export declare function detectA11yRegressions(before: string, after: string): Violation[];
+export declare function judgeEffect(before: EffectMeasure, after: EffectMeasure): { status: EffectStatus; reasons: string[] };
 export declare function evaluate(p: Policy, before: Snapshot, after: Snapshot): PolicyResult;
 export declare function toBrandRules(p: Profile): Record<string, Rule>;
 export declare function toPolicy(p: Profile, rest: Omit<Policy, 'brand'>): Policy;
@@ -221,10 +235,11 @@ export declare function toRgb(v: string): string | null;
 
 export declare const TEST_IDS: string[];
 export declare const AUDIT_TEST_IDS: string[];
+export declare function hasPlaywright(): Promise<boolean>;
 export declare function renderSnapshot(file: string): Promise<Snapshot & { logicText: string }>;
 export declare function renderAudit(
   target: string,
-  opts?: { timeout?: number; maxTabs?: number; waitMs?: number }
+  opts?: { timeout?: number; maxTabs?: number; extraWidths?: number[]; extraViewports?: { width: number; height: number }[]; waitMs?: number }
 ): Promise<Snapshot & { logicText: string; brandTokens: Profile['tokens']; details: Record<string, unknown> }>;
 export declare function extractRenderedBrandProfile(
   target: string,
@@ -234,4 +249,12 @@ export declare function extractRenderedBrandProfile(
 
 writeFileSync(join(distDir, 'index.mjs'), indexMjs, 'utf8');
 writeFileSync(join(distDir, 'index.d.ts'), indexDts, 'utf8');
-console.log(`Built ${TS_SOURCES.length + JS_SOURCES.length + 2} files into dist/`);
+const typeNames = [...indexDts.matchAll(/^export (?:type|interface) (\w+)/gm)].map(m => m[1]);
+const modules = [...TS_SOURCES, ...JS_SOURCES];
+for (const [, file] of modules) {
+  const names = Object.keys(await import('./../dist/' + file));
+  const declarations = "export { " + names.join(', ') + " } from './index.js';\n"
+    + "export type { " + typeNames.join(', ') + " } from './index.js';\n";
+  writeFileSync(join(distDir, file.replace('.mjs', '.d.mts')), declarations);
+}
+console.log('Built ' + (modules.length * 2 + 2) + ' files into dist/');

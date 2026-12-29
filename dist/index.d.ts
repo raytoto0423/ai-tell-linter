@@ -93,7 +93,16 @@ export interface FullInput extends GuardInput {
   beforeSnapshot?: Snapshot;
   afterSnapshot?: Snapshot;
   brandProfile?: Profile;
+  effects?: Record<string, { before: EffectMeasure; after: EffectMeasure }>;
 }
+export interface EffectMeasure {
+  matches: number;
+  lines?: number;
+  height?: number;
+  hscroll?: boolean;
+  props?: Record<string, string>;
+}
+export type EffectStatus = 'nomatch' | 'noop' | 'effective' | 'worse' | 'regress';
 export interface PolicyResult {
   decision: 'pass' | 'review' | 'block';
   autoApply: boolean;
@@ -110,6 +119,7 @@ export interface FullReport {
   guard: GuardReport;
   rules: { verdict: string; violations: string[] } | null;
   policy: PolicyResult | null;
+  effects: Record<string, { status: EffectStatus; reasons: string[] }> | null;
 }
 
 export interface CssDecl {
@@ -144,6 +154,8 @@ export declare function checkBrandRules(
 ): { verdict: string; violations: string[] };
 export declare function extractStyle(code: string): Record<string, string>;
 export declare function guardAll(input: FullInput): FullReport;
+export declare function detectA11yRegressions(before: string, after: string): Violation[];
+export declare function judgeEffect(before: EffectMeasure, after: EffectMeasure): { status: EffectStatus; reasons: string[] };
 export declare function evaluate(p: Policy, before: Snapshot, after: Snapshot): PolicyResult;
 export declare function toBrandRules(p: Profile): Record<string, Rule>;
 export declare function toPolicy(p: Profile, rest: Omit<Policy, 'brand'>): Policy;
@@ -155,10 +167,11 @@ export declare function toRgb(v: string): string | null;
 
 export declare const TEST_IDS: string[];
 export declare const AUDIT_TEST_IDS: string[];
+export declare function hasPlaywright(): Promise<boolean>;
 export declare function renderSnapshot(file: string): Promise<Snapshot & { logicText: string }>;
 export declare function renderAudit(
   target: string,
-  opts?: { timeout?: number; maxTabs?: number; waitMs?: number }
+  opts?: { timeout?: number; maxTabs?: number; extraWidths?: number[]; extraViewports?: { width: number; height: number }[]; waitMs?: number }
 ): Promise<Snapshot & { logicText: string; brandTokens: Profile['tokens']; details: Record<string, unknown> }>;
 export declare function extractRenderedBrandProfile(
   target: string,

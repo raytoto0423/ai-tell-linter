@@ -13,6 +13,10 @@ import { extractBrandStyle } from './brand-extract.mts';
 const profiles = JSON.parse(readFileSync(new URL('./measure/Claude-brand-profiles.json', import.meta.url),'utf8'));
 // 획일화 비교 템플릿(AI 기본 디자인 2종, 같은 페이지 종류=랜딩, 같은 PC 화면). 축 값은 measure/Claude-snapshots.mjs의 렌더링 측정과 같은 집합.
 const TEMPLATES={aiHeroCenter:{font:'inter',layout:'center',radius:'round',density:'airy',surface:'gradient'},aiCardGrid:{font:'inter',layout:'grid3',radius:'round',density:'airy',surface:'shadow'}};
+// copyFit 렌더링 실측(measure/Claude-copyfit-effect.mjs 결과) → 변경 효과 판정 입력
+const fx = JSON.parse(readFileSync(new URL('./measure/Claude-copyfit-effect.json', import.meta.url),'utf8'));
+const em=(x:any)=>({matches:x.matches,lines:x.lines,height:x.h,hscroll:x.hscroll,props:{textWrap:x.wrap,marginBottom:x.mb}});
+const effectsFor=(name:string,k:string)=>k==='copyFit'&&fx[name]?Object.fromEntries(['pc','mobile'].map(vp=>[vp+'.h1',{before:em(fx[name][vp+'.same']),after:em(fx[name][vp+'.copyFit'])}])):undefined;
 const CH=['mobile.cta.click','desktop.nav.keyboard'];
 const snaps = JSON.parse(readFileSync(new URL('./measure/Claude-snapshots.json', import.meta.url),'utf8'));
 // 렌더링 스냅샷(measure/Claude-snapshots.mjs 결과)을 코드 기반 범주값에 합친다. USE_RENDER=0 이면 이전 방식(정적 추출만)
@@ -42,7 +46,7 @@ for (const name of Object.keys(profiles)) {
     assert.equal(sourceDigest(before,v),sourceDigest(before,before));
     const r:any = guardAll({before, after:v, brand:{name,signature:[],allowed:[],forbidden:[]} as any,
       policy:{brand:{},axes:['font','layout','radius','density','surface'],checks:CH,templates:TEMPLATES} as any,
-      beforeSnapshot:snap(before,before, snaps[name][k]?.layout ? snaps[name].same : undefined), afterSnapshot:snap(before,v, snaps[name][k]), brandProfile:p} as any);
+      beforeSnapshot:snap(before,before, snaps[name][k]?.layout ? snaps[name].same : undefined), afterSnapshot:snap(before,v, snaps[name][k]), brandProfile:p, effects:effectsFor(name,k)} as any);
     const sim=(r.policy?.similarities||[]).map((x:any)=>`${x.id} ${x.prior}->${x.current}${x.lost.length?' lost:'+x.lost.join('/'):''}`).join(' | ');
     console.log(' ',k.padEnd(12), r.verdict ?? r.decision, 'B:'+JSON.stringify(r.blocks.slice(0,6))+' R:'+JSON.stringify(r.reviews.slice(0,8)),'\n      sim:',sim);
   }

@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MORU | 수제 커피 로스터리</title>
+<style>
+:root{--bg:#F6F2EB;--card:#FCFBF8;--ink:#1C1815;--sub:#625A53;--acc:#9E5330;--dark:#1A1512;--line:#E3DBD0}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+a{color:inherit;text-decoration:none}
+.serif{font-family:Georgia,'Times New Roman',serif}
+.wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+header{position:sticky;top:0;background:rgba(246,242,235,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:10}
+.nav{height:66px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-size:24px;letter-spacing:.18em;font-weight:700}
+nav{display:flex;gap:24px;font-size:14px;color:var(--sub)}
+nav a:hover{color:var(--acc)}
+.btn{display:inline-block;padding:11px 22px;border-radius:99px;font-size:14px;font-weight:500;transition:.2s}
+.btn-d{background:var(--dark);color:#F6F2EB}
+.btn-d:hover{background:var(--acc)}
+.btn-o{border:1px solid var(--ink)}
+.btn-o:hover{background:var(--ink);color:#F6F2EB}
+section{padding:76px 0}
+.tag{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--acc);font-weight:700;margin-bottom:12px;display:block}
+h1,h2,h3{font-weight:600;letter-spacing:-.02em}
+.hero{padding:72px 0 84px;border-bottom:1px solid var(--line)}
+.hero-g{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(30px,4.5vw,48px);line-height:1.25;margin-bottom:18px}
+.hero p{color:var(--sub);max-width:460px;margin-bottom:28px;font-size:15px}
+.acts{display:flex;gap:12px;flex-wrap:wrap}
+.batch{background:linear-gradient(150deg,#261E19,#15110E);color:#F6F2EB;border-radius:18px;padding:32px;display:flex;flex-direction:column;justify-content:space-between;min-height:320px;box-shadow:0 20px 44px rgba(26,21,18,.15)}
+.batch-top{display:flex;justify-content:space-between;font-size:11px;letter-spacing:.14em;color:#D8B49C}
+.batch h3{font-size:26px;font-weight:500;margin:28px 0 6px}
+.batch p{font-size:13px;color:rgba(246,242,235,.72)}
+.batch-meta{display:flex;justify-content:space-between;padding-top:18px;margin-top:24px;border-top:1px solid rgba(246,242,235,.15);font-size:12px;color:#D8B49C}
+.sec-h{margin-bottom:36px}
+.sec-h h2{font-size:clamp(24px,3vw,32px)}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:26px}
+.card h3{font-size:18px;margin-bottom:8px}
+.card p{font-size:14px;color:var(--sub)}
+.num{font-size:20px;color:var(--acc);margin-bottom:10px;display:block}
+.beans{background:#EFEAE1;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.bean-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:10px}
+.price{font-size:15px;font-weight:700;white-space:nowrap}
+.notes{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}
+.notes span{font-size:12px;padding:4px 10px;border-radius:99px;background:#EFEAE1;color:var(--sub)}
+.roast{font-size:12px;color:var(--sub);padding-top:12px;border-top:1px dashed var(--line);display:flex;justify-content:space-between}
+.visit-box{background:var(--dark);color:#F6F2EB;border-radius:18px;padding:40px;display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center}
+.visit-box p{color:rgba(246,242,235,.72);font-size:14px;margin-top:8px}
+.info{list-style:none;font-size:14px;display:grid;gap:12px}
+.info li{display:flex;gap:14px;padding-bottom:10px;border-bottom:1px solid rgba(246,242,235,.12)}
+.info b{min-width:68px;color:#D8B49C;font-weight:500}
+footer{padding:36px 0;font-size:13px;color:var(--sub);border-top:1px solid var(--line)}
+.foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+@media(max-width:760px){
+  .hero-g,.grid-3,.grid-2,.visit-box{grid-template-columns:1fr}
+  nav{gap:16px;font-size:13px}
+  .visit-box{padding:28px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a href="#" class="logo serif">MORU</a>
+    <nav>
+      <a href="#craft">철학</a>
+      <a href="#beans">원두</a>
+      <a href="#visit">방문</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-g">
+    <div>
+      <span class="tag">Small-Batch Coffee Roastery</span>
+      <h1>불과 시간의 결을 담아<br>매일 아침 볶아냅니다.</h1>
+      <p>모루(Moru)는 대장장이의 모루처럼 단단한 기준 위에서 생두 본연의 향미를 정교하게 끌어내는 수제 로스터리입니다.</p>
+      <div class="acts">
+        <a href="#beans" class="btn btn-d">이번 주 원두 보기</a>
+        <a href="#visit" class="btn btn-o">로스터리 방문</a>
+      </div>
+    </div>
+    <div class="batch">
+      <div class="batch-top"><span>TODAY'S ROAST</span><span>BATCH #142</span></div>
+      <div>
+        <h3 class="serif">Ethiopia Yirgacheffe</h3>
+        <p>재스민, 복숭아, 홍차의 깔끔한 여운을 살린 라이트 미디엄 로스팅.</p>
+      </div>
+      <div class="batch-meta">
+        <span>배출 온도 204°C</span>
+        <span>로스팅 후 48시간 숙성</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="craft">
+  <div class="wrap">
+    <div class="sec-h">
+      <span class="tag">Our Philosophy</span>
+      <h2>한 잔의 선명함을 위한 세 가지 원칙</h2>
+    </div>
+    <div class="grid-3">
+      <article class="card">
+        <span class="num serif">01</span>
+        <h3>3kg 소량 로스팅</h3>
+        <p>대량 생산 대신 소형 드럼 로스터로 화력과 열풍을 세밀하게 제어해 잡미 없는 단맛을 끌어냅니다.</p>
+      </article>
+      <article class="card">
+        <span class="num serif">02</span>
+        <h3>제철 싱글 오리진</h3>
+        <p>수확 시기가 가장 좋은 뉴크롭 생두만 엄선해 산지 고유의 테루아를 계절별로 소개합니다.</p>
+      </article>
+      <article class="card">
+        <span class="num serif">03</span>
+        <h3>주문 후 당일 출고</h3>
+        <p>미리 쌓아두지 않고 로스팅 직후 아로마 밸브 백에 밀봉해 가장 신선한 상태로 전달합니다.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="beans" class="beans">
+  <div class="wrap">
+    <div class="sec-h">
+      <span class="tag">Seasonal Lineup</span>
+      <h2>이달의 원두</h2>
+    </div>
+    <div class="grid-2">
+      <article class="card">
+        <div class="bean-top">
+          <h3>모루 하우스 블렌드</h3>
+          <span class="price">16,000원 / 200g</span>
+        </div>
+        <p>매일 마셔도 질리지 않는 균형감과 묵직한 초콜릿 바디의 시그니처 블렌드.</p>
+        <div class="notes"><span>다크 초콜릿</span><span>구운 헤이즐넛</span><span>브라운 슈거</span></div>
+        <div class="roast"><span>배전도: 미디엄 다크</span><span>에스프레소 · 라떼 추천</span></div>
+      </article>
+      <article class="card">
+        <div class="bean-top">
+          <h3>에티오피아 예가체프 첼베사</h3>
+          <span class="price">19,000원 / 200g</span>
+        </div>
+        <p>화사한 꽃향기와 잘 익은 백도의 산미가 투명하게 펼쳐지는 워시드 싱글 오리진.</p>
+        <div class="notes"><span>재스민</span><span>백도</span><span>얼그레이</span></div>
+        <div class="roast"><span>배전도: 라이트 미디엄</span><span>필터 브루잉 추천</span></div>
+      </article>
+      <article class="card">
+        <div class="bean-top">
+          <h3>콜롬비아 후일라 핑크버번</h3>
+          <span class="price">21,000원 / 200g</span>
+        </div>
+        <p>자몽의 생동감 있는 산미와 사탕수수의 부드러운 단맛이 조화로운 마이크로랏.</p>
+        <div class="notes"><span>자몽</span><span>사탕수수</span><span>히비스커스</span></div>
+        <div class="roast"><span>배전도: 미디엄</span><span>필터 · 아메리카노 추천</span></div>
+      </article>
+      <article class="card">
+        <div class="bean-top">
+          <h3>과테말라 안티구아 디카페인</h3>
+          <span class="price">18,000원 / 200g</span>
+        </div>
+        <p>스위스 워터 공법으로 카페인만 부드럽게 제거해 저녁에도 부담 없는 고소한 한 잔.</p>
+        <div class="notes"><span>밀크 초콜릿</span><span>카라멜</span><span>아몬드</span></div>
+        <div class="roast"><span>배전도: 미디엄</span><span>모든 추출 방식 추천</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="visit">
+  <div class="wrap">
+    <div class="visit-box">
+      <div>
+        <span class="tag" style="color:#D8B49C">Roastery &amp; Bar</span>
+        <h2>갓 볶은 향이 머무는 공간</h2>
+        <p>매장 내 브루잉 바에서 모든 원두를 직접 시음해 보실 수 있습니다. 원두 납품 및 정기 구독 문의도 환영합니다.</p>
+      </div>
+      <ul class="info">
+        <li><b>주소</b><span>서울 마포구 연남로 14길 28, 1층</span></li>
+        <li><b>운영시간</b><span>화–일 10:00 – 20:00 (월요일 휴무)</span></li>
+        <li><b>문의</b><span>hello@moruroasters.kr · 02-334-0912</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <span class="serif"><strong>MORU</strong> COFFEE ROASTERY</span>
+    <span>© 2026 Moru Roasters. All rights reserved.</span>
+  </div>
+</footer>
+</body>
+</html>

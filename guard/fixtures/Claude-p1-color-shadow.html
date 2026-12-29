@@ -1,0 +1,15 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>p1</title>
+<style>
+html{background:#0d1117}body{margin:0;background:transparent;color:oklch(0.97 0.01 80);font-family:Georgia,serif}
+button.t{background:rgba(255,255,255,0.08);color:color(display-p3 0.9 0.2 0.2);padding:12px 20px;border:0;outline:none}
+.card{background:oklch(0.3 0.05 260);padding:40px;margin:20px}
+.wrap:focus-within{outline:3px solid #fa0;outline-offset:2px}
+.wrap input{outline:none;border:1px solid #888}
+</style></head><body>
+<h1>Dark</h1><div class="card"><button class="t">Go</button></div>
+<div class="wrap"><input aria-label="x"></div>
+<x-sh></x-sh>
+<script>
+const h=document.querySelector('x-sh');const r=h.attachShadow({mode:'open'});
+r.innerHTML='<style>button{outline:none;border:0;padding:8px}button:focus{outline:3px solid #0af}</style><button>Inner</button>';
+</script></body></html>

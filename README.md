@@ -16,22 +16,23 @@
 
 ```bash
 # 15개 규칙 목록 확인
-npx ai-tell rules
+npx ai-tell-linter rules
 
 # 파일 또는 디렉터리 정적 린트 (CI 임계값: 39점 초과 시 exit code 1)
-npx ai-tell lint src/ --max-score 39 --allow "Inter,rounded-xl"
+npx ai-tell-linter lint src/ --max-score 39 --allow "Inter,rounded-xl"
 
 # JSON / Markdown 리포트 출력
-npx ai-tell lint src/Landing.tsx --format markdown
+npx ai-tell-linter lint src/Landing.tsx --format markdown
 
 # 디자인 변경 전/후 정적 가드 (기능 삭제·브랜드 서명 훼손 시 exit code 1)
-npx ai-tell guard before.html after.html --signature "#b6361b,Fraunces" --forbidden "from-purple"
+npx ai-tell-linter guard before.html after.html --signature "#b6361b,Fraunces" --forbidden "from-purple"
 
 # 실제 브라우저 렌더링·모바일/PC 가로 넘침·터치 타겟·키보드 포커스까지 검증 (playwright-core 필요)
-npx ai-tell guard before.html after.html --render --profile brand-profile.json
+# 기본 모바일·PC에 320×800, 768×1024 가로 넘침 검사 추가 (각 변 1~8192px)
+npx ai-tell-linter guard before.html after.html --render --viewports 320,768x1024 --profile brand-profile.json
 
 # 페이지에서 브랜드 토큰 프로필 추출 (autoApply는 항상 false로 초기화)
-npx ai-tell profile page.html --render --out brand-profile.json
+npx ai-tell-linter profile page.html --render --out brand-profile.json
 ```
 
 ### 2. 브라우저 웹 앱 (설치 없이 100% 로컬 실행)
@@ -109,7 +110,7 @@ console.log(full.decision, full.autoApply);
 
 ```yaml
 - name: AI-Tell Linter
-  run: npx ai-tell lint src/ --max-score 39 --format markdown
+  run: npx ai-tell-linter lint src/ --max-score 39 --format markdown
 ```
 
 ## 개발 및 검증 스크립트

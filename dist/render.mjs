@@ -49,7 +49,7 @@ async function loadChromium() {
     } catch {}
   }
   throw new Error(
-    'Playwright가 설치되어 있지 않습니다. 브라우저 렌더링 검증을 사용하려면 `npm install -D playwright-core`를 실행하거나 AI_TELL_PLAYWRIGHT_PKG 환경변수를 설정하세요.'
+    'Playwright가 설치되어 있지 않습니다. 브라우저 렌더링 검증을 사용하려면 `npm install -D playwright-core` 후 `npx playwright-core install chromium`을 실행하거나 AI_TELL_PLAYWRIGHT_PKG 환경변수를 설정하세요.'
   );
 }
 
@@ -102,26 +102,52 @@ function pageBrandTokens() {
   const top = (m, limit = 5) => [...m.entries()].sort((a, b) => b[1] - a[1]).slice(0, limit).map(([v, n]) => ({ v, n }));
   const inc = (m, k) => { if (k) m.set(k, (m.get(k) || 0) + 1); };
   const fonts = new Map(), text = new Map(), bg = new Map(), radii = new Map(), gaps = new Map();
-  const isOpaque = (c) => c && c !== 'transparent' && !/^rgba\(\s*\d+,\s*\d+,\s*\d+,\s*0(\.0+)?\s*\)$/.test(c);
-  const normRgb = (c) => {
-    const m = c?.match(/^rgba?\(\s*(\d+),\s*(\d+),\s*(\d+)/);
-    return m ? `rgb(${m[1]}, ${m[2]}, ${m[3]})` : null;
+  const cv = document.createElement('canvas'); cv.width = cv.height = 1;
+  const cx = cv.getContext('2d', { willReadFrequently: true });
+  const cache = new Map();
+  // rgb/rgba/oklch/lab/color(display-p3) 등 어떤 CSS 색이든 sRGB [r,g,b,a]로 정규화(캔버스 픽셀 이용)
+  const parse = (c) => {
+    if (!c) return null;
+    if (cache.has(c)) return cache.get(c);
+    let out = null;
+    const m = c.match(/^rgba?\(\s*([\d.]+)[,\s]+([\d.]+)[,\s]+([\d.]+)(?:\s*[,/]\s*([\d.]+%?))?\s*\)$/);
+    if (m) {
+      let a = m[4] === undefined ? 1 : m[4].endsWith('%') ? parseFloat(m[4]) / 100 : parseFloat(m[4]);
+      out = [Math.round(+m[1]), Math.round(+m[2]), Math.round(+m[3]), a];
+    } else if (cx && c !== 'transparent') {
+      cx.clearRect(0, 0, 1, 1);
+      cx.fillStyle = '#000';
+      cx.fillStyle = c;
+      cx.fillRect(0, 0, 1, 1);
+      const d = cx.getImageData(0, 0, 1, 1).data;
+      out = [d[0], d[1], d[2], d[3] / 255];
+    } else if (c === 'transparent') out = [0, 0, 0, 0];
+    cache.set(c, out);
+    return out;
   };
+  const normRgb = (c) => {
+    const p = parse(c);
+    return p && p[3] > 0 ? `rgb(${p[0]}, ${p[1]}, ${p[2]})` : null;
+  };
+  const isOpaque = (c) => { const p = parse(c); return !!p && p[3] >= 0.9; };
   const firstFam = (f) => (f || '').split(',')[0].trim().replace(/^["']|["']$/g, '');
 
-  for (const el of document.querySelectorAll('body, body *')) {
+  for (const el of [document.documentElement, ...document.querySelectorAll('body, body *')]) {
     const r = el.getBoundingClientRect();
     if (!r.width || !r.height) continue;
+    const isRoot = el === document.documentElement;
     const s = getComputedStyle(el);
     if (s.visibility === 'hidden' || s.display === 'none') continue;
+    if (isOpaque(s.backgroundColor)) {
+      const bc = normRgb(s.backgroundColor);
+      // 면적 가중: 큰 배경(html/body/섹션)이 작은 버튼 색보다 우선
+      if (bc) bg.set(bc, (bg.get(bc) || 0) + 1 + Math.floor((r.width * r.height) / 40000));
+    }
+    if (isRoot) continue;
     const fam = firstFam(s.fontFamily);
     if (fam) inc(fonts, fam);
     const tc = normRgb(s.color);
     if (tc) inc(text, tc);
-    if (isOpaque(s.backgroundColor)) {
-      const bc = normRgb(s.backgroundColor);
-      if (bc) inc(bg, bc);
-    }
     const rad = parseFloat(s.borderTopLeftRadius || '0');
     if (rad > 0) inc(radii, `${+rad.toFixed(2)}px`);
     for (const g of [s.rowGap, s.columnGap]) {
@@ -219,6 +245,19 @@ export const TEST_IDS = ['mobile.buy', 'mobile.overflow', 'mobile.visible', 'des
  */
 export async function renderAudit(target, opts = {}) {
   const timeout = opts.timeout ?? 25000;
+  const widths = opts.extraWidths ?? [];
+  if (!Array.isArray(widths) || widths.some(w => !Number.isInteger(w) || w < 1 || w > 8192))
+    throw new RangeError('extraWidths must contain integer widths from 1 to 8192');
+  const viewports = { ...AUDIT_VIEWPORTS };
+  for (const width of widths) viewports['width' + width] = { viewport: { width, height: 800 } };
+  const extra = opts.extraViewports ?? [];
+  const valid = n => Number.isInteger(n) && n >= 1 && n <= 8192;
+  if (!Array.isArray(extra) || extra.some(v => !valid(v?.width) || !valid(v?.height)))
+    throw new RangeError('extraViewports requires integer width and height from 1 to 8192');
+  for (const { width, height } of extra) {
+    const key = 'width' + width + (height === 800 ? '' : 'x' + height);
+    viewports[key] = { viewport: { width, height } };
+  }
   const maxTabs = opts.maxTabs ?? 15;
   const url = toTargetUrl(target);
   const browser = await launch();
@@ -229,12 +268,20 @@ export async function renderAudit(target, opts = {}) {
   let logic = '';
 
   try {
-    for (const [vp, ctxOpts] of Object.entries(AUDIT_VIEWPORTS)) {
+    for (const [vp, ctxOpts] of Object.entries(viewports)) {
       const ctx = await browser.newContext(ctxOpts);
       const page = await ctx.newPage();
       const errors = [];
       page.on('pageerror', (e) => errors.push(String(e)));
-      await page.goto(url, { waitUntil: 'load', timeout }).catch(() => {});
+      let navErr = null, resp = null;
+      try { resp = await page.goto(url, { waitUntil: 'load', timeout }); }
+      catch (e) { if (e?.name !== 'TimeoutError') navErr = e; }
+      const finalUrl = page.url();
+      if (navErr || finalUrl.startsWith('chrome-error:') || (resp && resp.status() >= 400)) {
+        await ctx.close().catch(() => {});
+        const why = navErr ? String(navErr.message || navErr).split('\n')[0] : resp && resp.status() >= 400 ? `HTTP ${resp.status()}` : 'browser error page';
+        throw new Error(`renderAudit: failed to load ${target} (${why})`);
+      }
       await page.waitForTimeout(opts.waitMs ?? 300);
 
       const targetW = ctxOpts.viewport.width;
@@ -253,7 +300,14 @@ export async function renderAudit(target, opts = {}) {
             const s = getComputedStyle(e);
             return r.width > 0 && r.height > 0 && s.visibility !== 'hidden' && s.display !== 'none';
           };
-          const controls = [...document.querySelectorAll('button, a[href], input[type=submit], [role=button]')].filter(vis);
+          const isSkip = (e) => {
+            const r = e.getBoundingClientRect();
+            const t = (e.innerText || e.getAttribute('aria-label') || '').trim();
+            return r.width <= 2 || r.height <= 2 || /^(skip|바로가기|본문 바로)/i.test(t);
+          };
+          const all = [...document.querySelectorAll('button, a[href], input[type=submit], [role=button]')].filter(vis);
+          const controls = all.filter((e) => !isSkip(e));
+          if (!controls.length && all.length) return { found: false };
           if (!controls.length) return { found: false };
           const primary = controls.find((e) => !e.closest('nav, [role=navigation]')) || controls[0];
           primary.scrollIntoView({ block: 'center', inline: 'center' });
@@ -301,7 +355,8 @@ export async function renderAudit(target, opts = {}) {
           for (let i = 0; i < steps; i++) {
             await page.keyboard.press('Tab');
             const info = await page.evaluate(() => {
-              const e = document.activeElement;
+              let e = document.activeElement;
+              while (e?.shadowRoot?.activeElement) e = e.shadowRoot.activeElement;
               if (!e || e === document.body || e === document.documentElement) return null;
               const r = e.getBoundingClientRect();
               const snap = (el) => {
@@ -315,15 +370,28 @@ export async function renderAudit(target, opts = {}) {
                   dec: s.textDecorationLine,
                 };
               };
-              const focused = snap(e);
-              const hasNativeOrShadow = (focused.olStyle !== 'none' && focused.olWidth > 0) || (focused.shadow && focused.shadow !== 'none');
-              let visualDiff = hasNativeOrShadow;
-              if (!visualDiff) {
-                e.blur();
-                const blurred = snap(e);
-                e.focus({ preventScroll: true });
-                visualDiff = focused.border !== blurred.border || focused.bg !== blurred.bg || focused.dec !== blurred.dec;
+              // :focus-within 대응: 조상(최대 3단계, 섀도 경계 포함)도 함께 비교
+              const chain = [e];
+              for (let p = e, n = 0; n < 3; n++) {
+                p = p.parentElement || p.getRootNode()?.host;
+                if (!p || p === document.body || p === document.documentElement) break;
+                chain.push(p);
               }
+              const snapAll = () => chain.map(snap);
+              const focusedAll = snapAll();
+              const focused = focusedAll[0];
+              const olOn = (x) => x.olStyle !== 'none' && x.olWidth > 0;
+              e.blur();
+              const blurredAll = snapAll();
+              const blurred = blurredAll[0];
+              e.focus({ preventScroll: true });
+              const ancestorDiff = focusedAll.slice(1).some((f, i) => {
+                const b = blurredAll[i + 1];
+                return (olOn(f) && !olOn(b)) || f.shadow !== b.shadow || f.border !== b.border || f.bg !== b.bg;
+              });
+              const visualDiff = ancestorDiff || (olOn(focused) && !olOn(blurred)) || (olOn(focused) && focused.olWidth !== blurred.olWidth)
+                || focused.shadow !== blurred.shadow || focused.border !== blurred.border
+                || focused.bg !== blurred.bg || focused.dec !== blurred.dec;
               return {
                 key: `${e.tagName}|${e.id || e.getAttribute('href') || (e.innerText || '').trim().slice(0, 24)}`,
                 visible: r.width > 0 && r.height > 0,

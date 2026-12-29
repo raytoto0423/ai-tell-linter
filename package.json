@@ -4,6 +4,14 @@
   "description": "Detect generic AI frontend tells, protect brand identity tokens, prevent second-order homogenization, and block functional/accessibility regressions.",
   "type": "module",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/raytoto0423/ai-tell-linter.git"
+  },
+  "homepage": "https://github.com/raytoto0423/ai-tell-linter#readme",
+  "bugs": {
+    "url": "https://github.com/raytoto0423/ai-tell-linter/issues"
+  },
   "keywords": [
     "ai-tell",
     "frontend",
@@ -21,20 +29,38 @@
   "main": "./dist/index.mjs",
   "types": "./dist/index.d.ts",
   "bin": {
-    "ai-tell-linter": "./bin/ai-tell.mjs",
-    "ai-tell": "./bin/ai-tell.mjs"
+    "ai-tell-linter": "bin/ai-tell.mjs",
+    "ai-tell": "bin/ai-tell.mjs"
   },
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
       "import": "./dist/index.mjs"
     },
-    "./rules": "./dist/rules.mjs",
-    "./guard": "./dist/guard.mjs",
-    "./policy": "./dist/policy.mjs",
-    "./brand": "./dist/brand-policy.mjs",
-    "./brand-extract": "./dist/brand-extract.mjs",
-    "./render": "./dist/render.mjs"
+    "./rules": {
+      "types": "./dist/rules.d.mts",
+      "import": "./dist/rules.mjs"
+    },
+    "./guard": {
+      "types": "./dist/guard.d.mts",
+      "import": "./dist/guard.mjs"
+    },
+    "./policy": {
+      "types": "./dist/policy.d.mts",
+      "import": "./dist/policy.mjs"
+    },
+    "./brand": {
+      "types": "./dist/brand-policy.d.mts",
+      "import": "./dist/brand-policy.mjs"
+    },
+    "./brand-extract": {
+      "types": "./dist/brand-extract.d.mts",
+      "import": "./dist/brand-extract.mjs"
+    },
+    "./render": {
+      "types": "./dist/render.d.mts",
+      "import": "./dist/render.mjs"
+    }
   },
   "files": [
     "dist/**",
@@ -58,5 +84,9 @@
     "test": "node --test guard/*.test.ts",
     "check": "npm run build && npm run sync:check && npm test",
     "prepack": "npm run build && npm run sync:check"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
   }
 }

@@ -17,8 +17,10 @@ export {
   checkBrandRules,
   extractStyle,
   guardAll,
+  detectA11yRegressions,
+  judgeEffect,
 } from './guard.mjs';
 export { evaluate } from './policy.mjs';
 export { toBrandRules, toPolicy } from './brand-policy.mjs';
 export { collectDecls, resolveVars, toPx, toRgb, extractBrandStyle } from './brand-extract.mjs';
-export { renderSnapshot, renderAudit, extractRenderedBrandProfile, TEST_IDS, AUDIT_TEST_IDS } from './render.mjs';
+export { hasPlaywright, renderSnapshot, renderAudit, extractRenderedBrandProfile, TEST_IDS, AUDIT_TEST_IDS } from './render.mjs';

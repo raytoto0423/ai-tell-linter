@@ -66,6 +66,17 @@ summary{cursor:pointer;font-size:14px;font-weight:700;padding:4px 0}
 .warn-box{border:1px solid var(--warn);background:#fdf7e7;padding:10px 12px;font-size:13px;margin:10px 0}
 .empty{color:var(--mute);border:1px dashed var(--line);padding:24px;text-align:center}
 footer{margin-top:36px;border-top:1px solid var(--line);padding-top:10px;font-size:12px;color:var(--mute)}
+@media(max-width:599px){
+  .wrap{padding:14px 12px 40px;overflow-wrap:anywhere}
+  header h1{font-size:23px}
+  .tabs button{width:100%;text-align:left;margin:0;border:1px solid var(--line);min-height:44px}
+  .tabs button[aria-selected="true"]{border-color:var(--ink)}
+  .row>*,.rules label>*,.hit h3>*{min-width:0;max-width:100%}
+  .hit h3{flex-wrap:wrap;gap:4px}
+  .kpi{padding:6px;word-break:normal}
+  textarea,input[type=text]{font-size:16px}
+  button{min-height:44px}
+}
 </style>
 </head>
 <body>
@@ -155,7 +166,7 @@ footer{margin-top:36px;border-top:1px solid var(--line);padding-top:10px;font-si
   </div>
 </div>
 
-<footer>AI-Tell Linter v1.0 · 규칙은 18개 공개 사이트 실측으로 보정됨 · CLI/CI 브라우저 렌더링 검증: <code>npx ai-tell guard before.html after.html --render</code></footer>
+<footer>AI-Tell Linter v1.0 · 규칙은 18개 공개 사이트 실측으로 보정됨 · CLI/CI 브라우저 렌더링 검증: <code>npx ai-tell-linter guard before.html after.html --render</code></footer>
 </div>
 
 <script>
@@ -520,7 +531,7 @@ function runGuardUI(){
       <div class="kpi"><b>${rep.metrics.protectedLost}개</b><span>기능 요소 손실</span></div>
       <div class="kpi"><b>${rep.metrics.fpCount}/${RULES.length}</b><span>AI 기본값 잔존</span></div>
     </div>
-    <div class="warn-box">브라우저 정적 가드는 렌더링·접근성·동작 테스트를 실행하지 않으므로 자동 적용을 열지 않습니다. 자동 적용 판정은 CLI <code>npx ai-tell guard before.html after.html --render</code>로 완료하세요.</div>
+    <div class="warn-box">브라우저 정적 가드는 렌더링·접근성·동작 테스트를 실행하지 않으므로 자동 적용을 열지 않습니다. 자동 적용 판정은 CLI <code>npx ai-tell-linter guard before.html after.html --render</code>로 완료하세요.</div>
   </div>`;
   if (!rep.violations.length) {
     html += '<p class="pass">정적 브랜드 서명·금지 토큰·기능 보호·AI 기본값 검사를 모두 통과했습니다.</p>';
