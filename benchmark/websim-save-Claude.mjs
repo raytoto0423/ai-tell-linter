@@ -41,16 +41,20 @@ await pipeline(source === '-' ? process.stdin : createReadStream(source), create
   }
 });
 if (!args.includes('--no-size-check') && total !== 137452) throw Error('Unexpected dataset size: ' + total);
+if (selected.length !== count) throw Error(`표본 ${count}개 필요, ${selected.length}개 선택됨`);
+const isTest = seed.includes('test'); // test는 규칙 확정 전 채점·통계를 노출하지 않는다
 mkdirSync(outDir, { recursive: true });
 const index = selected.map(({ id, html, model }, i) => {
   const file = `ws-${String(i).padStart(3, '0')}-${id.slice(0, 8)}.html`;
   writeFileSync(`${outDir}/${file}`, html);
+  const meta = { file, id, model, bytes: Buffer.byteLength(html, 'utf8') };
+  if (isTest) return meta;
   const a = analyze(html);
-  return { file, id, model, bytes: html.length, score: a.score, rules: a.results.map(r => r.rule.id) };
+  return { ...meta, score: a.score, rules: a.results.map(r => r.rule.id) };
 });
 writeFileSync(`${outDir}/index.json`, JSON.stringify({ seed, total, eligible, rows: index }, null, 1));
 const med = a => a.slice().sort((x, y) => x - y)[a.length >> 1];
 const ruleCount = {};
-for (const r of index) for (const id of r.rules) ruleCount[id] = (ruleCount[id] ?? 0) + 1;
-console.log(JSON.stringify({ saved: index.length, outDir, medianBytes: med(index.map(r => r.bytes)), scoreGt30: index.filter(r => r.score > 30).length,
-  scoreGt0: index.filter(r => r.score > 0).length, ruleCount }));
+for (const r of index) for (const id of r.rules ?? []) ruleCount[id] = (ruleCount[id] ?? 0) + 1;
+console.log(JSON.stringify({ saved: index.length, outDir, medianBytes: med(index.map(r => r.bytes)), ...(isTest ? {} : { scoreGt30: index.filter(r => r.score > 30).length,
+  scoreGt0: index.filter(r => r.score > 0).length, ruleCount }) }));
