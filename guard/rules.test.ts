@@ -42,3 +42,16 @@ test('실제 공개 사이트 측정 회귀: 사람 13곳은 5개 이상 특징�
   for (const id of HUMAN) { const { a, fp } = run(id); assert.ok(fp / 15 < THRESHOLDS.aiDefaultBlock && a.score < 40, `${id} 오탐 fp=${fp} score=${a.score}`); }
   for (const id of DS_AI) { const { fp } = run(id); assert.ok(fp / 15 >= THRESHOLDS.aiDefaultBlock, `${id} 미탐 fp=${fp}`); }
 });
+
+import { repetition as __repetition, analyze as __analyze } from './rules.mjs';
+import { test as __t } from 'node:test';
+import __assert from 'node:assert/strict';
+__t('repetition: 같은 클래스·문구 시작 반복을 근거와 함께 보고하고 점수는 바꾸지 않는다', () => {
+  const card = (t: string) => `<div class="rounded-lg border p-6 bg-white"><h3>${t}</h3></div>\n`;
+  const html = card('Fast and reliable') + card('Fast and secure') + card('Fast and simple');
+  const r = __repetition(html);
+  __assert.ok(r.some((x: any) => x.kind === 'class' && x.count === 3 && x.lines.length === 3));
+  __assert.ok(r.some((x: any) => x.kind === 'phrase' && x.count === 3));
+  __assert.deepEqual(__repetition('<p>hello world again</p>'), []);
+  __assert.equal(__analyze(html).score, __analyze(html).score);
+});

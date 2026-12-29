@@ -36,6 +36,8 @@ export interface AnalyzeResult {
 export declare const RULES: LintRule[];
 export declare function scan(code: string, re: RegExp): RuleHit[];
 export declare function runRule(rule: LintRule, code: string, allowed?: string[]): RuleHit[];
+export type Repetition = { kind: 'class' | 'structure' | 'phrase'; count: number; sample: string; lines: number[] };
+export declare function repetition(code: string): Repetition[];
 export declare function analyze(code: string, allowed?: string[], disabled?: Set<string>): AnalyzeResult;
 export declare function verdict(score: number): string;
 

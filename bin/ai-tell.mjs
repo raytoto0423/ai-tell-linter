@@ -7,6 +7,7 @@ import {
   RULES,
   analyze,
   verdict,
+  repetition,
   guardAll,
   extractBrandStyle,
   renderAudit,
@@ -240,6 +241,7 @@ function cmdLint(targets, flags) {
       score,
       verdict: verdict(score),
       ruleCount: results.length,
+      repetition: repetition(code),
       exceedsMax: maxScore !== null && score > maxScore,
       findings: results
         .sort((a, b) => b.rule.w - a.rule.w)
@@ -278,6 +280,8 @@ function cmdLint(targets, flags) {
         const locs = f.samples.map((s) => `L${s.line}`).join(', ');
         console.log(`   - [${f.id}] ${f.name} (-${f.weight}, ${locs}): ${f.fix}`);
       }
+      const KIND = { class: '같은 클래스 묶음', structure: '같은 구조 반복', phrase: '같은 문구 시작' };
+      for (const p of r.repetition) console.log(`   · 반복(점수 제외) ${KIND[p.kind]} ×${p.count} (L${p.lines.join(', L')}): ${p.sample}`);
     }
   }
   return failed ? 1 : 0;

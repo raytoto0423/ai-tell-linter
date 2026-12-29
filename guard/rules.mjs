@@ -169,3 +169,57 @@ export function verdict(s) {
   if (s <= 60) return '획일적 기본값 신호가 많습니다';
   return '획일적 기본값 신호가 매우 많습니다';
 }
+
+/**
+ * 반복 진단 — 점수에는 넣지 않고 근거만 보여 준다(획일성의 "어디가 복붙처럼 반복되는가").
+ * kind: class(같은 클래스 묶음) | structure(같은 태그·클래스 뼈대 연속 구간) | phrase(같은 문구 시작).
+ * 반환: [{ kind, count, sample, lines }] — 반복 횟수 많은 순.
+ */
+export function repetition(code) {
+  const out = [];
+  const lineAt = (idx) => { let n = 1; for (let i = 0; i < idx; i++) if (code.charCodeAt(i) === 10) n++; return n; };
+  // 1) 같은 class 값이 3번 이상(20자 이상 = 유틸리티 여러 개가 통째로 복사된 경우)
+  const cls = new Map();
+  const reC = /\bclass(?:Name)?\s*=\s*["']([^"'{}]{20,})["']/g;
+  let m;
+  while ((m = reC.exec(code))) {
+    const k = m[1].trim().replace(/\s+/g, ' ');
+    const e = cls.get(k) || { count: 0, lines: [] };
+    e.count++; if (e.lines.length < 5) e.lines.push(lineAt(m.index));
+    cls.set(k, e);
+  }
+  for (const [k, e] of cls) if (e.count >= 3) out.push({ kind: 'class', count: e.count, sample: k.slice(0, 90), lines: e.lines });
+  // 2) 여는 태그 4개 연속(태그명+class)이 같은 뼈대로 3번 이상
+  const tags = [];
+  const reT = /<([a-z][a-z0-9]*)\b([^<>]*?)>/gi;
+  while ((m = reT.exec(code))) {
+    const c = /\bclass(?:Name)?\s*=\s*["']([^"']*)["']/.exec(m[2]);
+    tags.push({ sig: m[1].toLowerCase() + (c ? '.' + c[1].trim().replace(/\s+/g, '.') : ''), idx: m.index });
+  }
+  const W = 4, win = new Map();
+  for (let i = 0; i + W <= tags.length; i++) {
+    const parts = tags.slice(i, i + W).map((t) => t.sig);
+    if (parts.every((p) => !p.includes('.'))) continue; // class 없는 평범한 뼈대는 제외
+    const k = parts.join('>');
+    const e = win.get(k) || { starts: [] };
+    e.starts.push(i); win.set(k, e);
+  }
+  for (const [k, e] of win) {
+    // 겹치지 않는 반복만 센다(한 칸씩 밀린 같은 구간 제외)
+    const s = []; for (const i of e.starts) if (!s.length || i - s[s.length - 1] >= W) s.push(i);
+    if (s.length >= 3) out.push({ kind: 'structure', count: s.length, sample: k.slice(0, 90), lines: s.slice(0, 5).map((i) => lineAt(tags[i].idx)) });
+  }
+  // 3) 태그 사이 글자 중 3단어 이상인 것들이 같은 앞 두 단어로 시작하는 경우 3번 이상
+  const ph = new Map();
+  const reX = />([^<>{}]{8,120})</g;
+  while ((m = reX.exec(code))) {
+    const w = m[1].trim().split(/\s+/);
+    if (w.length < 3) continue;
+    const k = w.slice(0, 2).join(' ').toLowerCase();
+    const e = ph.get(k) || { count: 0, lines: [] };
+    e.count++; if (e.lines.length < 5) e.lines.push(lineAt(m.index));
+    ph.set(k, e);
+  }
+  for (const [k, e] of ph) if (e.count >= 3) out.push({ kind: 'phrase', count: e.count, sample: k + ' …', lines: e.lines });
+  return out.sort((a, b) => b.count - a.count).slice(0, 12);
+}

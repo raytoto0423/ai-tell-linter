@@ -114,6 +114,10 @@ console.log(full.decision, full.autoApply);
 
 ---
 
+## 반복 진단 (점수 제외)
+
+`ai-tell lint` 출력 끝에 "반복(점수 제외)" 줄이 붙습니다. 같은 클래스 묶음(20자 이상)이 3번 이상, 같은 태그·클래스 뼈대가 3번 이상, 같은 두 단어로 시작하는 문구가 3번 이상일 때 줄 번호와 함께 보여 줍니다. 점수와 `--max-score`에는 영향이 없고, JSON 출력의 `repetition` 필드와 API `repetition(code)`로도 얻을 수 있습니다. 규칙 수치는 아직 벤치마크 검증 전입니다.
+
 ## PR 자동 점수 댓글 (GitHub Action)
 
 PR에서 바뀐 html/jsx/tsx/css/vue/svelte 파일만 검사해, 점수 표와 규칙별 수정 안내를 **PR 댓글 하나**로 게시하고 다시 실행하면 같은 댓글을 갱신합니다. 다른 저장소에서 아래 파일을 `.github/workflows/ai-tell.yml`로 추가하면 됩니다.

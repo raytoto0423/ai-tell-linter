@@ -1,5 +1,5 @@
 // AI-Tell Linter & Brand Guard v1.0.0 — Public ESM Entrypoint
-export { RULES, scan, runRule, analyze, verdict } from './rules.mjs';
+export { RULES, scan, runRule, analyze, verdict, repetition } from './rules.mjs';
 export {
   THRESHOLDS,
   fingerprint,
