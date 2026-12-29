@@ -9,3 +9,4 @@ guard/measure/*-bootstrap/
 guard/measure/*-bootstrap-profiles/
 guard/measure/verify-*/
 benchmark/samples/
+benchmark/samples-websim/
