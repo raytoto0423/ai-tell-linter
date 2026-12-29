@@ -1,6 +1,6 @@
 // 독립 벤치마크 채점기: node benchmark/score.mjs [manifest.json] [--threshold N] [--json]
 // 라벨은 "ai"(AI 생성) / "human"(사람 제작). 선택 필드 humanRating(1~5, 높을수록 획일적)이 있으면 순위상관도 계산.
-import { readFileSync } from 'node:fs';
+import { readFileSync, existsSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { analyze } from '../guard/rules.mjs';
@@ -35,7 +35,7 @@ export function evaluate(rows, threshold) {
 export function loadRows(manifestPath) {
   const base = dirname(resolve(manifestPath));
   const m = JSON.parse(readFileSync(manifestPath, 'utf8'));
-  return m.samples.map((s) => ({ ...s, score: analyze(readFileSync(resolve(base, s.file), 'utf8')).score }));
+  return m.samples.filter((s) => existsSync(resolve(base, s.file))).map((s) => ({ ...s, score: analyze(readFileSync(resolve(base, s.file), 'utf8')).score }));
 }
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const args = process.argv.slice(2); const mf = args.find((a) => a.endsWith('.json')) ?? fileURLToPath(new URL('./manifest.json', import.meta.url));

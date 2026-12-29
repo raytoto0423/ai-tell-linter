@@ -1,7 +1,194 @@
 {
-  "note": "시드 세트(저장소 안 자체 제작 픽스처). 실제 벤치마크는 samples/에 Manus·v0·Lovable·Bolt 생성물(ai)과 사람 제작물(human)을 추가하고 split(dev/test)을 지정한다.",
-  "samples": [
-    { "id": "seed-ai-1", "file": "../guard/fixtures/before.html", "label": "ai", "source": "fixture", "split": "dev" },
-    { "id": "seed-human-1", "file": "../guard/fixtures/after-good.html", "label": "human", "source": "fixture", "split": "dev" }
-  ]
+ "note": "dev 세트. ai=Claude 템플릿 합성 12개(실제 Manus/v0 산출물 아님, 대리 표본)+픽스처, human=공개 사이트 13곳(원본은 저장소 미포함, 없으면 건너뜀). test 세트는 아직 없음.",
+ "samples": [
+  {
+   "id": "seed-ai-1",
+   "file": "../guard/fixtures/before.html",
+   "label": "ai",
+   "source": "fixture",
+   "split": "dev"
+  },
+  {
+   "id": "seed-human-1",
+   "file": "../guard/fixtures/after-good.html",
+   "label": "human",
+   "source": "fixture",
+   "split": "dev"
+  },
+  {
+   "id": "ai-01-taskflow",
+   "file": "samples-synthetic/ai-01-taskflow.html",
+   "label": "ai",
+   "source": "synthetic-claude-template",
+   "split": "dev"
+  },
+  {
+   "id": "ai-02-fitpulse",
+   "file": "samples-synthetic/ai-02-fitpulse.html",
+   "label": "ai",
+   "source": "synthetic-claude-template",
+   "split": "dev"
+  },
+  {
+   "id": "ai-03-cloudnest",
+   "file": "samples-synthetic/ai-03-cloudnest.html",
+   "label": "ai",
+   "source": "synthetic-claude-template",
+   "split": "dev"
+  },
+  {
+   "id": "ai-04-learnhub",
+   "file": "samples-synthetic/ai-04-learnhub.html",
+   "label": "ai",
+   "source": "synthetic-claude-template",
+   "split": "dev"
+  },
+  {
+   "id": "ai-05-payease",
+   "file": "samples-synthetic/ai-05-payease.html",
+   "label": "ai",
+   "source": "synthetic-claude-template",
+   "split": "dev"
+  },
+  {
+   "id": "ai-06-greenleaf",
+   "file": "samples-synthetic/ai-06-greenleaf.html",
+   "label": "ai",
+   "source": "synthetic-claude-template",
+   "split": "dev"
+  },
+  {
+   "id": "ai-07-codecraft",
+   "file": "samples-synthetic/ai-07-codecraft.html",
+   "label": "ai",
+   "source": "synthetic-claude-template",
+   "split": "dev"
+  },
+  {
+   "id": "ai-08-mindspace",
+   "file": "samples-synthetic/ai-08-mindspace.html",
+   "label": "ai",
+   "source": "synthetic-claude-template",
+   "split": "dev"
+  },
+  {
+   "id": "ai-09-datasense",
+   "file": "samples-synthetic/ai-09-datasense.html",
+   "label": "ai",
+   "source": "synthetic-claude-template",
+   "split": "dev"
+  },
+  {
+   "id": "ai-10-travelgo",
+   "file": "samples-synthetic/ai-10-travelgo.html",
+   "label": "ai",
+   "source": "synthetic-claude-template",
+   "split": "dev"
+  },
+  {
+   "id": "ai-11-chatbotai",
+   "file": "samples-synthetic/ai-11-chatbotai.html",
+   "label": "ai",
+   "source": "synthetic-claude-template",
+   "split": "dev"
+  },
+  {
+   "id": "ai-12-foodiebox",
+   "file": "samples-synthetic/ai-12-foodiebox.html",
+   "label": "ai",
+   "source": "synthetic-claude-template",
+   "split": "dev"
+  },
+  {
+   "id": "human-hackernews",
+   "file": "../guard/measure/corpus/hackernews.txt",
+   "label": "human",
+   "source": "public-site-2026-12-27",
+   "split": "dev"
+  },
+  {
+   "id": "human-wikipedia",
+   "file": "../guard/measure/corpus/wikipedia.txt",
+   "label": "human",
+   "source": "public-site-2026-12-27",
+   "split": "dev"
+  },
+  {
+   "id": "human-craigslist",
+   "file": "../guard/measure/corpus/craigslist.txt",
+   "label": "human",
+   "source": "public-site-2026-12-27",
+   "split": "dev"
+  },
+  {
+   "id": "human-govuk",
+   "file": "../guard/measure/corpus/govuk.txt",
+   "label": "human",
+   "source": "public-site-2026-12-27",
+   "split": "dev"
+  },
+  {
+   "id": "human-theguardian",
+   "file": "../guard/measure/corpus/theguardian.txt",
+   "label": "human",
+   "source": "public-site-2026-12-27",
+   "split": "dev"
+  },
+  {
+   "id": "human-bbc",
+   "file": "../guard/measure/corpus/bbc.txt",
+   "label": "human",
+   "source": "public-site-2026-12-27",
+   "split": "dev"
+  },
+  {
+   "id": "human-stripe",
+   "file": "../guard/measure/corpus/stripe.txt",
+   "label": "human",
+   "source": "public-site-2026-12-27",
+   "split": "dev"
+  },
+  {
+   "id": "human-linear",
+   "file": "../guard/measure/corpus/linear.txt",
+   "label": "human",
+   "source": "public-site-2026-12-27",
+   "split": "dev"
+  },
+  {
+   "id": "human-github",
+   "file": "../guard/measure/corpus/github.txt",
+   "label": "human",
+   "source": "public-site-2026-12-27",
+   "split": "dev"
+  },
+  {
+   "id": "human-mozilla",
+   "file": "../guard/measure/corpus/mozilla.txt",
+   "label": "human",
+   "source": "public-site-2026-12-27",
+   "split": "dev"
+  },
+  {
+   "id": "human-basecamp",
+   "file": "../guard/measure/corpus/basecamp.txt",
+   "label": "human",
+   "source": "public-site-2026-12-27",
+   "split": "dev"
+  },
+  {
+   "id": "human-arstechnica",
+   "file": "../guard/measure/corpus/arstechnica.txt",
+   "label": "human",
+   "source": "public-site-2026-12-27",
+   "split": "dev"
+  },
+  {
+   "id": "human-python",
+   "file": "../guard/measure/corpus/python.txt",
+   "label": "human",
+   "source": "public-site-2026-12-27",
+   "split": "dev"
+  }
+ ]
 }
