@@ -1,0 +1,24 @@
+name: AI-Tell Linter PR Comment
+description: 변경된 프론트엔드 파일의 AI 티 점수를 PR 댓글 하나로 게시·갱신합니다.
+inputs:
+  max-score:
+    description: 이 점수를 초과하면 체크 실패 (미지정 시 실패 없음)
+    required: false
+  github-token:
+    description: 댓글 작성용 토큰 (pull-requests 쓰기 권한 필요)
+    default: ${{ github.token }}
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        GITHUB_TOKEN: ${{ inputs.github-token }}
+        BASE: ${{ github.event.pull_request.base.sha }}
+        HEAD: ${{ github.event.pull_request.head.sha }}
+        MAX: ${{ inputs.max-score }}
+        PR: ${{ github.event.pull_request.number }}
+      run: |
+        git diff --name-only --diff-filter=d "$BASE" "$HEAD" > "$RUNNER_TEMP/ai-tell-files.txt"
+        ARGS=(--files "$RUNNER_TEMP/ai-tell-files.txt" --pr "$PR")
+        [ -n "$MAX" ] && ARGS+=(--max-score "$MAX")
+        node "${{ github.action_path }}/action/pr-comment.mjs" "${ARGS[@]}"

@@ -106,6 +106,31 @@ console.log(full.decision, full.autoApply);
 
 ---
 
+## PR 자동 점수 댓글 (GitHub Action)
+
+PR에서 바뀐 html/jsx/tsx/css/vue/svelte 파일만 검사해, 점수 표와 규칙별 수정 안내를 **PR 댓글 하나**로 게시하고 다시 실행하면 같은 댓글을 갱신합니다. 다른 저장소에서 아래 파일을 `.github/workflows/ai-tell.yml`로 추가하면 됩니다.
+
+```yaml
+name: AI-Tell
+on: pull_request
+permissions:
+  contents: read
+  pull-requests: write   # 댓글 작성에 필요
+jobs:
+  ai-tell:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # 변경 파일 비교에 필요
+      - uses: raytoto0423/ai-tell-linter@main
+        with:
+          max-score: 39    # 선택: 초과하면 체크 실패
+```
+
+- 포크에서 온 PR은 기본 토큰이 읽기 전용이라 댓글이 달리지 않습니다.
+- 안정 사용을 위해 `@main` 대신 태그나 커밋 SHA 고정을 권장합니다.
+
 ## GitHub Actions CI 연동 예시
 
 ```yaml
