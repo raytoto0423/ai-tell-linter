@@ -83,7 +83,8 @@
     "sync:check": "node guard/sync-html.mjs --check",
     "test": "node --test guard/*.test.ts",
     "check": "npm run build && npm run sync:check && npm test",
-    "prepack": "npm run build && npm run sync:check"
+    "prepack": "npm run build && npm run sync:check",
+    "benchmark": "node benchmark/score.mjs"
   },
   "publishConfig": {
     "access": "public",

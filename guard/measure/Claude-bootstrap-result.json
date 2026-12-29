@@ -1,0 +1,127 @@
+{
+  "version": "1.0.0",
+  "maxScore": null,
+  "failed": false,
+  "files": [
+    {
+      "file": "album.html",
+      "score": 0,
+      "verdict": "사람 손맛에 가깝습니다",
+      "ruleCount": 0,
+      "exceedsMax": false,
+      "findings": []
+    },
+    {
+      "file": "blog.html",
+      "score": 0,
+      "verdict": "사람 손맛에 가깝습니다",
+      "ruleCount": 0,
+      "exceedsMax": false,
+      "findings": []
+    },
+    {
+      "file": "carousel.html",
+      "score": 0,
+      "verdict": "사람 손맛에 가깝습니다",
+      "ruleCount": 0,
+      "exceedsMax": false,
+      "findings": []
+    },
+    {
+      "file": "checkout.html",
+      "score": 0,
+      "verdict": "사람 손맛에 가깝습니다",
+      "ruleCount": 0,
+      "exceedsMax": false,
+      "findings": []
+    },
+    {
+      "file": "cover.html",
+      "score": 0,
+      "verdict": "사람 손맛에 가깝습니다",
+      "ruleCount": 0,
+      "exceedsMax": false,
+      "findings": []
+    },
+    {
+      "file": "dashboard.html",
+      "score": 0,
+      "verdict": "사람 손맛에 가깝습니다",
+      "ruleCount": 0,
+      "exceedsMax": false,
+      "findings": []
+    },
+    {
+      "file": "features.html",
+      "score": 6,
+      "verdict": "사람 손맛에 가깝습니다",
+      "ruleCount": 1,
+      "exceedsMax": false,
+      "findings": [
+        {
+          "id": "shadow",
+          "fid": "heavy-shadow",
+          "name": "그림자 남발",
+          "weight": 6,
+          "why": "shadow-lg/xl이 여러 요소에 반복되면 깊이가 아니라 장식이 됩니다.",
+          "fix": "그림자는 떠 있는 요소(메뉴, 모달)에만 쓰고 나머지는 1px 선으로 구분하세요.",
+          "count": 3,
+          "samples": [
+            {
+              "line": 154,
+              "text": "<div class=\"card card-cover h-100 overflow-hidden text-bg-dark rounded-4 shadow-lg\" style=\"background-"
+            },
+            {
+              "line": 175,
+              "text": "<div class=\"card card-cover h-100 overflow-hidden text-bg-dark rounded-4 shadow-lg\" style=\"background-"
+            },
+            {
+              "line": 196,
+              "text": "<div class=\"card card-cover h-100 overflow-hidden text-bg-dark rounded-4 shadow-lg\" style=\"background-"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "headers.html",
+      "score": 0,
+      "verdict": "사람 손맛에 가깝습니다",
+      "ruleCount": 0,
+      "exceedsMax": false,
+      "findings": []
+    },
+    {
+      "file": "jumbotron.html",
+      "score": 0,
+      "verdict": "사람 손맛에 가깝습니다",
+      "ruleCount": 0,
+      "exceedsMax": false,
+      "findings": []
+    },
+    {
+      "file": "pricing.html",
+      "score": 0,
+      "verdict": "사람 손맛에 가깝습니다",
+      "ruleCount": 0,
+      "exceedsMax": false,
+      "findings": []
+    },
+    {
+      "file": "sidebars.html",
+      "score": 0,
+      "verdict": "사람 손맛에 가깝습니다",
+      "ruleCount": 0,
+      "exceedsMax": false,
+      "findings": []
+    },
+    {
+      "file": "sign-in.html",
+      "score": 0,
+      "verdict": "사람 손맛에 가깝습니다",
+      "ruleCount": 0,
+      "exceedsMax": false,
+      "findings": []
+    }
+  ]
+}

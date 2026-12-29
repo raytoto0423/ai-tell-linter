@@ -1,0 +1,186 @@
+{
+ "mozilla": {
+  "pc.same": {
+   "matches": 1,
+   "h": 80,
+   "w": 714,
+   "lines": 1,
+   "wrap": "balance",
+   "mb": "16px",
+   "docH": 7467,
+   "hscroll": false,
+   "text": "Welcome to Mozilla"
+  },
+  "pc.copyFit": {
+   "matches": 1,
+   "h": 80,
+   "w": 714,
+   "lines": 1,
+   "wrap": "balance",
+   "mb": "16px",
+   "docH": 7467,
+   "hscroll": false,
+   "text": "Welcome to Mozilla"
+  },
+  "mobile.same": {
+   "matches": 1,
+   "h": 96,
+   "w": 343,
+   "lines": 2,
+   "wrap": "balance",
+   "mb": "16px",
+   "docH": 8571,
+   "hscroll": false,
+   "text": "Welcome to Mozilla"
+  },
+  "mobile.copyFit": {
+   "matches": 1,
+   "h": 96,
+   "w": 343,
+   "lines": 2,
+   "wrap": "balance",
+   "mb": "16px",
+   "docH": 8571,
+   "hscroll": false,
+   "text": "Welcome to Mozilla"
+  }
+ },
+ "github": {
+  "pc.same": {
+   "matches": 1,
+   "h": 123,
+   "w": 526,
+   "lines": 4,
+   "wrap": "wrap",
+   "mb": "0px",
+   "docH": 8410,
+   "hscroll": false,
+   "text": "Software still starts\nwith you"
+  },
+  "pc.copyFit": {
+   "matches": 1,
+   "h": 123,
+   "w": 526,
+   "lines": 4,
+   "wrap": "balance",
+   "mb": "22.4px",
+   "docH": 8432,
+   "hscroll": false,
+   "text": "Software still starts\nwith you"
+  },
+  "mobile.same": {
+   "matches": 1,
+   "h": 86,
+   "w": 341,
+   "lines": 4,
+   "wrap": "wrap",
+   "mb": "0px",
+   "docH": 11078,
+   "hscroll": false,
+   "text": "Software still starts\nwith you"
+  },
+  "mobile.copyFit": {
+   "matches": 1,
+   "h": 86,
+   "w": 341,
+   "lines": 4,
+   "wrap": "balance",
+   "mb": "14.4px",
+   "docH": 11093,
+   "hscroll": false,
+   "text": "Software still starts\nwith you"
+  }
+ },
+ "stripe": {
+  "pc.same": {
+   "matches": 2,
+   "h": 221,
+   "w": 1009,
+   "lines": 5,
+   "wrap": "pretty",
+   "mb": "0px",
+   "docH": 14881,
+   "hscroll": false,
+   "text": "Financial infrastructure to grow your revenue. Acc"
+  },
+  "pc.copyFit": {
+   "matches": 2,
+   "h": 221,
+   "w": 1009,
+   "lines": 5,
+   "wrap": "pretty",
+   "mb": "0px",
+   "docH": 14881,
+   "hscroll": false,
+   "text": "Financial infrastructure to grow your revenue. Acc"
+  },
+  "mobile.same": {
+   "matches": 2,
+   "h": 70,
+   "w": 343,
+   "lines": 2,
+   "wrap": "pretty",
+   "mb": "0px",
+   "docH": 19438,
+   "hscroll": false,
+   "text": "Financial infrastructure to grow your revenue."
+  },
+  "mobile.copyFit": {
+   "matches": 2,
+   "h": 70,
+   "w": 343,
+   "lines": 2,
+   "wrap": "pretty",
+   "mb": "0px",
+   "docH": 19438,
+   "hscroll": false,
+   "text": "Financial infrastructure to grow your revenue."
+  }
+ },
+ "linear": {
+  "pc.same": {
+   "matches": 1,
+   "h": 88,
+   "w": 1198,
+   "lines": 6,
+   "wrap": "pretty",
+   "mb": "0px",
+   "docH": 8731,
+   "hscroll": false,
+   "text": "Where your teams plan,\nbuild, and review software"
+  },
+  "pc.copyFit": {
+   "matches": 1,
+   "h": 88,
+   "w": 1198,
+   "lines": 4,
+   "wrap": "balance",
+   "mb": "22px",
+   "docH": 8731,
+   "hscroll": false,
+   "text": "Where your teams plan,\nbuild, and review software"
+  },
+  "mobile.same": {
+   "matches": 1,
+   "h": 64,
+   "w": 328,
+   "lines": 4,
+   "wrap": "pretty",
+   "mb": "0px",
+   "docH": 9384,
+   "hscroll": false,
+   "text": "Where your teams plan,\nbuild, and review software"
+  },
+  "mobile.copyFit": {
+   "matches": 1,
+   "h": 64,
+   "w": 328,
+   "lines": 4,
+   "wrap": "balance",
+   "mb": "12px",
+   "docH": 9384,
+   "hscroll": false,
+   "text": "Where your teams plan,\nbuild, and review software"
+  }
+ }
+}

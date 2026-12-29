@@ -1,0 +1,4 @@
+{"mozilla":{"trainingEligible":true,"scope":"full","autoApply":false},
+"github":{"trainingEligible":true,"scope":"static tokens only (typography, color, spacing); exclude JS-rendered mascot/animation","autoApply":false},
+"stripe":{"trainingEligible":true,"scope":"static tokens only; exclude JS-drawn hero artwork and live counter","autoApply":false},
+"linear":{"trainingEligible":true,"scope":"full first-viewport + type scale; cause of earlier mismatch was runtime-injected <style> (172 rules), now restored via RUNTIME_CSS snapshot; verified pixel-identical at 375/1280 first viewport, equal page height, same fonts","autoApply":false}}

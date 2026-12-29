@@ -1,0 +1,15 @@
+﻿import fs from 'node:fs';
+import { createRequire } from 'node:module';
+const require = createRequire('C:/Users/jeje7/Documents/ai-roundtable/package.json');
+const { chromium } = require('playwright-core');
+const id=process.argv[2]; const url=JSON.parse(fs.readFileSync('sites.json','utf8')).find(x=>x.id===id).url;
+const html=fs.readFileSync(`verify-Claude/${id}-restored.html`,'utf8');
+const b=await chromium.launch({channel:'chrome',headless:true});
+const p=await (await b.newContext()).newPage();
+await p.route(url,r=>r.fulfill({status:200,contentType:'text/html; charset=utf-8',body:html}));
+p.on('requestfailed',r=>{if(/font|woff/i.test(r.url()+r.resourceType()))console.log('FAIL',r.url().slice(0,120),r.failure()?.errorText)});
+p.on('response',r=>{if(/woff|font/i.test(r.url()))console.log(r.status(),r.url().slice(0,120))});
+await p.goto(url,{waitUntil:'load'}); await p.waitForTimeout(3000);
+console.log(await p.evaluate(()=>[...document.fonts].map(f=>f.family+':'+f.status).join(', ').slice(0,400)));
+console.log(html.match(/@font-face\{[^}]*sohne[^}]*\}/i)?.[0]?.slice(0,300));
+await b.close();

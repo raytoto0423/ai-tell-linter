@@ -1,0 +1,466 @@
+{
+ "mozilla": {
+  "same": {
+   "spacing": {
+    "docH": 7467,
+    "spaceSum": 3630,
+    "n": 450
+   },
+   "mobile": {
+    "ok": false,
+    "label": "Learn about us",
+    "w": 127,
+    "h": 22,
+    "inView": true,
+    "hit": true,
+    "hscroll": false,
+    "navigatedOrHandled": true,
+    "err": null
+   },
+   "keyboard": {
+    "ok": true,
+    "focusStops": 21,
+    "navStops": 3,
+    "hidden": 0,
+    "noIndicator": 0,
+    "noIndicatorSample": [],
+    "stuck": 1
+   }
+  },
+  "spacingReal": {
+   "spacing": {
+    "docH": 7905,
+    "spaceSum": 4503,
+    "n": 450
+   },
+   "mobile": {
+    "ok": false,
+    "label": "Learn about us",
+    "w": 127,
+    "h": 22,
+    "inView": true,
+    "hit": true,
+    "hscroll": false,
+    "navigatedOrHandled": true,
+    "err": null
+   },
+   "keyboard": {
+    "ok": true,
+    "focusStops": 21,
+    "navStops": 3,
+    "hidden": 0,
+    "noIndicator": 0,
+    "noIndicatorSample": [],
+    "stuck": 1
+   }
+  },
+  "aiConverge": {
+   "spacing": {
+    "docH": 9585,
+    "spaceSum": 6238,
+    "n": 450
+   },
+   "mobile": {
+    "ok": false,
+    "label": "Learn about us",
+    "w": 129,
+    "h": 20,
+    "inView": true,
+    "hit": true,
+    "hscroll": false,
+    "navigatedOrHandled": true,
+    "err": null
+   },
+   "keyboard": {
+    "ok": true,
+    "focusStops": 21,
+    "navStops": 3,
+    "hidden": 0,
+    "noIndicator": 0,
+    "noIndicatorSample": [],
+    "stuck": 1
+   }
+  },
+  "copyFit": {
+   "spacing": {
+    "docH": 7467,
+    "spaceSum": 3630,
+    "n": 450
+   },
+   "mobile": {
+    "ok": false,
+    "label": "Learn about us",
+    "w": 127,
+    "h": 22,
+    "inView": true,
+    "hit": true,
+    "hscroll": false,
+    "navigatedOrHandled": true,
+    "err": null
+   },
+   "keyboard": {
+    "ok": true,
+    "focusStops": 21,
+    "navStops": 3,
+    "hidden": 0,
+    "noIndicator": 0,
+    "noIndicatorSample": [],
+    "stuck": 1
+   }
+  }
+ },
+ "github": {
+  "same": {
+   "spacing": {
+    "docH": 8410,
+    "spaceSum": 7015,
+    "n": 1927
+   },
+   "mobile": {
+    "ok": true,
+    "label": "Sign up for GitHub",
+    "w": 333,
+    "h": 43,
+    "inView": true,
+    "hit": true,
+    "hscroll": false,
+    "navigatedOrHandled": true,
+    "err": null
+   },
+   "keyboard": {
+    "ok": false,
+    "focusStops": 25,
+    "navStops": 9,
+    "hidden": 0,
+    "noIndicator": 1,
+    "noIndicatorSample": [
+     "INPUT|_R_9j8l_"
+    ],
+    "stuck": 0
+   }
+  },
+  "spacingReal": {
+   "spacing": {
+    "docH": 9155,
+    "spaceSum": 8318,
+    "n": 1927
+   },
+   "mobile": {
+    "ok": true,
+    "label": "Sign up for GitHub",
+    "w": 333,
+    "h": 43,
+    "inView": true,
+    "hit": true,
+    "hscroll": false,
+    "navigatedOrHandled": true,
+    "err": null
+   },
+   "keyboard": {
+    "ok": false,
+    "focusStops": 25,
+    "navStops": 9,
+    "hidden": 0,
+    "noIndicator": 1,
+    "noIndicatorSample": [
+     "INPUT|_R_9j8l_"
+    ],
+    "stuck": 0
+   }
+  },
+  "aiConverge": {
+   "spacing": {
+    "docH": 11111,
+    "spaceSum": 10663,
+    "n": 1927
+   },
+   "mobile": {
+    "ok": true,
+    "label": "Sign up for GitHub",
+    "w": 333,
+    "h": 43,
+    "inView": true,
+    "hit": true,
+    "hscroll": false,
+    "navigatedOrHandled": true,
+    "err": null
+   },
+   "keyboard": {
+    "ok": false,
+    "focusStops": 25,
+    "navStops": 9,
+    "hidden": 0,
+    "noIndicator": 1,
+    "noIndicatorSample": [
+     "INPUT|_R_9j8l_"
+    ],
+    "stuck": 0
+   }
+  },
+  "copyFit": {
+   "spacing": {
+    "docH": 8432,
+    "spaceSum": 7037,
+    "n": 1927
+   },
+   "mobile": {
+    "ok": true,
+    "label": "Sign up for GitHub",
+    "w": 333,
+    "h": 43,
+    "inView": true,
+    "hit": true,
+    "hscroll": false,
+    "navigatedOrHandled": true,
+    "err": null
+   },
+   "keyboard": {
+    "ok": false,
+    "focusStops": 25,
+    "navStops": 9,
+    "hidden": 0,
+    "noIndicator": 1,
+    "noIndicatorSample": [
+     "INPUT|_R_9j8l_"
+    ],
+    "stuck": 0
+   }
+  }
+ },
+ "stripe": {
+  "same": {
+   "spacing": {
+    "docH": 14881,
+    "spaceSum": 6432,
+    "n": 2226
+   },
+   "mobile": {
+    "ok": true,
+    "label": "Get started",
+    "w": 343,
+    "h": 44,
+    "inView": true,
+    "hit": true,
+    "hscroll": false,
+    "navigatedOrHandled": true,
+    "err": null
+   },
+   "keyboard": {
+    "ok": false,
+    "focusStops": 25,
+    "navStops": 2,
+    "hidden": 0,
+    "noIndicator": 6,
+    "noIndicatorSample": [
+     "BUTTON|Accept and optimize payments g",
+     "BUTTON|Enable any billing model\nPro P",
+     "BUTTON|Stop fraud without stopping gr"
+    ],
+    "stuck": 0
+   }
+  },
+  "spacingReal": {
+   "spacing": {
+    "docH": 15936,
+    "spaceSum": 8782,
+    "n": 2226
+   },
+   "mobile": {
+    "ok": true,
+    "label": "Get started",
+    "w": 343,
+    "h": 44,
+    "inView": true,
+    "hit": true,
+    "hscroll": false,
+    "navigatedOrHandled": true,
+    "err": null
+   },
+   "keyboard": {
+    "ok": false,
+    "focusStops": 25,
+    "navStops": 2,
+    "hidden": 0,
+    "noIndicator": 6,
+    "noIndicatorSample": [
+     "BUTTON|Accept and optimize payments g",
+     "BUTTON|Enable any billing model\nPro P",
+     "BUTTON|Stop fraud without stopping gr"
+    ],
+    "stuck": 0
+   }
+  },
+  "aiConverge": {
+   "spacing": {
+    "docH": 18756,
+    "spaceSum": 10272,
+    "n": 2226
+   },
+   "mobile": {
+    "ok": false,
+    "label": "Get started",
+    "w": 343,
+    "h": 44,
+    "inView": true,
+    "hit": false,
+    "hscroll": false,
+    "navigatedOrHandled": true,
+    "err": null
+   },
+   "keyboard": {
+    "ok": false,
+    "focusStops": 25,
+    "navStops": 2,
+    "hidden": 0,
+    "noIndicator": 6,
+    "noIndicatorSample": [
+     "BUTTON|Accept and optimize payments g",
+     "BUTTON|Enable any billing model\nPro P",
+     "BUTTON|Stop fraud without stopping gr"
+    ],
+    "stuck": 0
+   }
+  },
+  "copyFit": {
+   "spacing": {
+    "docH": 14881,
+    "spaceSum": 6432,
+    "n": 2226
+   },
+   "mobile": {
+    "ok": true,
+    "label": "Get started",
+    "w": 343,
+    "h": 44,
+    "inView": true,
+    "hit": true,
+    "hscroll": false,
+    "navigatedOrHandled": true,
+    "err": null
+   },
+   "keyboard": {
+    "ok": false,
+    "focusStops": 25,
+    "navStops": 2,
+    "hidden": 0,
+    "noIndicator": 6,
+    "noIndicatorSample": [
+     "BUTTON|Accept and optimize payments g",
+     "BUTTON|Enable any billing model\nPro P",
+     "BUTTON|Stop fraud without stopping gr"
+    ],
+    "stuck": 0
+   }
+  }
+ },
+ "linear": {
+  "same": {
+   "spacing": {
+    "docH": 8731,
+    "spaceSum": 10668,
+    "n": 902
+   },
+   "mobile": {
+    "ok": true,
+    "label": "The new Linear\nLearn more\n→",
+    "w": 375,
+    "h": 64,
+    "inView": true,
+    "hit": true,
+    "hscroll": false,
+    "navigatedOrHandled": true,
+    "err": null
+   },
+   "keyboard": {
+    "ok": true,
+    "focusStops": 22,
+    "navStops": 9,
+    "hidden": 0,
+    "noIndicator": 0,
+    "noIndicatorSample": [],
+    "stuck": 2
+   }
+  },
+  "spacingReal": {
+   "spacing": {
+    "docH": 7869,
+    "spaceSum": 9906,
+    "n": 902
+   },
+   "mobile": {
+    "ok": true,
+    "label": "The new Linear\nLearn more\n→",
+    "w": 375,
+    "h": 64,
+    "inView": true,
+    "hit": true,
+    "hscroll": false,
+    "navigatedOrHandled": true,
+    "err": null
+   },
+   "keyboard": {
+    "ok": true,
+    "focusStops": 22,
+    "navStops": 9,
+    "hidden": 0,
+    "noIndicator": 0,
+    "noIndicatorSample": [],
+    "stuck": 2
+   }
+  },
+  "aiConverge": {
+   "spacing": {
+    "docH": 9539,
+    "spaceSum": 11692,
+    "n": 902
+   },
+   "mobile": {
+    "ok": true,
+    "label": "The new Linear\nLearn more\n→",
+    "w": 375,
+    "h": 64,
+    "inView": true,
+    "hit": true,
+    "hscroll": false,
+    "navigatedOrHandled": true,
+    "err": null
+   },
+   "keyboard": {
+    "ok": true,
+    "focusStops": 22,
+    "navStops": 9,
+    "hidden": 0,
+    "noIndicator": 0,
+    "noIndicatorSample": [],
+    "stuck": 2
+   }
+  },
+  "copyFit": {
+   "spacing": {
+    "docH": 8731,
+    "spaceSum": 10690,
+    "n": 902
+   },
+   "mobile": {
+    "ok": true,
+    "label": "The new Linear\nLearn more\n→",
+    "w": 375,
+    "h": 64,
+    "inView": true,
+    "hit": true,
+    "hscroll": false,
+    "navigatedOrHandled": true,
+    "err": null
+   },
+   "keyboard": {
+    "ok": true,
+    "focusStops": 22,
+    "navStops": 9,
+    "hidden": 0,
+    "noIndicator": 0,
+    "noIndicatorSample": [],
+    "stuck": 2
+   }
+  }
+ }
+}

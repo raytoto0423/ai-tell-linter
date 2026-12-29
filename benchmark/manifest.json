@@ -1,0 +1,7 @@
+{
+  "note": "시드 세트(저장소 안 자체 제작 픽스처). 실제 벤치마크는 samples/에 Manus·v0·Lovable·Bolt 생성물(ai)과 사람 제작물(human)을 추가하고 split(dev/test)을 지정한다.",
+  "samples": [
+    { "id": "seed-ai-1", "file": "../guard/fixtures/before.html", "label": "ai", "source": "fixture", "split": "dev" },
+    { "id": "seed-human-1", "file": "../guard/fixtures/after-good.html", "label": "human", "source": "fixture", "split": "dev" }
+  ]
+}

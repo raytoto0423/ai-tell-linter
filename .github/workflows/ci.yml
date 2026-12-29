@@ -43,6 +43,8 @@ jobs:
         run: npx playwright-core install chromium
       - name: Build, Sync Check, and Test
         run: npm run check
+      - name: Benchmark scorer (seed set)
+        run: npm run benchmark
       - name: Verify Package Tarball
         run: npm pack --dry-run
 

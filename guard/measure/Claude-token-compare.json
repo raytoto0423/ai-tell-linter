@@ -1,0 +1,66 @@
+[
+ {
+  "file": "bs-album.json",
+  "fonts": "system-ui×112",
+  "text": "rgb(33, 37, 41)×82, rgb(108, 117, 125)×18",
+  "bg": "rgb(255, 255, 255)×74, rgb(248, 249, 250)×26, rgb(33, 37, 41)×2",
+  "radii": "6px×21, 4px×9",
+  "h1": "40px/300"
+ },
+ {
+  "file": "bs-blog.json",
+  "fonts": "system-ui×124, Playfair Display×21",
+  "text": "rgb(33, 37, 41)×70, rgb(0, 0, 0)×37",
+  "bg": "rgb(255, 255, 255)×15, rgb(248, 249, 250)×2, rgb(233, 236, 239)×1",
+  "radii": "6px×5, 800px×2, 4px×1",
+  "h1": "56px/300"
+ },
+ {
+  "file": "bs-dashboard.json",
+  "fonts": "system-ui×105",
+  "text": "rgb(0, 0, 0)×85, rgb(13, 110, 253)×11",
+  "bg": "rgb(255, 255, 255)×85, rgb(248, 249, 250)×2, rgb(33, 37, 41)×1",
+  "radii": "6px×2, 4px×2",
+  "h1": "32px/500"
+ },
+ {
+  "file": "bs-features.json",
+  "fonts": "system-ui×192",
+  "text": "rgb(33, 37, 41)×88, rgb(255, 255, 255)×67",
+  "bg": "rgb(255, 255, 255)×86, rgb(33, 37, 41)×12, rgb(13, 110, 253)×11",
+  "radii": "8px×5, 6px×3, 16px×3",
+  "h1": "40px/500"
+ },
+ {
+  "file": "bs-pricing.json",
+  "fonts": "system-ui×166",
+  "text": "rgb(33, 37, 41)×84, rgb(0, 0, 0)×63",
+  "bg": "rgb(255, 255, 255)×84, rgb(13, 110, 253)×3",
+  "radii": "8px×6, 5px×3",
+  "h1": "56px/400"
+ },
+ {
+  "file": "bs-sign-in.json",
+  "fonts": "system-ui×7",
+  "text": "rgb(33, 37, 41)×3, rgba(33, 37, 41, 0.65)×2",
+  "bg": "rgb(255, 255, 255)×3, rgb(13, 110, 253)×1",
+  "radii": "6px×3, 4px×1",
+  "h1": "28px/400"
+ },
+ {
+  "file": "Claude-chatgpt-moru.json",
+  "fonts": "Pretendard×107, Georgia×20",
+  "text": "rgb(50, 37, 30)×52, rgb(255, 255, 255)×27",
+  "bg": "rgb(246, 242, 233)×131, rgb(237, 231, 219)×32, rgb(56, 42, 33)×26",
+  "radii": "5px×3",
+  "h1": "128px/400"
+ },
+ {
+  "file": "Claude-gemini-moru.json",
+  "fonts": "-apple-system×114, Georgia×7",
+  "text": "rgb(28, 24, 21)×48, rgb(98, 90, 83)×41",
+  "bg": "rgb(246, 242, 235)×75, rgb(239, 234, 225)×37, rgb(252, 251, 248)×18",
+  "radii": "99px×14, 14px×7, 18px×2",
+  "h1": "48px/600"
+ }
+]
